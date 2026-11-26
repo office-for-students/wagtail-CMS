@@ -7,6 +7,10 @@ class CourseSubject:
         self.subject_english = data_obj.get('english', '')
         self.subject_welsh = data_obj.get('welsh', '')
 
+        # Retain the HESA subject classification data
+        self.code = data_obj.get('code')
+        self.level = data_obj.get('level')
+
     def display_subject_name(self):
         if self.display_language == enums.languages.ENGLISH:
             return self.subject_english if self.subject_english else self.subject_welsh
