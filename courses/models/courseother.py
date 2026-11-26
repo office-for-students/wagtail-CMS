@@ -20,6 +20,7 @@ class CourseDistanceLearning:
 class CourseFoundationYear:
 
     def __init__(self, data_obj, language):
+        self.code = None
         self.label = term_for_key(key='unknown', language=language)
         if data_obj:
             self.code = data_obj.get('code')
@@ -29,6 +30,7 @@ class CourseFoundationYear:
 class CourseLength:
 
     def __init__(self, data_obj, language):
+        self.code = None
         self.label = 0
         if data_obj:
             self.code = data_obj.get('code')
