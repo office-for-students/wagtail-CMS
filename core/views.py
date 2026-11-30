@@ -76,7 +76,17 @@ def sitemap_primary(request, **kwargs):
     )
 
 
-def content_sitemap(request, **kwargs):
+def institutions_sitemap(request, **kwargs):
+    response = get_sitemap_file()
+
+    return HttpResponse(
+        content=response.content,
+        status=response.status_code,
+        content_type='text/xml',
+    )
+
+
+def courses_sitemap_index(request, **kwargs):
     response = get_sitemap_file()
 
     return HttpResponse(
