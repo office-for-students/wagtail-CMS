@@ -1,6 +1,5 @@
 import importlib.util
 import sys
-from pathlib import Path
 from unittest.mock import (
     Mock,
     patch,
@@ -13,6 +12,7 @@ from django.test import (
     tag,
 )
 from django.urls import resolve
+from pathlib import Path
 
 from CMS import (
     translations,
@@ -158,7 +158,7 @@ class CMSUrlRoutingTests(SimpleTestCase):
         routes = {
             '/robots.txt': core_views.robots,
             '/sitemap.xml': core_views.sitemap_primary,
-            '/sitemaps/content.xml': core_views.content_sitemap,
+            '/sitemaps/institutions.xml': core_views.institutions_sitemap,
             '/sitemaps/cms_pages.xml': cms_urls.sitemap,
             '/feedback': core_views.submit_feedback,
             '/jsonfiles/subjects': core_views.get_subjects_json,

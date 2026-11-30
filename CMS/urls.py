@@ -10,7 +10,8 @@ from wagtail.documents import urls as wagtaildocs_urls
 
 from core import views as core_views
 from core.views import (
-    content_sitemap,
+    courses_sitemap_index,
+    institutions_sitemap,
     robots,
     sitemap_primary,
 )
@@ -27,8 +28,9 @@ urlpatterns = [
     path('documents/', include(wagtaildocs_urls)),
     path('robots.txt', robots, name='robots'),
     path('sitemap.xml', sitemap_primary, name='sitemap'),
-    path('sitemaps/content.xml', content_sitemap, name='content_sitemap'),
     path('sitemaps/cms_pages.xml', sitemap, name='cms_sitemap'),
+    path('sitemaps/institutions.xml', institutions_sitemap, name='institutions_sitemap'),
+    path('sitemaps/courses.xml', courses_sitemap_index, name='courses_sitemap_index'),
     path('feedback', core_views.submit_feedback, name='submit_feedback'),
     path('jsonfiles/subjects', core_views.get_subjects_json, name='jsonfiles_subjects'),
     path('jsonfiles/institutions/<str:language>/', core_views.get_institutions_json, name='jsonfiles_institutions'),
