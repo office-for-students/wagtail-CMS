@@ -4,6 +4,9 @@
         <loc>{{ root_domain }}{% url 'cms_sitemap' %}</loc>
     </sitemap>
     <sitemap>
-        <loc>{{ root_domain }}{% url 'content_sitemap' %}</loc>
+        <loc>{{ root_domain }}{% url 'institutions_sitemap' %}</loc>
+    </sitemap>
+    <sitemap>
+        <loc>{{ root_domain }}{% url 'courses_sitemap_index' %}</loc>
     </sitemap>
 </sitemapindex>
