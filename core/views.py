@@ -5,7 +5,6 @@ from django.http import (
     JsonResponse,
 )
 from django.shortcuts import render
-from django.template import engines
 
 from CMS.settings.base import (
     ROOT_DOMAIN,
@@ -106,17 +105,9 @@ def courses_sitemap_index(request, **kwargs):
         file_location=courses_sitemap_index_file_path,
     )
     sitemap_content = sitemap_provider.get_sitemap_content()
-    course_sitemap_ids = sitemap_provider.get_sitemap_ids()
-
-    template = engines["django"].from_string(sitemap_content)
-    context = {
-        "root_domain": ROOT_DOMAIN,
-        "course_sitemap_id_list": course_sitemap_ids,
-    }
-    rendered_content = template.render(context, request=request)
 
     return HttpResponse(
-        content=rendered_content,
+        content=sitemap_content,
         content_type='text/xml',
     )
 
