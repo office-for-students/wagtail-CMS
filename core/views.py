@@ -5,12 +5,21 @@ from django.http import (
     JsonResponse,
 )
 from django.shortcuts import render
+from django.template import engines
 
-from CMS.settings.base import ROOT_DOMAIN
+from CMS.settings.base import (
+    ROOT_DOMAIN,
+    SITEMAP_COURSES_FILENAME,
+    SITEMAP_INSTITUTIONS_FILENAME,
+    SITEMAP_PROVIDER_TYPE,
+    SITEMAPS_STORAGE_LOCATION,
+)
 from core.request_handler import (
     get_json_file,
-    get_sitemap_file,
     send_feedback,
+)
+from core.sitemap_provider import (
+    create_sitemap_provider,
 )
 from institutions.utils import load_institution_json
 
@@ -72,25 +81,56 @@ def sitemap_primary(request, **kwargs):
         request=request,
         template_name='sitemap_primary.xml',
         context=context,
-        content_type='text/xml',
+        content_type='application/xml',
     )
 
 
 def institutions_sitemap(request, **kwargs):
-    response = get_sitemap_file()
+    institutions_sitemap_file_path = f"{SITEMAPS_STORAGE_LOCATION}/{SITEMAP_INSTITUTIONS_FILENAME}"
+    sitemap_provider = create_sitemap_provider(
+        provider_type=SITEMAP_PROVIDER_TYPE,
+        file_location=institutions_sitemap_file_path,
+    )
+    sitemap_content = sitemap_provider.get_sitemap_content()
 
     return HttpResponse(
-        content=response.content,
-        status=response.status_code,
-        content_type='text/xml',
+        content=sitemap_content,
+        content_type='application/xml',
     )
 
 
 def courses_sitemap_index(request, **kwargs):
-    response = get_sitemap_file()
+    courses_sitemap_index_file_path = f"{SITEMAPS_STORAGE_LOCATION}/{SITEMAP_COURSES_FILENAME}"
+    sitemap_provider = create_sitemap_provider(
+        provider_type=SITEMAP_PROVIDER_TYPE,
+        file_location=courses_sitemap_index_file_path,
+    )
+    sitemap_content = sitemap_provider.get_sitemap_content()
+
+    template = engines["django"].from_string(sitemap_content)
+    context = {
+        "root_domain": ROOT_DOMAIN,
+        "course_sitemap_id_list": [1, 2, 3],
+    }
+    rendered_content = template.render(context, request=request)
 
     return HttpResponse(
-        content=response.content,
-        status=response.status_code,
-        content_type='text/xml',
+        content=rendered_content,
+        content_type='application/xml',
+    )
+
+
+def courses_sitemap_paginated(request, index, **kwargs):
+    courses_sitemap_index_file_path = f"{SITEMAPS_STORAGE_LOCATION}/{SITEMAP_COURSES_FILENAME}"
+    courses_sitemap_paginated_file_path = courses_sitemap_index_file_path.replace(".xml", f"_{index}.xml")
+
+    sitemap_provider = create_sitemap_provider(
+        provider_type=SITEMAP_PROVIDER_TYPE,
+        file_location=courses_sitemap_paginated_file_path,
+    )
+    sitemap_content = sitemap_provider.get_sitemap_content()
+
+    return HttpResponse(
+        content=sitemap_content,
+        content_type='application/xml',
     )
