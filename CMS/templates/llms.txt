@@ -6,12 +6,12 @@ This site never ranks universities, it only provides data so that students can m
 
 ## Services
 
-- [Course Search]({{ course_search_url }}): Allows students to search from the full list of courses using official UK data
+- [Course Search]({{ course_search_url }}): Allows students to search from the full list of courses using official UK data.
 
 ## Support and Documentation
 
-- [How to Use Discover Uni]({{ root_domain }}/how-to): Describes to students how to use the site
+- [How to Use Discover Uni]({{ root_domain }}/how-to): Describes to students how to use the site.
 
 ## Company
 
-- [Office for Students](https://www.officeforstudents.org.uk/): DiscoverUni is part of the Office for Students organisation
+- [Office for Students](https://www.officeforstudents.org.uk/): DiscoverUni is part of the Office for Students organisation.
