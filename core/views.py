@@ -5,6 +5,7 @@ from django.http import (
     JsonResponse,
 )
 from django.shortcuts import render
+from django.urls import reverse
 
 from CMS.settings.base import (
     ROOT_DOMAIN,
@@ -69,7 +70,16 @@ def get_institutions_json(request, language):
 
 
 def robots(request, **kwargs):
-    return render(request, 'robots.txt', content_type='text/plain')
+    sitemap_url = f"{ROOT_DOMAIN}{reverse('sitemap')}"
+    context = {
+        "sitemap_url": sitemap_url,
+    }
+    return render(
+        request=request,
+        template_name="robots.txt",
+        context=context,
+        content_type="text/plain",
+    )
 
 
 def sitemap_primary(request, **kwargs):
