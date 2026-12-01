@@ -13,6 +13,7 @@ from core.views import (
     courses_sitemap_index,
     courses_sitemap_paginated,
     institutions_sitemap,
+    llms,
     robots,
     sitemap_primary,
 )
@@ -28,6 +29,7 @@ from . import welsh_urls
 urlpatterns = [
     path('documents/', include(wagtaildocs_urls)),
     path('robots.txt', robots, name='robots'),
+    path('llms.txt', llms, name='llms'),
     path('sitemap.xml', sitemap_primary, name='sitemap'),
     path('sitemaps/cms_pages.xml', sitemap, name='cms_sitemap'),
     path('sitemaps/institutions.xml', institutions_sitemap, name='institutions_sitemap'),

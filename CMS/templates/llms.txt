@@ -1,0 +1,17 @@
+# Discover Uni
+
+Discover Uni is an official source of information about higher education across the UK.
+It provides information, advice and guidance to support students to find out about higher education options and make a decision which is right for them.
+This site never ranks universities, it only provides data so that students can make informed choices.
+
+## Services
+
+- [Course Search]({{ course_search_url }}): Allows students to search from the full list of courses using official UK data
+
+## Support and Documentation
+
+- [How to Use Discover Uni]({{ root_domain }}/how-to): Describes to students how to use the site
+
+## Company
+
+- [Office for Students](https://www.officeforstudents.org.uk/): DiscoverUni is part of the Office for Students organisation
