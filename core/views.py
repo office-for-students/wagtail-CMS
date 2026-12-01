@@ -82,6 +82,19 @@ def robots(request, **kwargs):
     )
 
 
+def llms(request, **kwargs):
+    context = {
+        "root_domain": ROOT_DOMAIN,
+        "course_search_url": f"{ROOT_DOMAIN}{reverse('course_finder_results')}",
+    }
+    return render(
+        request=request,
+        template_name="llms.txt",
+        context=context,
+        content_type="text/plain",
+    )
+
+
 def sitemap_primary(request, **kwargs):
     context = {
         "root_domain": ROOT_DOMAIN,
