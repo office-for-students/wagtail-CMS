@@ -2,7 +2,8 @@
 {% load static discover_uni_tags sass_tags %}
 
 {% block title %}
-    {% get_translation key='course_search' language=lang %} | {% get_translation key='discover_uni' language=lang %}
+    {{ subject_title }} {% get_translation key='course' language=lang %} |
+    {% get_translation key='discover_uni' language=lang %}
 {% endblock %}
 
 {% block extra_css %}
