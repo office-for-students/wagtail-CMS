@@ -1,4 +1,4 @@
-from structured_data.builders.breadcrumb_structured_data import (
+from structured_data.builders.breadcrumb_builder import (
     build_breadcrumb_json_ld,
 )
 
@@ -7,6 +7,7 @@ def build_page_json_ld(
         *,
         page_url,
         main_entity,
+        page_type="WebPage",
         page_title=None,
         page_language=None,
         entities=None,
@@ -14,7 +15,7 @@ def build_page_json_ld(
         breadcrumb_items=None,
 ):
     """
-    Build a generic Schema.org WebPage graph.
+    Build a generic Schema.org page graph.
     """
 
     if not isinstance(main_entity, dict):
@@ -25,9 +26,9 @@ def build_page_json_ld(
     if not main_entity_id:
         raise ValueError("The main entity must contain an @id.")
 
-    webpage = {
-        "@type": "WebPage",
-        "@id": f"{page_url.rstrip('/')}#webpage",
+    page = {
+        "@type": page_type,
+        "@id": f"{page_url.rstrip('/')}#{page_type}",
         "url": page_url,
         "name": page_title or main_entity.get("name", ""),
         "mainEntity": {
@@ -36,10 +37,10 @@ def build_page_json_ld(
     }
 
     if mentions:
-        webpage["mentions"] = mentions
+        page["mentions"] = mentions
 
     if page_language:
-        webpage["inLanguage"] = page_language
+        page["inLanguage"] = page_language
 
     graph = [main_entity]
     graph.extend(entities or [])
@@ -51,12 +52,12 @@ def build_page_json_ld(
         )
 
         if breadcrumb:
-            webpage["breadcrumb"] = {
+            page["breadcrumb"] = {
                 "@id": breadcrumb["@id"],
             }
             graph.append(breadcrumb)
 
-    graph.append(webpage)
+    graph.append(page)
 
     _validate_graph(graph)
 

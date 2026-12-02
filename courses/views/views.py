@@ -23,9 +23,9 @@ from courses.models import (
     CourseManagePage,
 )
 from courses.views.tariff_affected_courses import TARIFF_AFFECTED_COURSES
-from structured_data.builders.course_structured_data import build_course_json_ld
+from structured_data.builders.course_builder import build_course_json_ld
 from structured_data.builders.page_builder import build_page_json_ld
-from structured_data.builders.dataset_structured_data import build_dataset_json_ld
+from structured_data.builders.dataset_builder import build_dataset_json_ld
 from structured_data.serialiser import serialise_json_ld
 
 logger = logging.getLogger(__name__)
