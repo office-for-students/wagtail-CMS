@@ -1,11 +1,22 @@
-
-from django.shortcuts import redirect, render
+from django.shortcuts import (
+    redirect,
+    render,
+)
 from django.urls import reverse
 
 from CMS.enums import enums
 from CMS.translations import term_for_key
-from core.utils import get_new_landing_page_for_language, get_page_for_language
-from institutions.models import Institution, InstitutionDetailPage
+from core.utils import (
+    get_new_landing_page_for_language,
+    get_page_for_language,
+)
+from institutions.models import (
+    Institution,
+    InstitutionDetailPage,
+)
+from structured_data.builders.institution_builder import build_institution_json_ld
+from structured_data.builders.page_builder import build_page_json_ld
+from structured_data.serialiser import serialise_json_ld
 
 AFFILIATE_INSTITUTIONS = "affiliated"
 PENDING_INSTITUTIONS = "pending"
@@ -36,7 +47,6 @@ def get_tef_status(institution):
                 return TEF_INSTITUTIONS
     else:
         return institution.pub_ukprn_country_code
-
 
 
 def institution_detail(request, institution_id, language=enums.languages.ENGLISH):
@@ -73,6 +83,44 @@ def institution_detail(request, institution_id, language=enums.languages.ENGLISH
     context["totals_string"] = term_for_key("courses_at_this_uni", language=language).format(
         institution.total_number_of_courses)
 
+    student_union_entities = []
+
+    for union in getattr(institution, "student_unions", []) or []:
+        union_name = union.display_name()
+        union_url = union.display_url()
+
+        if not union_name and not union_url:
+            continue
+
+        union_entity = {
+            "@type": "Organization",
+        }
+
+        if union_name:
+            union_entity["name"] = union_name
+
+        if union_url:
+            union_entity["url"] = union_url
+
+        student_union_entities.append(union_entity)
+
+    page_url = request.build_absolute_uri(request.path)
+
+    institution_data = build_institution_json_ld(
+        institution=institution,
+        page_url=page_url,
+    )
+
+    page_data = build_page_json_ld(
+        page_url=page_url,
+        page_title=institution.pub_ukprn_name,
+        main_entity=institution_data,
+        breadcrumb_items=context.get("breadcrumb_items"),
+        mentions=student_union_entities,
+    )
+
+    context["structured_data"] = serialise_json_ld(page_data)
+
     return render(request, 'institution/institution_detail.html', context)
 
 
@@ -101,7 +149,8 @@ def get_tef_body_copy_context(institution, language, status, tef_context, affili
             institution_name=tef_context["name"]
         )
         tef_context["right_button"] = term_for_key("find_out_more_about_tef", language=language)
-        tef_context["right_link"] = "https://discoveruni.gov.uk/how-do-i-choose-course/quality-and-standards/#teaching_excellence_and_student_outcomes_framework_(tef)"
+        tef_context[
+            "right_link"] = "https://discoveruni.gov.uk/how-do-i-choose-course/quality-and-standards/#teaching_excellence_and_student_outcomes_framework_(tef)"
     if status == TEF_INSTITUTIONS:
         tef_context["head_copy"] = term_for_key("participated_in_tef_awarded", language=language)
         tef_context["left_copy"] = None
@@ -109,7 +158,8 @@ def get_tef_body_copy_context(institution, language, status, tef_context, affili
         tef_context["left_link"] = institution.tef_outcome["outcome_url"]
         tef_context["right_copy"] = None
         tef_context["right_button"] = term_for_key("find_out_more_about_tef", language=language)
-        tef_context["right_link"] = "https://discoveruni.gov.uk/how-do-i-choose-course/quality-and-standards/#teaching_excellence_and_student_outcomes_framework_(tef)"
+        tef_context[
+            "right_link"] = "https://discoveruni.gov.uk/how-do-i-choose-course/quality-and-standards/#teaching_excellence_and_student_outcomes_framework_(tef)"
     if status == PENDING_INSTITUTIONS:
         print("pending == true")
         tef_context["left_copy"] = None
@@ -117,7 +167,8 @@ def get_tef_body_copy_context(institution, language, status, tef_context, affili
         tef_context["left_link"] = None
         tef_context["right_copy"] = term_for_key("participated_in_tef_pending", language=language)
         tef_context["right_button"] = term_for_key("find_out_more_about_tef", language=language)
-        tef_context["right_link"] = "https://discoveruni.gov.uk/how-do-i-choose-course/quality-and-standards/#teaching_excellence_and_student_outcomes_framework_(tef)"
+        tef_context[
+            "right_link"] = "https://discoveruni.gov.uk/how-do-i-choose-course/quality-and-standards/#teaching_excellence_and_student_outcomes_framework_(tef)"
     if status == WALES_INSTITUTIONS:
         tef_context["left_copy"] = term_for_key("medr_explanation", language=language)
         tef_context["left_button"] = term_for_key("more_about_medr", language=language)
@@ -143,10 +194,11 @@ def get_tef_body_copy_context(institution, language, status, tef_context, affili
     if status == TEF_NO_TEF_INSTITUTIONS:
         tef_context["right_copy"] = term_for_key("participated_in_tef_excluded", language=language)
         tef_context["right_button"] = term_for_key("find_out_more_about_tef", language=language)
-        tef_context["right_link"] = "https://discoveruni.gov.uk/how-do-i-choose-course/quality-and-standards/#teaching_excellence_and_student_outcomes_framework_(tef)"
-
+        tef_context[
+            "right_link"] = "https://discoveruni.gov.uk/how-do-i-choose-course/quality-and-standards/#teaching_excellence_and_student_outcomes_framework_(tef)"
 
     tef_context["status"] = status
+
 
 def generate_tef_context(institution, language, status):
     print("status", status)
