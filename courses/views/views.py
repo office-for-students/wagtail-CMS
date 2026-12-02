@@ -25,6 +25,7 @@ from courses.models import (
 from courses.views.tariff_affected_courses import TARIFF_AFFECTED_COURSES
 from structured_data.builders.course_structured_data import build_course_json_ld
 from structured_data.builders.page_builder import build_page_json_ld
+from structured_data.builders.dataset_structured_data import build_dataset_json_ld
 from structured_data.serialiser import serialise_json_ld
 
 logger = logging.getLogger(__name__)
@@ -324,10 +325,36 @@ def courses_detail(request, institution_id, course_id, kis_mode, language=enums.
         institution_id=institution_id,
     )
 
+    dataset_data = build_dataset_json_ld(
+        page_url=page_url,
+        name="Course statistics",
+        description=(
+            "Statistical information about graduate earnings, "
+            "employment outcomes, job types, student satisfaction, "
+            "graduate perceptions of work and skills, student "
+            "continuation, entry qualifications and UCAS tariff points. "
+            "Some statistics may be unavailable or aggregated at "
+            "subject level where there is insufficient course-level data."
+        ),
+        dataset_id="course-statistics",
+        about_id=course_data["@id"],
+        variables_measured=[
+            "Graduate earnings",
+            "Graduate employment outcomes",
+            "Graduate job types",
+            "Student satisfaction",
+            "Graduate perceptions of work and skills",
+            "Student continuation",
+            "Entry qualifications",
+            "UCAS tariff points",
+        ]
+    )
+
     page_data = build_page_json_ld(
         page_url=page_url,
         page_title=course.display_title(),
         main_entity=course_data,
+        entities=[dataset_data],
         breadcrumb_items=context.get("breadcrumb_items"),
     )
 
