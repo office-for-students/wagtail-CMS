@@ -16,15 +16,11 @@ from core.views import (
 )
 from courses import (
     urls as courses_urls,
-)
-from courses import (
     views as course_views,
 )
-
 # apw added.
 from courses.views import regional_earnings
 from institutions import urls as institution_urls
-
 from . import welsh_urls
 
 urlpatterns = [
@@ -39,6 +35,7 @@ urlpatterns = [
     path('v2/widget/', include('v2_widget.urls')),
     path('v2/Widget/', include('v2_widget.urls')),
     path('course-finder/', include('coursesearch.urls')),
+    path('subject/', include('subject_dir.urls')),
     path('course-details/', include(courses_urls)),
     path('institution-details/', include(institution_urls)),
     path('course-comparison/', course_views.compare_courses, name="course_comparison"),
