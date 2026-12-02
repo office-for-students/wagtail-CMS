@@ -6,22 +6,21 @@ from pydantic import ValidationError
 
 from CMS.enums import enums
 from core.models import NonWagtailPage
-from core.utils import (
-    get_language,
-)
 from subject_dir.models import SubjectDirectoryResponse
 
 
 def subject_directory(request, subject_code: str, language: str = enums.languages.ENGLISH):
     """View for subject directory for a given subject code"""
-    page = NonWagtailPage()
-    page.language = language
 
     response = get_response_for_subject_code(subject_code)
 
-    lang = get_language(request.path)
+    subject_title = getattr(response.subject, language)
+
+    page = NonWagtailPage()
+    page.language = language
+    page.search_description = f"View a list of all courses in {subject_title} on DiscoverUni using official UK data"
     context = {
-        "subject_title": getattr(response.subject, lang),
+        "subject_title": getattr(response.subject, language),
         "lang": language,
         "page": page,
     }
