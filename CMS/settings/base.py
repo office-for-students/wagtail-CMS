@@ -101,6 +101,7 @@ INSTALLED_APPS = [
     "errors.apps.ErrorsConfig",
     "home.apps.HomeConfig",
     "institutions.apps.InstitutionsConfig",
+    "subject_dir.apps.SubjectDirConfig",
     "cookie",
     "v2_widget",
     "api",
