@@ -1,6 +1,14 @@
 from django.db import models
-from wagtail.admin.panels import FieldPanel, PageChooserPanel
-from wagtail.blocks import CharBlock, PageChooserBlock, StreamBlock, StructBlock
+from wagtail.admin.panels import (
+    FieldPanel,
+    PageChooserPanel,
+)
+from wagtail.blocks import (
+    CharBlock,
+    PageChooserBlock,
+    StreamBlock,
+    StructBlock,
+)
 from wagtail.fields import StreamField
 from wagtail.models import Page
 
@@ -30,8 +38,10 @@ class DiscoverUniBasePage(Page):
 
     def url_for_language(self):
         language = enums.languages.WELSH if self.is_english() else enums.languages.ENGLISH
-        return self.translated_page.url if self.translated_page else get_page_for_language(language,
-                                                                                           self.__class__.objects.all()).url
+        return self.translated_page.url if self.translated_page else get_page_for_language(
+            language,
+            self.__class__.objects.all(),
+        ).url
 
     class Meta:
         abstract = True
@@ -62,21 +72,25 @@ class SimpleMenuItem(StructBlock):
 
 class MultiMenuItem(StructBlock):
     label = CharBlock(required=True)
-    menu_items = StreamBlock([
-        ('simple_menu_item', SimpleMenuItem())
-    ], icon='arrow-left', label='Items')
+    menu_items = StreamBlock(
+        [
+            ('simple_menu_item', SimpleMenuItem()),
+        ], icon='arrow-left', label='Items',
+    )
 
 
 class Menu(models.Model):
     name = models.CharField(max_length=255)
-    menu_items = StreamField([
-        ('simple_menu_item', SimpleMenuItem()),
-        ('multi_menu_item', MultiMenuItem())
-    ])
+    menu_items = StreamField(
+        [
+            ('simple_menu_item', SimpleMenuItem()),
+            ('multi_menu_item', MultiMenuItem()),
+        ],
+    )
 
     panels = [
         FieldPanel('name'),
-        FieldPanel('menu_items')
+        FieldPanel('menu_items'),
     ]
 
     def __str__(self):
@@ -85,14 +99,25 @@ class Menu(models.Model):
 
 class Footer(models.Model):
     name = models.CharField(max_length=255)
-    footer_items = StreamField([
-        ('footer_item', SimpleMenuItem()),
-    ])
+    footer_items = StreamField(
+        [
+            ('footer_item', SimpleMenuItem()),
+        ],
+    )
 
     panels = [
         FieldPanel('name'),
-        FieldPanel('footer_items')
+        FieldPanel('footer_items'),
     ]
 
     def __str__(self):
         return self.name
+
+
+class NonWagtailPage:
+    """Class used for pages that are not stored on wagtail.
+    These are required to have a language to render shared components."""
+    language = "en"
+
+    def get_language(self):
+        return self.language
