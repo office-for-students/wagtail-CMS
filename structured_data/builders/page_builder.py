@@ -10,6 +10,7 @@ def build_page_json_ld(
         page_title=None,
         page_language=None,
         entities=None,
+        mentions=None,
         breadcrumb_items=None,
 ):
     """
@@ -33,6 +34,9 @@ def build_page_json_ld(
             "@id": main_entity_id,
         },
     }
+
+    if mentions:
+        webpage["mentions"] = mentions
 
     if page_language:
         webpage["inLanguage"] = page_language
