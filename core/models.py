@@ -49,6 +49,9 @@ class DiscoverUniBasePage(Page):
             self.__class__.objects.all(),
         ).url
 
+    class Meta:
+        abstract = True
+
     def manage_link(self):
         from courses.models import CourseManagePage
         bookmark_page = get_page_for_language(self.get_language(), CourseManagePage.objects.all())
@@ -162,3 +165,12 @@ class Footer(models.Model):
 
     def __str__(self):
         return self.name
+
+
+class NonWagtailPage:
+    """Class used for pages that are not stored on wagtail.
+    These are required to have a language to render shared components."""
+    language = "en"
+
+    def get_language(self):
+        return self.language

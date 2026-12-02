@@ -1,22 +1,16 @@
 from django.shortcuts import render
 
 from CMS.enums import enums
+from core.models import NonWagtailPage
 from core.utils import get_page_for_language
 from coursesearch.models import CourseFinderResults
-
-# page not in wagtail, so needs to have the language set for some shared parts to render correctly
-class Page:
-    language = "en"
-
-    def get_language(self):
-        return self.language
 
 
 def course_finder_results_new(request, language=enums.languages.ENGLISH):
     get_page_for_language(language, CourseFinderResults.objects.all())
     path = request.path.replace("/en/", "/")
 
-    page = Page()
+    page = NonWagtailPage()
     page.language = language
 
     if language == enums.languages.ENGLISH:
@@ -26,8 +20,7 @@ def course_finder_results_new(request, language=enums.languages.ENGLISH):
     context = {
         "lang": language,
         "translated_url": translated_url,
-        "page": page
+        "page": page,
     }
 
     return render(request, "coursefinder/course_finder_results.html", context)
-
