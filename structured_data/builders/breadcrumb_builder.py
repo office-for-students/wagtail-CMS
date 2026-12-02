@@ -1,6 +1,6 @@
 def build_breadcrumb_json_ld(items, breadcrumb_id):
     """
-    Build a Schema.org BreadcrumbList from ordered items.
+    Build a Schema.org BreadcrumbList from ordered items
     """
 
     if not items:
