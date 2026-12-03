@@ -1,5 +1,8 @@
 <div class="subject-directory__main">
+    {% include "subject_dir/breadcrumbs.temp.html" %}
     <h1>{{ subject_title }} courses</h1>
+
+    {% include "subject_dir/smart_search.html" %}
 
     <hr>
     {% for course in courses %}

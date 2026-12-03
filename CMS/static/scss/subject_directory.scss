@@ -6,6 +6,10 @@
     max-width: 1200px;
     margin: 4rem auto;
 
+    h1 {
+      margin-bottom: 2rem;
+    }
+
     .course-listing {
       a {
         font-weight: bold;
@@ -14,6 +18,62 @@
 
       p {
         color: $helper-grey;
+      }
+    }
+
+    .smart-search {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      padding: 1.5rem 2rem;
+      background-color: $background-grey;
+      border: $ux-grey-1 1px solid;
+      border-radius: 1rem;
+
+      input {
+        padding: 0.5rem 1rem;
+        border: $blue1 2px solid;
+        border-radius: 10rem;
+
+        &:focus {
+          outline: 3px solid $blue1;
+          outline-offset: 2px;
+        }
+      }
+
+      &__search-by {
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        gap: 1rem;
+
+        /* Hide the radio visually, but keep it available to keyboards and screen readers */
+        input[type="radio"] {
+          position: absolute;
+          opacity: 0;
+        }
+
+        label {
+          display: inline-block;
+          padding: 0.5em 1em;
+          margin: 0;
+          border: 2px solid $blue1;
+          border-radius: 10rem;
+          cursor: pointer;
+          transition: background 0.2s ease-in-out;
+        }
+
+        /* Selected state */
+        input:checked + label {
+          background: $blue2;
+          color: #fff;
+        }
+
+        /* Visible keyboard focus */
+        input:focus-visible + label {
+          outline: 3px solid $blue1;
+          outline-offset: 2px;
+        }
       }
     }
   }
