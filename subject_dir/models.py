@@ -2,7 +2,7 @@
 from pydantic import BaseModel
 
 
-class SubjectDirectoryResponse(BaseModel):
+class SubjectDirResponse(BaseModel):
     subject: SubjectTitle
     keys: dict[str, str]
     data: list[SubjectDirCourseMin]
@@ -26,3 +26,11 @@ class SubjectDirCourseMin(BaseModel):
     ix: str
     iw: str | None = None
     s: list[str]
+
+
+class SubjectDirCourse(BaseModel):
+    title: str
+    institution: str
+    length: int | None = None
+    mode: str
+    url: str
