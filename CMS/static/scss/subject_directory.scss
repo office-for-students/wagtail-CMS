@@ -1,7 +1,20 @@
+@import "variables";
+
 .subject-directory {
   &__main {
     width: 90vw;
     max-width: 1200px;
     margin: 4rem auto;
+
+    .course-listing {
+      a {
+        font-weight: bold;
+        color: $blue1;
+      }
+
+      p {
+        color: $helper-grey;
+      }
+    }
   }
 }
