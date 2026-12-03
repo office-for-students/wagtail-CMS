@@ -10,29 +10,31 @@ from wagtail.documents import urls as wagtaildocs_urls
 
 from core import views as core_views
 from core.views import (
-    content_sitemap,
+    courses_sitemap_index,
+    courses_sitemap_paginated,
+    institutions_sitemap,
+    llms,
     robots,
-    sitemap_new,
+    sitemap_primary,
 )
 from courses import (
     urls as courses_urls,
-)
-from courses import (
     views as course_views,
 )
-
 # apw added.
 from courses.views import regional_earnings
 from institutions import urls as institution_urls
-
 from . import welsh_urls
 
 urlpatterns = [
     path('documents/', include(wagtaildocs_urls)),
     path('robots.txt', robots, name='robots'),
-    path('sitemap.xml', sitemap_new, name='sitemap'),
-    path('sitemaps/content.xml', content_sitemap, name='content_sitemap'),
-    path('sitemaps/general.xml', sitemap, name='cms_sitemap'),
+    path('llms.txt', llms, name='llms'),
+    path('sitemap.xml', sitemap_primary, name='sitemap'),
+    path('sitemaps/cms_pages.xml', sitemap, name='cms_sitemap'),
+    path('sitemaps/institutions.xml', institutions_sitemap, name='institutions_sitemap'),
+    path('sitemaps/courses.xml', courses_sitemap_index, name='courses_sitemap_index'),
+    path('sitemaps/courses_<int:index>.xml', courses_sitemap_paginated, name='courses_sitemap_paginated'),
     path('feedback', core_views.submit_feedback, name='submit_feedback'),
     path('jsonfiles/subjects', core_views.get_subjects_json, name='jsonfiles_subjects'),
     path('jsonfiles/institutions/<str:language>/', core_views.get_institutions_json, name='jsonfiles_institutions'),
