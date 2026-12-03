@@ -50,7 +50,7 @@
         {# Override this in templates to add extra stylesheets #}
     {% endblock %}
 
-    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.3.1/jquery.min.js"></script>
+    <script src="{% static 'vendor/jquery.min.js' %}"></script>
     <script type="text/javascript" src="{% get_static_prefix %}js/main.js?{% code_version %}"></script>
     <script type="text/javascript" src="{% get_static_prefix %}js/load-error-popup.js?{% code_version %}"></script>
     {# Google Analytics is only loaded by cookie.js after the user accepts analytics cookies. #}
@@ -66,11 +66,11 @@
 
 
     <!-- Bootstrap - Latest compiled and minified CSS -->
-    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.0/css/bootstrap.min.css">
+    <link rel="stylesheet" href="{% static 'vendor/bootstrap.min.css' %}">
     <!-- Bootstrap - bundle library -->
-    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.0/js/bootstrap.bundle.min.js"></script>
+    <script src="{% static 'vendor/bootstrap.bundle.min.js' %}"></script>
     <!-- Bootstrap - Latest compiled JavaScript -->
-    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.0/js/bootstrap.min.js"></script>
+    <script src="{% static 'vendor/bootstrap.min.js' %}"></script>
     <script type="text/javascript" src="{% static 'js/compare-events.js' %}"></script>
 
 
