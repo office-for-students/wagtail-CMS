@@ -1,4 +1,10 @@
 <div class="subject-directory__main">
     <h1>{{ subject_title }} courses</h1>
+
+    <hr>
+    {% for course in courses %}
+        {% include "subject_dir/course_listing.html" with course=course %}
+        <hr>
+    {% endfor %}
 </div>
 
