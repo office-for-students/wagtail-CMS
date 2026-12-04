@@ -3,15 +3,20 @@ function initialisePagination() {
 
     const listingsContainer = document.getElementById("course-listings");
     const smartSearchInput = document.getElementById("smart-search");
+    const searchByRadios = document.getElementById("search-by-radio-buttons");
     const pageButtonsContainer = document.getElementById("page-buttons-container");
     const prevBtn = document.getElementById("prev");
     const nextBtn = document.getElementById("next");
     const currentPageText = document.getElementById("current-page");
 
     const courseListings = Array.from(listingsContainer.querySelectorAll(".course-listing"));
-    // Pre-compute lowercase text so searching is fast
-    const texts = courseListings.map(c => c.textContent.toLowerCase());
+    const texts = {
+        course: courseListings.map(c => c.dataset.course),
+        institution: courseListings.map(c => c.dataset.institution),
+        both: courseListings.map(c => `${c.dataset.course} ${c.dataset.institution}`),
+    };
 
+    let mode = "both";
     let searchResults = courseListings;  // cards matching the current search
     let currentPage = 1;
 
@@ -33,11 +38,20 @@ function initialisePagination() {
         nextBtn.disabled = currentPage === totalPages;
     }
 
-    smartSearchInput.addEventListener("input", e => {
-        const query = e.target.value.trim().toLowerCase();
-        searchResults = query ? courseListings.filter((_, i) => texts[i].includes(query)) : courseListings;
+    function applyFilters() {
+        const query = smartSearchInput.value.trim().toLowerCase();
+        const haystack = texts[mode];
+        searchResults = query ? courseListings.filter((_, i) => haystack[i].includes(query)) : courseListings;
         currentPage = 1;
         render();
+    }
+
+    smartSearchInput.addEventListener("input", applyFilters);
+    searchByRadios.addEventListener("change", e => {
+        if (e.target.name === "search-by") {
+            mode = e.target.value;
+            applyFilters();
+        }
     });
 
     prevBtn.addEventListener("click", () => {
