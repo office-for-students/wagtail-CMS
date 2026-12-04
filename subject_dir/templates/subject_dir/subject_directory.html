@@ -5,9 +5,16 @@
     {% include "subject_dir/smart_search.html" %}
 
     <hr>
-    {% for course in courses %}
-        {% include "subject_dir/course_listing.html" with course=course %}
-        <hr>
-    {% endfor %}
+    <div id="course-listings">
+        {% for course in courses %}
+            {% include "subject_dir/course_listing.html" with course=course %}
+        {% endfor %}
+    </div>
+
+    <div id="page-buttons-container" class="d-flex flex-row justify-content-center">
+        <button id="prev">Previous</button>
+        <p id="current-page"></p>
+        <button id="next">Next</button>
+    </div>
 </div>
 
