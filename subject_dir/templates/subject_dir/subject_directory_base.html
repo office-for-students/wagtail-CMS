@@ -10,6 +10,10 @@
     <link href="{% sass_src 'scss/subject_directory.scss' %}?{% code_version %}" rel="stylesheet" type="text/css">
 {% endblock extra_css %}
 
+{% block extra_js %}
+    <script type="text/javascript" src="{% static 'js/subject_directory.js' %}"></script>
+{% endblock %}
+
 {% block content %}
     {% include "subject_dir/subject_directory.html" %}
 {% endblock content %}
