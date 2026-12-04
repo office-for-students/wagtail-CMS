@@ -1,6 +1,6 @@
 <div class="course-listing"
-     data-course-title="{{ course.title }}"
-     data-institution="{{ course.institution }}"
+     data-course="{{ course.title|lower }}"
+     data-institution="{{ course.institution|lower }}"
 >
     <a href="{{ course.url }}">{{ course.title }} - {{ course.institution }}</a>
     <p>{% if course.length %}{{ course.length }} years | {% endif %}{{ course.mode }}</p>
