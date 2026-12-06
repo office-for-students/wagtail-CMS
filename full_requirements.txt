@@ -37,7 +37,7 @@ django_compressor==4.6.0
 djangorestframework==3.18.3
 draftjs_exporter==7.3.1
 et_xmlfile==2.0.0
-filelock==4.2.4
+filelock==4.3.0
 filetype==1.2.0
 gunicorn==26.2.0
 idna==3.20
