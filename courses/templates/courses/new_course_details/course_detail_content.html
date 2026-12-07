@@ -98,7 +98,12 @@
         });
         var $items = $('.nav-item');
 
-        $items.on('click', function () {
+        $items.on('click', function (e) {
+            // If the click came from the link (or something inside it), the link has
+            // already handled it, so don't re-trigger it
+            if ($(e.target).closest('a').length) {
+                return;
+            }
             var selectedIndex = $items.index(this);
             $items.eq(selectedIndex).find('a').trigger('click');
         });
