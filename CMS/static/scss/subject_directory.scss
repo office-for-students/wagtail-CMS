@@ -76,5 +76,40 @@
         }
       }
     }
+
+    #page-buttons-container {
+      gap: 1rem;
+
+      p {
+        margin: 0;
+      }
+    }
+
+    #prev, #next {
+      background-color: transparent;
+      border: 2px solid $blue1;
+      border-radius: 10rem;
+      padding: 0.5rem 1rem;
+      color: $blue1;
+      font-weight: bold;
+      cursor: pointer;
+      transition: all 0.2s ease-in-out;
+
+      &:hover {
+        background-color: $blue1;
+        color: white;
+      }
+
+      &:focus {
+        outline: 3px solid $blue1;
+        outline-offset: 2px;
+      }
+
+      &:disabled {
+        cursor: not-allowed;
+        opacity: 0.5;
+        pointer-events: none;
+      }
+    }
   }
 }
