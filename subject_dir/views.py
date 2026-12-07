@@ -66,7 +66,9 @@ def build_subject_directory_courses(
     for data in course_data:
         key_identifier = keys_map["identifier_c"]
         key_title = keys_map[f"title_{lang}"]
+        key_title_english = keys_map["title_en"]
         key_institution = keys_map[f"institution_name_{lang}"]
+        key_institution_english = keys_map["institution_name_en"]
         key_length = keys_map["length_of_course"]
 
         identifier = getattr(data, key_identifier)
@@ -74,6 +76,12 @@ def build_subject_directory_courses(
         institution = getattr(data, key_institution)
         length = getattr(data, key_length)
         institution_id, course_id, mode = identifier.split("/")
+
+        # Get English parameters if there is no Welsh, as a fallback
+        if title is None:
+            title = getattr(data, key_title_english)
+        if institution is None:
+            institution = getattr(data, key_institution_english)
 
         url = build_du_link_for_course(
             institution_id=institution_id,
@@ -89,6 +97,7 @@ def build_subject_directory_courses(
             "mode": mode,
             "url": url,
         }
+        print(course)
         valid_course = SubjectDirCourse.model_validate(course)
         courses.append(valid_course)
 
