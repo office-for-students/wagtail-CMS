@@ -6,6 +6,14 @@
     max-width: 1200px;
     margin: 4rem auto;
 
+    .breadcrumbs-main {
+      a {
+        font-weight: 400;
+        text-decoration: underline;
+        color: $royal-blue;
+      }
+    }
+
     h1 {
       margin-bottom: 2rem;
     }
@@ -13,7 +21,8 @@
     .course-listing {
       a {
         font-weight: bold;
-        color: $blue1;
+        text-decoration: underline;
+        color: $royal-blue;
       }
 
       p {
@@ -57,7 +66,7 @@
           display: inline-block;
           padding: 0.5em 1em;
           margin: 0;
-          border: 2px solid $blue1;
+          border: 2px solid $royal-blue;
           border-radius: 10rem;
           cursor: pointer;
           transition: background 0.2s ease-in-out;
@@ -65,7 +74,7 @@
 
         /* Selected state */
         input:checked + label {
-          background: $blue2;
+          background: $royal-blue;
           color: #fff;
         }
 
