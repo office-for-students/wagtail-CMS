@@ -7,7 +7,9 @@
 
     {% include "subject_dir/smart_search.html" %}
 
-    <b><span id="course-results-count"></span> {{ subject_title }} course(s)</b>
+    <p class="courses-count">
+        <span id="course-results-count">{{ courses|length }}</span> {{ subject_title }}course(s)
+    </p>
 
     <hr>
     <div id="course-listings">
@@ -16,7 +18,7 @@
         {% endfor %}
     </div>
 
-    <div id="page-buttons-container" class="d-flex flex-row justify-content-center align-items-center">
+    <div id="page-buttons-container" class="hidden flex-row justify-content-center align-items-center">
         <button id="prev">Previous</button>
         <p id="current-page"></p>
         <button id="next">Next</button>
