@@ -2,6 +2,7 @@ function initialisePagination() {
     const PAGE_SIZE = 25;
 
     const listingsContainer = document.getElementById("course-listings");
+    const smartSearchContainer = document.getElementById("smart-search-container");
     const smartSearchInput = document.getElementById("smart-search");
     const searchByRadios = document.getElementById("search-by-radio-buttons");
     const pageButtonsContainer = document.getElementById("page-buttons-container");
@@ -66,8 +67,10 @@ function initialisePagination() {
     });
 
     // Reveal controls only when JS is running
-    smartSearchInput.hidden = false;
-    pageButtonsContainer.hidden = false;
+    smartSearchContainer.classList.remove("hidden")
+    smartSearchContainer.classList.add("d-flex")
+    pageButtonsContainer.classList.remove("hidden")
+    pageButtonsContainer.classList.add("d-flex")
 
     render();
 }
