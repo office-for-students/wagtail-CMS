@@ -8,6 +8,7 @@ function initialisePagination() {
     const prevBtn = document.getElementById("prev");
     const nextBtn = document.getElementById("next");
     const currentPageText = document.getElementById("current-page");
+    const coursesCountText = document.getElementById("course-results-count");
 
     const courseListings = Array.from(listingsContainer.querySelectorAll(".course-listing"));
     const texts = {
@@ -34,6 +35,7 @@ function initialisePagination() {
         currentPageText.textContent = searchResults.length
             ? `Page ${currentPage} of ${totalPages} (${searchResults.length} results)`
             : "No results";
+        coursesCountText.textContent = searchResults.length
         prevBtn.disabled = currentPage === 1;
         nextBtn.disabled = currentPage === totalPages;
     }

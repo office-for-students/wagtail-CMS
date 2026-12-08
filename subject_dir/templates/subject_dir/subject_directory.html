@@ -4,6 +4,8 @@
 
     {% include "subject_dir/smart_search.html" %}
 
+    <b><span id="course-results-count"></span> {{ subject_title }} course(s)</b>
+
     <hr>
     <div id="course-listings">
         {% for course in courses %}
