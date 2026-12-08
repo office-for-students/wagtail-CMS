@@ -3,6 +3,7 @@ from pydantic import BaseModel
 
 
 class SubjectDirResponse(BaseModel):
+    lastUpdated: str
     subject: SubjectTitle
     keys: dict[str, str]
     data: list[SubjectDirCourseMin]
