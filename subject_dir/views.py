@@ -1,8 +1,10 @@
 import json
 import logging
+from datetime import datetime
 
 from django.shortcuts import render
 from django.urls import reverse
+from django.utils.formats import date_format
 from pydantic import ValidationError
 
 from CMS.enums import enums
@@ -31,9 +33,13 @@ def subject_directory(request, subject_code: str, language: str = enums.language
         response.keys,
         language,
     )
+    last_updated = response.lastUpdated
+    last_updated_date = datetime.strptime(last_updated, "%Y%m%d%H%M%S")
+    last_updated_text = date_format(last_updated_date, "jS F Y")
 
     context = {
         "subject_title": getattr(response.subject, language),
+        "last_updated": last_updated_text,
         "courses": courses,
         "lang": language,
         "page": page,

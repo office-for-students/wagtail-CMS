@@ -1,6 +1,9 @@
 <div class="subject-directory__main">
     {% include "subject_dir/breadcrumbs.temp.html" %}
-    <h1>{{ subject_title }} courses</h1>
+    <div class="d-flex align-items-baseline justify-content-between">
+        <h1>{{ subject_title }} courses</h1>
+        <b>Updated {{ last_updated }}</b>
+    </div>
 
     {% include "subject_dir/smart_search.html" %}
 
