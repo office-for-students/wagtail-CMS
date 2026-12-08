@@ -1,31 +1,59 @@
 import json
 
+from django.test import TestCase
+from django.utils.safestring import SafeString
 from structured_data.serialiser import serialise_json_ld
 
+class SerialiseJsonLdTests(TestCase):
+    """Tests for serialising JSON-LD data."""
 
-def test_serialise_json_ld_returns_valid_json():
-    data = {
-        "@context": "https://schema.org",
-        "@type": "Course",
-        "name": "Cwrs cyfrifiadura",
-    }
+    def test_serialises_dictionary_to_json(self):
+        data = {
+            "@type": "WebPage",
+            "name": "Test page",
+        }
 
-    result = serialise_json_ld(data)
+        result = serialise_json_ld(data)
 
-    parsed_result = json.loads(result)
+        self.assertEqual(
+            json.loads(result),
+            data,
+        )
 
-    assert parsed_result == data
+    def test_returns_safe_string(self):
+        data = {"@type": "WebPage"}
 
+        result = serialise_json_ld(data)
 
-def test_serialise_json_ld_escapes_html_sensitive_characters():
-    data = {
-        "@type": "Course",
-        "name": "Course <script> & testing",
-    }
+        self.assertIsInstance(result, SafeString)
 
-    result = serialise_json_ld(data)
+    def test_escapes_html_sensitive_characters(self):
+        data = {
+            "name": "<script>alert('test')</script>",
+            "description": "Research & data",
+        }
 
-    assert "<script>" not in result
-    assert "&" not in result
+        result = serialise_json_ld(data)
 
-    assert json.loads(result)["name"] == "Course <script> & testing"
+        self.assertNotIn("<script>", result)
+        self.assertNotIn("</script>", result)
+        self.assertIn("\\u003C", result)
+        self.assertIn("\\u003E", result)
+        self.assertIn("\\u0026", result)
+
+        # The escaped JSON should still be valid JSON.
+        decoded = json.loads(result)
+
+        self.assertEqual(
+            decoded["name"],
+            "<script>alert('test')</script>",
+        )
+
+    def test_rejects_nan_values(self):
+        data = {
+            "value": float("nan"),
+        }
+
+        with self.assertRaises(ValueError):
+            serialise_json_ld(data)
+
