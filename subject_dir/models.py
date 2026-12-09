@@ -4,14 +4,8 @@ from pydantic import BaseModel
 
 class SubjectDirResponse(BaseModel):
     lastUpdated: str
-    subject: SubjectTitle
     keys: dict[str, str]
     data: list[SubjectDirCourseMin]
-
-
-class SubjectTitle(BaseModel):
-    en: str
-    cy: str
 
 
 class SubjectDirCourseMin(BaseModel):

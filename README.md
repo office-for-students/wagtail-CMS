@@ -58,6 +58,7 @@ $ cp docker-compose.yml.example docker-compose.yml
 | AZURE_ACCOUNT_KEY                     | <azureaccountkey>          | The access key to account for image storage                    |
 | AZURE_ACCOUNT                         | <azureaccount>             | The account for image storage                                  |
 | AZURE_CONTAINER                       | <azurecontainer>           | The container name for image storage                           |
+| AZURE_SUBJECTS_CONTAINER              | <azurecontainer>           | The container name for subject data storage                    |
 | JSONFILES_STORAGE_CONTAINER           | <azurecontainer>           | The container URI for the json files                           |
 | SITEMAP_STORAGE_CONTAINER             | <azurecontainer>           | The container URI for the sitemap files                        |
 | SITEMAP_INSTITUTIONS_LOCATION         | <sitemap file path & name> | Tells the app where the dynamic institutions sitemap is stored |

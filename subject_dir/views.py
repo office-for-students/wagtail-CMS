@@ -15,14 +15,17 @@ from subject_dir.models import (
     SubjectDirCourseMin,
     SubjectDirResponse,
 )
+from subject_dir.storage import get_subjects_from_storage
 
 
 def subject_directory(request, subject_code: str, language: str = enums.languages.ENGLISH):
     """View for subject directory for a given subject code"""
 
-    response = get_response_for_subject_code(subject_code)
+    subjects_data = get_subjects_from_storage()
+    subject_title_map = build_level_1_subject_title_map(subjects_data)
+    subject_title = subject_title_map[subject_code][language]
 
-    subject_title = getattr(response.subject, language)
+    response = get_response_for_subject_code(subject_code)
 
     page = NonWagtailPage()
     page.language = language
@@ -38,7 +41,7 @@ def subject_directory(request, subject_code: str, language: str = enums.language
     last_updated_text = date_format(last_updated_date, "jS F Y")
 
     context = {
-        "subject_title": getattr(response.subject, language),
+        "subject_title": subject_title,
         "last_updated": last_updated_text,
         "courses": courses,
         "lang": language,
@@ -103,7 +106,6 @@ def build_subject_directory_courses(
             "mode": mode,
             "url": url,
         }
-        print(course)
         valid_course = SubjectDirCourse.model_validate(course)
         courses.append(valid_course)
 
@@ -127,3 +129,14 @@ def build_du_link_for_course(
         },
     )
     return f"{BASE_URL}{lang_url}{course_details_path}"
+
+
+def build_level_1_subject_title_map(subjects_data: list[dict[str, str]]):
+    return {
+        subject["code"]: {
+            "en": subject["english_label"],
+            "cy": subject["welsh_label"],
+        }
+        for subject in subjects_data
+        if subject["level"] == "1"
+    }
