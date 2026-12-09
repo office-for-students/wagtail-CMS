@@ -15,6 +15,16 @@ def build_faq_json_ld(page_url, questions, faq_id="faq"):
                 "FAQ items require a question and an answer."
             )
 
+        if not question or not str(question).strip():
+            raise ValueError(
+                "FAQ items require a question and an answer."
+            )
+
+        if not answer or not str(answer).strip():
+            raise ValueError(
+                "FAQ items require a question and an answer."
+            )
+
         faq_items.append({
             "@type": "Question",
             "name": question,
