@@ -7,19 +7,11 @@ STORAGES = {
     "staticfiles": {
         "BACKEND": "django.contrib.staticfiles.storage.StaticFilesStorage",
     },
-    "local": {
+    "azure_subjects": {
         "BACKEND": "django.core.files.storage.FileSystemStorage",
         "OPTIONS": {
             "location": f"{BASE_DIR}/.local",
             "base_url": "/local-files",
-        },
-    },
-    "azure_subjects": {
-        "BACKEND": "storages.backends.azure_storage.AzureStorage",
-        "OPTIONS": {
-            "account_name": AZURE_ACCOUNT_NAME,
-            "account_key": AZURE_ACCOUNT_KEY,
-            "container_name": AZURE_SUBJECTS_CONTAINER,
         },
     },
 }
