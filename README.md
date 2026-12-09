@@ -104,6 +104,12 @@ If you add environment variable to `docker-compose.yml` don't forget to also add
 
 The continuous integration and deployment pipeline for this project is implemented using Azure DevOps pipelines.
 
+### Frontend asset builds
+
+The preprod and prod pipelines fetch the `main` and `search-only` frontend assets from their own Azure Blob Storage account before building the Docker image. The Dockerfile runs `collectstatic`, so the fetch step must remain before the Docker build. Configure each pipeline's variable group (`frontend-preprod` or `frontend-prod`) with `FRONTEND_STORAGE_ACCOUNT`, `FRONTEND_STORAGE_CONTAINER`, and `FRONTEND_TARGET_ENVIRONMENT`; the Azure service connections are `preprod-frontend-storage` and `prod-frontend-storage` respectively. The service connection provides the Azure CLI identity used by `DefaultAzureCredential`.
+
+Preprod normally leaves `FRONTEND_BUILD_ID` and `FRONTEND_EXPECTED_COMMIT` blank and resolves the latest complete build. Prod is a separate pipeline: pass the preprod run's `FRONTEND_BUILD_ID_RESOLVED` and `FRONTEND_COMMIT_RESOLVED` values as its two runtime parameters so the prod account is checked for the matching build and commit. The deploy step writes the resolved build details to `coursesearch/static/searchapp/frontend_build.json` and publishes them in the pipeline summary. The frontend repository's `docs/blob-storage-contract.md` is the source of truth for the blob layout and metadata contract.
+
 ### Continuous Integration
 
 The continuous integration pipeline for the project is defined in yml files in the root of the project, all starting with 'azure-pipelines'.

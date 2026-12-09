@@ -5,13 +5,28 @@ trigger:
 
 pr: none
 
+parameters:
+- name: frontendBuildId
+  displayName: Frontend build ID (blank selects latest complete preprod build)
+  type: string
+  default: ''
+- name: frontendExpectedCommit
+  displayName: Expected frontend commit (optional)
+  type: string
+  default: ''
+
 pool:
   vmImage: 'Ubuntu-latest'
 
 variables:
-  imageName: 'discover-uni:$(Build.BuildId)'
+- group: frontend-preprod
+- name: imageName
+  value: 'discover-uni:$(Build.BuildId)'
 
 steps:
 - template: .azuredevops/azure-template.yml
   parameters:
     dockerId: 'preproddiscoverunicontainerregistry'
+    frontendServiceConnection: 'preprod-frontend-storage'
+    frontendBuildId: ${{ parameters.frontendBuildId }}
+    frontendExpectedCommit: ${{ parameters.frontendExpectedCommit }}

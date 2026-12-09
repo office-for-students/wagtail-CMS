@@ -1,9 +1,17 @@
 parameters:
 - name: dockerId
   type: string
+- name: frontendServiceConnection
+  type: string
+- name: frontendBuildId
+  type: string
+  default: ''
+- name: frontendExpectedCommit
+  type: string
+  default: ''
 - name: pythonVersion
   type: string
-  default: '3.12'
+  default: '3.14'
 
 steps:
 - checkout: self
@@ -32,7 +40,27 @@ steps:
 - script: |
     python -m pip install --upgrade pip setuptools wheel django
     pip install -r $(projectRoot)/requirements.txt
+    pip install -r $(projectRoot)/requirements-deploy.txt
   displayName: 'Install prerequisites'
+
+- task: AzureCLI@2
+  name: fetchFrontend
+  displayName: 'Fetch and validate frontend assets'
+  inputs:
+    azureSubscription: ${{ parameters.frontendServiceConnection }}
+    scriptType: bash
+    scriptLocation: inlineScript
+    workingDirectory: $(projectRoot)
+    inlineScript: |
+      python scripts/fetch_frontend_assets.py \
+        --emit-pipeline-vars \
+        --summary-file "$(Build.ArtifactStagingDirectory)/frontend-build-summary.md"
+  env:
+    FRONTEND_STORAGE_ACCOUNT: $(FRONTEND_STORAGE_ACCOUNT)
+    FRONTEND_STORAGE_CONTAINER: $(FRONTEND_STORAGE_CONTAINER)
+    FRONTEND_TARGET_ENVIRONMENT: $(FRONTEND_TARGET_ENVIRONMENT)
+    FRONTEND_BUILD_ID: ${{ parameters.frontendBuildId }}
+    FRONTEND_EXPECTED_COMMIT: ${{ parameters.frontendExpectedCommit }}
 
 - script: |
     pushd '$(projectRoot)'

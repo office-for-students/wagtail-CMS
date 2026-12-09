@@ -50,9 +50,17 @@ docker-setup-db.sh
 !v2_widget/static/v2_widget/widget/**/*.css
 !v2_widget/static/v2_widget/assets/*.css
 
+# Downloaded environment-specific frontend builds
+/coursesearch/static/searchapp/main/assets/
+/coursesearch/static/searchapp/main/assets.json
+/coursesearch/static/searchapp/search-only/assets/
+/coursesearch/static/searchapp/search-only/assets.json
+/coursesearch/static/searchapp/frontend_build.json
+
 prod-discoveruni.sql
 .junie
 .local
 *.sql
 data
 .!*
+AGENTS.md

@@ -5,13 +5,30 @@ trigger:
 
 pr: none
 
+# These are separate pipelines: enter the build ID and commit resolved by preprod
+# as run parameters to promote the corresponding prod build from the prod account.
+parameters:
+- name: frontendBuildId
+  displayName: Frontend build ID from preprod
+  type: string
+  default: ''
+- name: frontendExpectedCommit
+  displayName: Frontend commit resolved by preprod
+  type: string
+  default: ''
+
 pool:
   vmImage: 'Ubuntu-latest'
 
 variables:
-  imageName: 'discover-uni:$(Build.BuildId)'
+- group: frontend-prod
+- name: imageName
+  value: 'discover-uni:$(Build.BuildId)'
 
 steps:
 - template: .azuredevops/azure-template.yml
   parameters:
     dockerId: 'proddiscoverunicontainerregistry'
+    frontendServiceConnection: 'prod-frontend-storage'
+    frontendBuildId: ${{ parameters.frontendBuildId }}
+    frontendExpectedCommit: ${{ parameters.frontendExpectedCommit }}
