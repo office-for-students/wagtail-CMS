@@ -10,12 +10,6 @@
 @import 'accreditation';
 @import 'graduate_perceptions';
 
-@import 'partials/highcharts';
-
-[id^=highcharts-screen-reader-region] {
-  display: none;
-}
-
 .data-source {
   display: flex;
   flex-direction: row;
@@ -676,10 +670,6 @@
         margin-right: 9px;
       }
     }
-  }
-
-  .highcharts-credits {
-    display: none;
   }
 
   .explanation-text {

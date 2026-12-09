@@ -205,10 +205,6 @@
         border-radius: 8px;
 
         .student-satisfaction__chart {
-          .doughnut-chart .highcharts-plot-border {
-            fill: white !important;
-          }
-
           margin-bottom: 20px;
 
           .student-satisfaction__chart-title {
@@ -424,10 +420,6 @@
     }
   }
 
-  .highcharts-container tspan {
-    fill: #358282;
-    font-weight: 600;
-  }
   .student-satisfaction__chart .discover-uni-chart .doughnut .doughnut-chart {
     width: 139px;
     height: 142px;
