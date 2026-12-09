@@ -1,0 +1,11 @@
+@import 'CMS/static/scss/variables';
+
+.base_gradient {
+  height: 0;
+}
+
+@media only screen and (min-width: 770px) {
+  .doughnut-chart {
+    width: 50%;
+  }
+}
