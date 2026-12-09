@@ -1,5 +1,5 @@
-@import 'fonts';
-@import 'variables';
+@import 'CMS/static/scss/fonts';
+@import 'CMS/static/scss/variables';
 
 .entry-information__overview {
   @include desktop-body-font-mixin();

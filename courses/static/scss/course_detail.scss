@@ -1,14 +1,14 @@
-@import 'fonts';
-@import 'variables';
+@import 'CMS/static/scss/fonts';
+@import 'CMS/static/scss/variables';
 @import 'grid';
 
-@import 'student_satisfaction';
-@import 'entry_information';
-@import 'after_one_year';
-@import 'earnings_after_course';
-@import 'employment_after_course';
-@import 'accreditation';
-@import 'graduate_perceptions';
+@import 'accordions/student_satisfaction';
+@import 'accordions/entry_information';
+@import 'accordions/after_one_year';
+@import 'accordions/earnings_after_course';
+@import 'accordions/employment_after_course';
+@import 'accordions/accreditation';
+@import 'accordions/graduate_perceptions';
 
 .data-source {
   display: flex;
