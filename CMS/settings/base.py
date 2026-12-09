@@ -284,6 +284,7 @@ STORAGE_ACCOUNT_NAME = config("STORAGE_ACCOUNT_NAME", "")
 AZURE_ACCOUNT_NAME = config("AZURE_ACCOUNT_NAME", "")  # eg. 'campaignstorage'
 AZURE_ACCOUNT_KEY = config("AZURE_ACCOUNT_KEY", "")  # eg. '<secret key>'
 AZURE_CONTAINER = config("AZURE_CONTAINER", "")  # eg. 'campaign-resource-centre'
+AZURE_SUBJECTS_CONTAINER = config("AZURE_SUBJECTS_CONTAINER", "")
 
 CORS_ORIGIN_ALLOW_ALL = True
 
