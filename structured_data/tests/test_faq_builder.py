@@ -195,3 +195,82 @@ class BuildFaqJsonLdTests(SimpleTestCase):
                 page_url=self.page_url,
                 questions=questions,
             )
+
+    def test_raises_error_when_question_contains_only_whitespace(self):
+        questions = [
+            {
+                "question": "   ",
+                "answer": "A valid answer.",
+            },
+        ]
+
+        with self.assertRaisesMessage(
+                ValueError,
+                "FAQ items require a question and an answer.",
+        ):
+            build_faq_json_ld(
+                page_url=self.page_url,
+                questions=questions,
+            )
+
+    def test_raises_error_when_answer_contains_only_whitespace(self):
+        questions = [
+            {
+                "question": "A valid question?",
+                "answer": "   ",
+            },
+        ]
+
+        with self.assertRaisesMessage(
+                ValueError,
+                "FAQ items require a question and an answer.",
+        ):
+            build_faq_json_ld(
+                page_url=self.page_url,
+                questions=questions,
+            )
+
+    def test_raises_error_when_question_item_is_not_a_dictionary(self):
+        questions = [
+            "Invalid FAQ item",
+        ]
+
+        with self.assertRaises(AttributeError):
+            build_faq_json_ld(
+                page_url=self.page_url,
+                questions=questions,
+            )
+
+    def test_raises_error_when_question_is_none(self):
+        questions = [
+            {
+                "question": None,
+                "answer": "A valid answer.",
+            },
+        ]
+
+        with self.assertRaisesMessage(
+                ValueError,
+                "FAQ items require a question and an answer.",
+        ):
+            build_faq_json_ld(
+                page_url=self.page_url,
+                questions=questions,
+            )
+
+    def test_preserves_all_faq_items_in_original_order(self):
+        result = build_faq_json_ld(
+            page_url=self.page_url,
+            questions=self.questions,
+        )
+
+        self.assertEqual(
+            [
+                item["name"]
+                for item in result["mainEntity"]
+            ],
+            [
+                "How long is the course?",
+                "Can I study abroad?",
+            ],
+        )
