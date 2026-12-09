@@ -1,6 +1,6 @@
-@import '../../../CMS/static/scss/fonts';
-@import '../../../CMS/static/scss/grid';
-@import '../../../CMS/static/scss/variables';
+@import 'fonts';
+@import 'variables';
+@import 'grid';
 
 @import 'student_satisfaction';
 @import 'entry_information';
@@ -10,14 +10,32 @@
 @import 'accreditation';
 @import 'graduate_perceptions';
 
-@import 'highcharts';
+@import 'partials/highcharts';
 
 [id^=highcharts-screen-reader-region] {
   display: none;
 }
 
+.data-source {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  color: #4f4e4e;
+  font-size: 1rem;
+  margin-bottom: 7px;
+  font-weight: bold;
+  margin-top: 4px;
+  padding-left: 16px;
+
+  a {
+    font-weight: 600;
+    color: #212121;
+    text-decoration: none;
+  }
+}
+
 .course_detail__header-bar {
-  background-color: #1F283A;
+  background-color: $core-brand1;
 
   .course_detail__header-bar-div {
     overflow: hidden;
@@ -38,9 +56,90 @@
 
 .course-detail {
   // overflow-x: hidden;
+  &__bookmark-compare-btn {
+
+    @include small-font--bold-mixin();
+    padding: 5px 10px;
+    border: 2.5px solid $blue3;
+    color: black !important;
+    border-radius: 8px;
+    cursor: pointer;
+    background: white;
+
+    &-white {
+      @include small-font--bold-mixin();
+      padding: 5px 10px;
+      border: 1.5px solid $blue2;
+      color: $blue2;
+      border-radius: 16px;
+      cursor: pointer;
+      background-color: $white;
+    }
+
+    .remove {
+      display: none;
+    }
+
+    &.selected {
+      @include green-gradient-background-mixin();
+
+      border: 2.5px solid $gradient-light-green;
+      color: white !important;
+
+      .add {
+        display: none;
+      }
+
+      .remove {
+        display: inline-block;
+      }
+    }
+
+
+    img {
+      margin-right: 6px;
+    }
+  }
+
+  &__compare-btn {
+    //@include small-font--bold-mixin();
+    padding: 12px 20px;
+    border: 2.5px solid black;
+    color: black !important;
+    border-radius: 100px;
+    cursor: pointer;
+    background: white;
+    font-weight: normal;
+    font-size: 1.0625rem;
+
+    .remove {
+      display: none;
+    }
+
+
+    &.selected {
+      @include green-gradient-background-mixin();
+
+      border: 1.5px solid $blue2;
+
+      .add {
+        display: none;
+      }
+
+      .remove {
+        margin-right: 12px;
+        display: inline-block;
+      }
+    }
+
+    img {
+      margin-left: 6px;
+    }
+  }
 
   .info-box {
-    border: solid 3px $duck-egg-blue;
+    border: solid 1px $royal-blue;
+    border-radius: 8px;
 
     &__heading {
       font-size: 1.875rem;
@@ -61,22 +160,22 @@
     &__link {
       font-size: 1rem;
       font-weight: 600;
-      color: #266969;
+      color: $core-brand1;
       text-decoration: underline;
     }
   }
 
   .data-info {
-    background: #f4f8f8;
-    border: solid 2px #cee9e7;
+    background: $box-background;
+    //border: solid 2px $blue5;
     padding: 10px;
     margin-bottom: 0;
     margin-top: 0;
 
     &__heading {
-      font-size: 0.8125rem;
+      font-size: 1rem;
       padding-right: 5px;
-      font-weight: bold;
+      color: $royal-blue;
     }
 
     &__img {
@@ -93,9 +192,8 @@
     }
 
     &__link {
-      color: #266969;
-      text-decoration: underline;
-      font-weight: bold;
+      color: $royal-blue;
+      font-size: 0.875rem;
 
     }
   }
@@ -120,7 +218,7 @@
         font-family: 'Nunito Sans', sans-serif;
         font-size: 0.875rem;
         line-height: 1.5;
-        color: #666666;
+        color: #212529;
         font-weight: normal;
         text-align: center;
       }
@@ -129,7 +227,7 @@
         font-family: 'Nunito Sans', sans-serif;
         line-height: 1.5;
         font-size: 0.875rem;
-        color: #308282;
+        color: $blue2;
         font-weight: 600;
         text-decoration: underline;
         text-align: center;
@@ -145,14 +243,14 @@
 
     hr {
       border: none;
-      height: 3px;
-      background-color: $duck-egg-blue;
+      height: 1px;
+      background-color: black;
 
     }
 
-    .course-detail__overview-lead h4 {
+    .course-detail__overview-lead h2 {
       font-size: 1rem;
-      font-weight: bold;
+      //font-weight: bold;
       margin-bottom: 0;
       color: $black;
     }
@@ -173,8 +271,12 @@
         color: $gradient-light-green;
         border: none;
         background-color: transparent;
-        position: absolute;
-        top: 110px;
+        //position: absolute; change back to this once leo banner is gone
+        //top: 199px; change back to this once leo banner is gone
+        z-index: 999;
+        //left:7%; change back to this once leo banner is gone
+        position: relative; //remove when leo banner is gone
+        left: -38px; //remove when leo banner is gone
 
         .course-detail__nav-control-icon {
           height: 12px;
@@ -200,8 +302,7 @@
 
     .course-detail__course-name {
       font-family: 'Nunito Sans', sans-serif;
-      font-size: 1.75rem;
-      font-weight: bold;
+      font-size: 2.375rem;
       font-stretch: normal;
       font-style: normal;
       line-height: 1.5;
@@ -212,13 +313,13 @@
 
     a.course-detail__institution-name {
       font-family: 'Nunito Sans', sans-serif;
-      font-size: 1.125rem;
+      font-size: 1.875rem;
       font-weight: normal;
       font-stretch: normal;
       font-style: normal;
       line-height: 1.5;
       letter-spacing: normal;
-      color: $dark-green-blue;
+      color: $blue2;
       text-decoration: underline;
     }
 
@@ -266,20 +367,165 @@
     }
   }
 
+  .course-detail__course-summary {
+    padding-bottom: 1rem;
+    background-repeat: no-repeat;
+    background-size: cover;
+
+    .box-container {
+      width: 95%;
+      display: flex;
+      max-width: 1100px;
+      flex-direction: column;
+      margin: auto;
+      align-items: center;
+
+      h3 {
+        padding-left: 10px;
+        color: white;
+        padding-top: 45px;
+        font-size: 1.5rem;
+        width: 350px;
+      }
+
+      .box-row {
+        display: flex;
+        flex-direction: column;
+        padding: 0;
+        justify-content: space-evenly;
+
+        .box-link {
+          color: $royal-blue;
+          scroll-behavior: smooth;
+
+          &:hover {
+            text-decoration: none;
+          }
+        }
+
+        .box {
+          display: flex;
+          flex-direction: column;
+          justify-content: center;
+          background-color: white;
+          border-radius: 8px;
+          padding: 16px;
+          width: 350px;
+          height: 279px;
+          margin-left: 7px;
+          margin-right: 7px;
+          margin-top: 5px;
+          margin-bottom: 5px;
+          min-height: 361px;
+
+          .box-title {
+            font-size: 1.5rem;
+            margin: auto;
+          }
+
+          .box-bold {
+            font-size: 3rem;
+            margin: auto;
+          }
+
+          .box-subtitle {
+            font-size: 1.26rem;
+            margin: auto;
+            font-weight: 400;
+            text-align: center;
+          }
+
+          .box-small {
+            font-size: 1rem;
+            margin: auto;
+            text-align: center;
+            padding-top: 5px;
+          }
+        }
+      }
+    }
+
+    .section-links {
+      display: flex;
+      flex-direction: row;
+      overflow: auto;
+      background-color: #F7F7F7;
+      scroll-behavior: smooth;
+
+      a {
+        display: block;
+        height: 23px;
+        min-width: fit-content;
+        padding: 0.5rem 0.9rem;
+        background-color: transparent;
+        border-radius: 70px;
+        margin: auto 2px auto 2px;
+        color: black;
+        text-decoration: none;
+        border: solid 1px $light-grey;
+        scroll-behavior: smooth;
+      }
+
+      .active-link {
+        background-color: $call-to-action;
+      }
+
+      .vl {
+        border-left: 1px solid #{$core-brand4}#{60};
+        margin-top: auto;
+        margin-bottom: auto;
+        height: 25px;
+        scroll-behavior: smooth;
+      }
+
+      .course-detail {
+        height: unset;
+        padding: 0.2rem 0.9rem;
+        width: fit-content;
+        border-radius: 70px;
+        position: relative;
+        scroll-behavior: smooth;
+      }
+    }
+
+    .section-scroll {
+      ::-webkit-scrollbar {
+        height: 3px;
+        background: transparent;
+      }
+
+      ::-webkit-scrollbar-track {
+        background: transparent;
+        height: 2px;
+      }
+
+      ::-webkit-scrollbar-thumb {
+        background: transparent;
+        border-radius: 2px;
+
+
+      }
+
+      ::-webkit-scrollbar-thumb:hover {
+        background: rgba(239, 239, 240, 1)
+      }
+    }
+  }
+
   .course-detail__headline_statistics {
 
     .course-detail__headline_stat {
       background-color: #fef6d9;
     }
 
-    h3 {
+    h2 {
       font-family: 'Nunito Sans', sans-serif;
       font-size: 1.375rem;
       font-weight: normal;
       color: #000000;
     }
 
-    h2 {
+    h3 {
       font-family: 'Nunito Sans', sans-serif;
       font-size: 1.75rem;
       font-weight: normal;
@@ -311,6 +557,7 @@
 
     .course-detail__accordion {
       margin-bottom: 7px;
+      outline-color: #EDF0F6;
 
       .course-detail__accordion-heading {
         display: block;
@@ -318,11 +565,11 @@
         padding: 0;
         color: $white;
         border: 0;
-        @include green-gradient-background-mixin();
+        background-color: $royal-blue;
         cursor: pointer;
 
         &.open {
-          @include green-gradient-background-mixin();
+          background-color: $royal-blue;
 
           h2 {
             color: $white;
@@ -340,9 +587,10 @@
           text-align: left;
           border: 3px solid transparent;
           color: $white;
+          justify-content: space-between;
 
           &:hover {
-            border: 3px solid $gradient-light-green;
+            border: 3px solid $blue4;
           }
 
           .course-detail__accordion-heading-chevron {
@@ -359,9 +607,10 @@
   }
 
   .course-detail__uni-site-links {
-    padding: 30px 22px 0 25px;
+    padding: 30px 22px 20px 25px;
     margin-bottom: 30px;
-    background-color: #F2F2F2;
+    background-color: $box-background;
+    border-radius: 8px;
     border: none;
 
     .course-detail__uni-site-links-header, .course-detail__uni-site-links-header .rich-text p {
@@ -371,9 +620,13 @@
       font-family: 'Nunito Sans', sans-serif;
     }
 
-    .course-detail__uni-site-links-block {
-      padding-bottom: 32px;
+    .course-detail__uni-site-links-blocks {
+      border-radius: 8px;
+      background-color: white;
+    }
 
+    .course-detail__uni-site-links-block {
+      padding: 0 16px 0 16px;
 
       .course-detail__uni-site-links-heading {
         font-size: 1rem;
@@ -388,14 +641,15 @@
 
         .course-detail__uni-site-links-list-item {
           display: block;
+          padding: 4px 0;
 
 
           .course-detail__uni-site-link {
-            font-size: 0.875rem;
+            font-size: 1rem;
             font-weight: normal;
-            color: $dark-green-blue;
-            font-family: 'Nunito Sans', sans-serif;
-            text-decoration: underline;
+            color: black;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            text-decoration: none;
           }
         }
       }
@@ -516,6 +770,11 @@
   }
 }
 
+div.course-detail.course-details-thin {
+  width: 95%;
+  padding-top: 16px;
+}
+
 @media only screen and (min-width: 770px) and (max-width: 1100px) {
 
   .course-detail .course-detail__lead a.course-detail__institution-name {
@@ -523,8 +782,44 @@
   }
   .course-detail .course-detail__lead .course-detail__course-name {
     font-size: 32px;
+    font-weight: bold;
   }
   .course-detail {
+    .course-detail__compare-btn {
+      @include small-font--bold-mixin();
+
+      float: right;
+      padding: 12px 20px 12px 20px;
+      border-radius: 100px;
+      //         color: $ux-grey-3;
+      color: #fdfafa;
+      background-color: transparent;
+
+      &.selected {
+        @include green-gradient-background-mixin();
+
+        border: 1.5px solid $gradient-light-green;
+
+        .add {
+          display: none;
+        }
+
+        .remove {
+          margin-right: 12px;
+          display: inline-block;
+        }
+      }
+    }
+
+    &__bookmark-compare-btn {
+      @include small-font--bold-mixin();
+      padding: 7px 23px 7px 23px;
+
+      border-radius: 8px;
+      //         color: $ux-grey-3;
+      color: #fdfafa;
+      background-color: transparent;
+    }
 
     .course-detail__joint-overview {
       border: solid 3px #cee9e7;
@@ -544,7 +839,7 @@
           font-family: 'Nunito Sans', sans-serif;
           line-height: 1.5;
           font-size: 1rem;
-          color: #666666;
+          color: #212529;
           font-weight: normal;
           text-align: left;
         }
@@ -553,7 +848,7 @@
           font-family: 'Nunito Sans', sans-serif;
           line-height: 1.5;
           font-size: 1rem;
-          color: #308282;
+          color: $blue2;
           font-weight: 600;
           text-decoration: underline;
           text-align: left;
@@ -570,6 +865,7 @@
         font-weight: normal;
         color: $black;
         font-family: 'Nunito Sans', sans-serif;
+        line-height: 1.5;
       }
     }
 
@@ -601,7 +897,7 @@
       font-style: normal;
       line-height: 1.5;
       letter-spacing: normal;
-      color: $dark-green-blue;
+      color: $blue2;
       text-decoration: underline;
     }
 
@@ -611,14 +907,14 @@
         background-color: #fef6d9;
       }
 
-      h3 {
+      h2 {
         font-family: 'Nunito Sans', sans-serif;
         font-size: 24px;
         font-weight: normal;
         color: #000000;
       }
 
-      h2 {
+      h3 {
         font-family: 'Nunito Sans', sans-serif;
         font-size: 38px;
         font-weight: normal;
@@ -644,6 +940,13 @@
         text-decoration: underline;
       }
     }
+  }
+  .course-detail__uni-site-links-block {
+    padding: 16px 16px 32px 16px;
+    border-radius: 8px;
+  }
+  .course-detail .course-detail__uni-site-links .course-detail__uni-site-links-blocks {
+    background-color: transparent;
   }
 }
 
@@ -673,7 +976,7 @@
         font-weight: normal;
         line-height: 1.5;
         font-size: 1rem;
-        color: #666666;
+        color: #212529;
         text-align: left;
       }
 
@@ -681,7 +984,7 @@
         font-family: 'Nunito Sans', sans-serif;
         line-height: 1.5;
         font-size: 1rem;
-        color: #308282;
+        color: $blue2;
         font-weight: 600;
         text-decoration: underline;
         text-align: left;
@@ -695,14 +998,14 @@
       background-color: #fef6d9;
     }
 
-    h3 {
+    h2 {
       font-family: 'Nunito Sans', sans-serif;
       font-size: 24px;
       font-weight: normal;
       color: #000000;
     }
 
-    h2 {
+    h3 {
       font-family: 'Nunito Sans', sans-serif;
       font-size: 38px;
       font-weight: normal;
@@ -730,8 +1033,6 @@
   }
 
   .course_detail__header-bar {
-    background-color: #1F283A;
-
     .course_detail__header-bar-div {
       overflow: hidden;
       height: 100px;
@@ -767,7 +1068,7 @@
         .course-detail__nav-control {
           @include xs-heading-mixin();
           color: $gradient-light-green;
-          //top: 135px; change back to this once leo banner is gone
+          top: 135px;
 
           .course-detail__nav-control-icon {
             height: 16px;
@@ -785,7 +1086,7 @@
 
       .course-detail__course-name {
         font-family: 'Nunito Sans', sans-serif;
-        font-size: 48px;
+        font-size: 2.375rem;
         font-weight: bold;
         font-stretch: normal;
         font-style: normal;
@@ -803,7 +1104,7 @@
         font-style: normal;
         line-height: 1.5;
         letter-spacing: normal;
-        color: $dark-green-blue;
+        color: $blue2;
         text-decoration: underline;
       }
 
@@ -816,7 +1117,7 @@
           background-color: #fef6d9;
         }
 
-        h3 {
+        h2 {
           font-family: 'Nunito Sans', sans-serif;
           font-size: 24px;
           font-weight: normal;
@@ -829,7 +1130,7 @@
           margin: 0;
         }
 
-        h2 {
+        h3 {
           font-family: 'Nunito Sans', sans-serif;
           font-size: 48px;
           font-weight: normal;
@@ -868,6 +1169,7 @@
         font-weight: normal;
         color: $black;
         font-family: 'Nunito Sans', sans-serif;
+        line-height: 1.5;
       }
 
       .course-detail__uni-site-links-blocks {
@@ -876,6 +1178,7 @@
         .course-detail__uni-site-links-block {
           flex: 1 1 0;
           padding-bottom: 50px;
+          margin: 8px;
 
           .course-detail__uni-site-links-heading {
             font-size: 1.125rem;
@@ -890,13 +1193,15 @@
 
             .course-detail__uni-site-links-list-item {
               display: block;
+              padding: 4px 0;
 
               .course-detail__uni-site-link {
-                font-size: 0.875rem;
-                font-weight: normal;
-                color: $dark-green-blue;
-                font-family: 'Nunito Sans', sans-serif;
-                text-decoration: underline;
+                font-size: 1rem;
+                line-height: 2rem;
+                font-weight: lighter;
+                color: black;
+                font-family: 'Plus Jakarta Sans', sans-serif;
+                text-decoration: none;
               }
             }
           }
@@ -970,6 +1275,9 @@
       }
     }
   }
+  .course-detail .course-detail__uni-site-links .course-detail__uni-site-links-blocks {
+    background-color: transparent;
+  }
 }
 
 
@@ -980,12 +1288,14 @@
   p {
     color: $brownish-grey;
     font-size: 1rem;
+    margin-bottom: 7px;
+    font-weight: bold;
+    margin-top: 4px;
   }
 
   a {
-    color: $dark-green-blue;
-    text-decoration: underline;
     font-weight: 600;
+    margin-left: 0.5rem;
 
     :hover {
       color: $dark-green-blue;
@@ -994,44 +1304,184 @@
 
 }
 
+.section-scroll.course-detail {
+  width: 95%;
+  margin: auto;
+  margin-top: 10px;
+}
+
+.section-links.course-detail {
+  border-radius: 70px;
+  height: 40px;
+  scroll-behavior: smooth;
+}
+
+
 @media only screen and (max-width: 575px) {
-  div.course-detail.comparison-course-area {
+  div.course-detail.course-details-thin {
     margin-left: auto !important;
     margin-right: auto !important;
   }
 }
 
 @media only screen and (min-width: 576px) and (max-width: 766px) {
-  div.course-detail.comparison-course-area {
+  div.course-detail.course-details-thin {
     width: 540px !important;
     margin-left: auto !important;
     margin-right: auto !important;
+    display: block;
+  }
+  .course-detail .course-detail__course-summary .box-container {
+    width: 75%;
+  }
+  .course-detail .course-detail__course-summary .box-container h3 {
+    width: 100%;
+    text-align: left;
+  }
+  .course-detail .course-detail__course-summary .box-container .box-row {
+    display: flex;
+    flex-direction: row;
+    padding: 10px 0;
+  }
+  .course-detail .course-detail__course-summary .box-container .box-row .box {
+    margin-bottom: 0;
+    margin-top: 0;
+    //width: 220px;
+  }
+  .section-scroll.course-detail {
+    margin-top: 0;
+  }
+
+  .course-detail .course-detail__course-summary .box-container h3 {
+    text-align: center;
+  }
+
+  .course-detail .course-detail__course-summary .box-container .box-row {
+    flex-direction: column;
+
+    .box {
+      margin-bottom: 1rem;
+    }
+
+  }
+
+  .course-detail .course-detail__course-summary .box-container .box-row .box {
+    .box-title {
+      font-size: 1.3rem;
+    }
+
+    .box-bold {
+      font-size: 2rem;
+    }
+
+    .box-subtitle {
+      font-size: 1.1rem;
+    }
+
+    .box-small {
+      font-size: 1rem;
+    }
   }
 }
 
 @media only screen and (min-width: 767px) and (max-width: 991px) {
-  div.course-detail.comparison-course-area {
+  div.course-detail.course-details-thin {
     width: 720px !important;
     margin-left: auto !important;
     margin-right: auto !important;
+    display: block;
+  }
+  .course-detail .course-detail__course-summary .box-container {
+    width: 75%;
+  }
+  .course-detail .course-detail__course-summary .box-container h3 {
+    width: 100%;
+    text-align: left;
+  }
+  .course-detail .course-detail__course-summary .box-container .box-row {
+    flex-direction: row;
+    padding: 10px 0;
+
+    .box-subtitle {
+      font-size: 1rem !important;
+      font-weight: 400 !important;
+    }
+
+    .box-small {
+      font-size: 0.84rem !important;
+    }
+  }
+
+  .course-detail .course-detail__course-summary .box-container .box-row .box {
+    margin-bottom: 0;
+    margin-top: 0;
+    width: 220px;
+  }
+  .section-scroll.course-detail {
+    margin-top: 0;
   }
 }
 
 @media only screen and (min-width: 992px) and (max-width: 1199px) {
-  div.course-detail.comparison-course-area {
+  div.course-detail.course-details-thin {
     width: 960px !important;
     margin-left: auto !important;
     margin-right: auto !important;
+    display: block;
   }
+  .course-detail .course-detail__course-summary .box-container {
+    width: 75%;
+  }
+  .course-detail .course-detail__course-summary .box-container h3 {
+    width: 100%;
+    text-align: left;
+  }
+  .course-detail .course-detail__course-summary .box-container .box-row {
+    flex-direction: row;
+    padding: 10px 0;
+  }
+  .course-detail .course-detail__course-summary .box-container .box-row .box {
+    margin-bottom: 0;
+    margin-top: 0;
+    width: 325px;
+  }
+  .section-scroll.course-detail {
+    width: fit-content;
+    margin-top: 0;
+  }
+
+
 }
 
 @media only screen and (min-width: 1200px) {
-  div.course-detail.comparison-course-area {
+  div.course-detail.course-details-thin {
     width: 1140px !important;
     margin-left: auto !important;
     margin-right: auto !important;
+    display: block;
+  }
+  .course-detail .course-detail__course-summary .box-container {
+    width: 75%;
+
+  }
+  .course-detail .course-detail__course-summary .box-container h3 {
+    width: 100%;
+    text-align: left;
+  }
+  .course-detail .course-detail__course-summary .box-container .box-row {
+    display: flex;
+    flex-direction: row;
+    padding: 10px 0;
+  }
+  .course-detail .course-detail__course-summary .box-container .box-row .box {
+    margin-bottom: 5px;
+    margin-top: 5px;
+    height: 100%;
+  }
+  .section-scroll.course-detail {
+    width: fit-content;
+    margin-top: 0;
   }
 }
-
 
 

@@ -1,7 +1,7 @@
-@import '../../../CMS/static/scss/fonts';
-@import '../../../CMS/static/scss/variables';
+@import 'fonts';
+@import 'variables';
 
-.rich-text{
+.rich-text {
   font-family: 'Nunito Sans', sans-serif;
   font-size: 0.875rem;
   color: $brownish-grey;
@@ -35,8 +35,6 @@
 
   a {
     font-family: 'Nunito Sans', sans-serif;
-    color: #308282;
-    text-decoration: underline;
     font-weight: normal;
   }
 
@@ -46,15 +44,16 @@
   }
 
   .one-year__qualification-charts {
-    background-color: $ice-blue;
+    background-color: $box-background;
+    border-radius: 8px;
 
     .one-year__heading {
       @include s-heading-mixin();
       font-family: 'Nunito Sans', sans-serif;
       font-weight: normal;
       letter-spacing: normal;
-      color: $black;
-      font-size: 32px;
+      color: $almost-black;
+      font-size: 1.5rem;
     }
 
     .one-year__lead {
@@ -66,8 +65,8 @@
       letter-spacing: normal;
 
       a {
-        text-decoration: underline;
-        color: $dark-green-blue;
+        //text-decoration: underline;
+        color: $almost-black;
         font-weight: normal;
       }
     }
@@ -80,14 +79,14 @@
       }
 
       .one-year-block__chart-label {
-        font-family: 'Nunito Sans', sans-serif;
-        font-size: 0.875rem;
+        font-family: 'Plus Jakarta Sans', sans-serif;
+        font-size: 1rem;
         font-weight: normal;
         font-stretch: normal;
         font-style: normal;
         line-height: 1.5;
         letter-spacing: normal;
-        color: #666666;
+        color: #505050;
       }
 
       .one-year__chart-label {
@@ -96,14 +95,13 @@
         margin-top: 5px;
       }
     }
-    }
+  }
 }
 
 
 .one-year__overview {
-
-  text-align: center;
-  border: solid 3px $duck-egg-blue;
+  border: solid 1px $royal-blue;
+  border-radius: 8px;
 
   @include desktop-body-font-mixin();
 
@@ -150,7 +148,7 @@
   a {
     font-family: 'Nunito Sans', sans-serif;
     text-decoration: underline;
-    color: $dark-green-blue;
+    color: $almost-black;
     font-weight: normal;
     font-size: 0.875rem;
   }
@@ -169,9 +167,8 @@
   }
 
   a {
-    color: $dark-green-blue;
-    text-decoration: underline;
     font-weight: 600;
+    color: $almost-black;
 
     :hover {
       color: $dark-green-blue;
@@ -194,7 +191,7 @@
   .one-year__block .one-year__qualification-charts .one-year__chart .one-year-block__chart-label, .one-year__lead-block .one-year__qualification-charts .one-year__chart .one-year-block__chart-label {
     font-size: 1.125rem;
   }
-  .one-year__overview .one-year__overview-sublead {
+  .one-year__overview {
     font-family: 'Nunito Sans', sans-serif;
     font-size: 1.75rem;
     font-weight: normal;
@@ -204,6 +201,16 @@
     letter-spacing: normal;
     color: #000000;
     text-decoration: none;
+  }
+  .one-year__overview-sublead p, li {
+    font-family: 'Nunito Sans', sans-serif;
+    font-weight: normal;
+    font-stretch: normal;
+    font-style: normal;
+    line-height: 1.5;
+    letter-spacing: normal;
+    color: #000000;
+    font-size: 1rem;
   }
   .one-year__block, .one-year__lead-block {
     p {
@@ -225,8 +232,6 @@
     }
 
     a {
-      color: #308282;
-      text-decoration: underline;
       font-weight: normal;
       font-family: 'Nunito Sans', sans-serif;
     }
@@ -243,51 +248,50 @@
       @include desktop-body-font-mixin();
 
       margin-top: 5px;
-        }
-
-        .one-year__qualification-charts {
-            .one-year__chart {
-                margin-bottom: 5px;
-
-                &:last-of-type {
-                    margin-bottom: 5px;
-                }
-
-                .one-year__chart-label {
-                    font-family: 'Nunito Sans', sans-serif;
-                    margin-top: 5px;
-                    text-align: right;
-                    font-size: 1.25rem;
-                    font-weight: normal;
-                    font-stretch: normal;
-                    font-style: normal;
-                    line-height: 1.5;
-                    letter-spacing: normal;
-                    color: #000000;
-                }
-            }
-        }
     }
 
-    .one-year__overview {
+    .one-year__qualification-charts {
+      .one-year__chart {
+        margin-bottom: 5px;
 
-        .one-year__overview-lead {
-            @include xl-heading-mixin();
-            font-family: 'Nunito Sans', sans-serif;
-            font-size: 48px;
-            font-weight: normal;
-            font-stretch: normal;
-            font-style: normal;
-            line-height: 1.5;
-            letter-spacing: normal;
-            color: #000000;
-
+        &:last-of-type {
+          margin-bottom: 5px;
         }
+
+        .one-year__chart-label {
+          font-family: 'Plus Jakarta Sans', sans-serif;
+          margin-top: 5px;
+          text-align: right;
+          font-size: 1.25rem;
+          font-weight: normal;
+          font-stretch: normal;
+          font-style: normal;
+          line-height: 1.5;
+          letter-spacing: normal;
+          color: #000000;
+        }
+      }
     }
+  }
+
+  .one-year__overview {
+
+    .one-year__overview-lead {
+      @include xl-heading-mixin();
+      font-family: 'Nunito Sans', sans-serif;
+      font-size: 1.875rem;
+      font-weight: 400;
+      font-stretch: normal;
+      font-style: normal;
+      line-height: 1.5;
+      letter-spacing: normal;
+      color: #000000;
+    }
+  }
 }
 
 @media only screen and (min-width: 990px) {
-    .one-year-block__chart-label{
-        text-align: right;
-    }
+  .one-year-block__chart-label {
+    text-align: right;
+  }
 }
