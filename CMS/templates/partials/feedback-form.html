@@ -1,5 +1,9 @@
 {% load discover_uni_tags %}
 
+{% block extra_css %}
+    <link href="{% sass_src 'scss/partials/feedback_form.scss' %}" rel="stylesheet" type="text/css">
+{% endblock %}
+
 <div class="feedback-form__wrapper">
     <form class="feedback-form__form" action="javascript:;">
         {% csrf_token %}
@@ -32,10 +36,12 @@
                             {% get_translation key='how_improve' language=page.get_language %}
                         </label>
 
-                        <textarea id="beta-feedback-form" name="user_feedback" class="feedback-form__text-area improvement"></textarea>
+                        <textarea id="beta-feedback-form" name="user_feedback"
+                                  class="feedback-form__text-area improvement"></textarea>
                     </div>
 
-                    <input type="submit" class="feedback-form__submit-button" value="{% get_translation key='send_message' language=page.get_language %}" />
+                    <input type="submit" class="feedback-form__submit-button"
+                           value="{% get_translation key='send_message' language=page.get_language %}"/>
                 </div>
             </div>
         </div>
