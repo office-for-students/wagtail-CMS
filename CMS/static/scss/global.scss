@@ -3,7 +3,6 @@
 @import "./partials/pagination";
 @import "./partials/forms";
 @import "./partials/search_dropdown";
-@import "./partials/feedback_form";
 @import "./partials/filters";
 @import "./partials/compare";
 @import "./buttons";
@@ -19,11 +18,13 @@ a {
   font-weight: 300;
   color: #308282;
 }
+
 #sample-size-text {
   font-size: 0.875rem;
   font-weight: normal;
   color: $brownish-grey;
 }
+
 .check-courses-details-banner {
   display: block;
   background: #ffcc33;
@@ -59,9 +60,9 @@ a {
   }
 }
 
-.green_button{
-    @include green-cta-mixin();
-    padding: 0;
+.green_button {
+  @include green-cta-mixin();
+  padding: 0;
 }
 
 .leo-banner {
@@ -76,6 +77,7 @@ a {
     font-weight: bolder;
     font-size: 1.2rem;
   }
+
   &:hover {
     p, span, a {
       color: $blue3;
@@ -90,26 +92,27 @@ a {
     text-decoration: none;
     font-family: Nunito Sans;
 
-    @media only screen and (min-width: 1025px){
+    @media only screen and (min-width: 1025px) {
       width: 1140px;
     }
   }
 
 
-
   &:hover {
     background: $white;
     color: $blue3;
-    a{
+
+    a {
       background: $white;
-    color: $blue3;
+      color: $blue3;
     }
   }
-  a{
-  color: white;
-  text-decoration: underline;
 
-}
+  a {
+    color: white;
+    text-decoration: underline;
+
+  }
 }
 
 .explanation {
@@ -254,8 +257,8 @@ a {
     // Top 195 for Covid banner
     // top: 195px;
 
-    a{
-        color:$black;
+    a {
+      color: $black;
     }
 
     &__divider {
@@ -291,6 +294,7 @@ a[target="_blank"] {
 #gradient-bar #stop-0 {
   stop-color: $gradient-dark-green;
 }
+
 #gradient-bar #stop-1 {
   stop-color: $gradient-light-green;
 }
@@ -318,6 +322,7 @@ body {
     color: $black;
   }
 }
+
 @media only screen and (min-width: 770px) {
   .not-enough-data-disclaimer {
     //border: solid 3px #cee9e7 !important;
@@ -350,10 +355,12 @@ body {
 #leo5_sector_unavail.not-enough-data-disclaimer,
 #go_sector_unavail.not-enough-data-disclaimer {
   padding: 0.5rem 0.5rem 0.5rem 0;
+
   h6 {
     font-size: 1.125rem;
     font-weight: normal;
   }
+
   h4 {
     font-size: 1.125rem;
     font-weight: normal;
@@ -372,10 +379,12 @@ body {
   background-color: #0A1D42 !important;
   border-radius: 0;
 }
+
 .nav-tabs .nav-link.active {
   color: white !important;
   font-weight: 600;
 }
+
 .nav-tabs .nav-link {
   border-radius: 0;
   border: none !important;
