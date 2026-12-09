@@ -20,6 +20,14 @@ STORAGES = {
     "staticfiles": {
         "BACKEND": "whitenoise.storage.CompressedStaticFilesStorage",
     },
+    "azure_subjects": {
+        "BACKEND": "storages.backends.azure_storage.AzureStorage",
+        "OPTIONS": {
+            "account_name": AZURE_ACCOUNT_NAME,
+            "account_key": AZURE_ACCOUNT_KEY,
+            "azure_container": AZURE_SUBJECTS_CONTAINER,
+        },
+    },
 }
 
 # Logging settings
@@ -36,8 +44,8 @@ LOGGING = {
         'console': {
             'level': 'DEBUG',
             'class': 'logging.StreamHandler',
-            'stream': sys.stdout
-        }
+            'stream': sys.stdout,
+        },
     },
     'loggers': {
         'django.template': {

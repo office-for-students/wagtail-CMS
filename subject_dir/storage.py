@@ -12,7 +12,7 @@ def read_csv_gz(storage_name, path):
 
 
 def get_subjects_from_storage():
-    storage_name = "local"
+    storage_name = "azure_subjects"
     subject_file_name = "english-and-welsh-subject-names.csv.gz"
     subjects_file = read_csv_gz(storage_name, subject_file_name)
     return subjects_file
