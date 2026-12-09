@@ -14,19 +14,19 @@
 {% endblock %}
 
 {% block extra_css %}
-    <link href="{% sass_src 'scss/partials/new_course_detail.scss' %}" rel="stylesheet" type="text/css">
+    <link href="{% sass_src 'scss/course_detail.scss' %}" rel="stylesheet" type="text/css">
     <link href="{% sass_src 'scss/partials/popup.scss' %}" rel="stylesheet" type="text/css">
     <link href="{% sass_src 'scss/partials/custom_donut.scss' %}" rel="stylesheet" type="text/css">
     <style>
-    body {
-        font-family: "Nunito Sans", sans-serif !important;
-    }
+        body {
+            font-family: "Nunito Sans", sans-serif !important;
+        }
     </style>
 {% endblock %}
 
 {% block extra_js %}
-        <script type="text/javascript" src="{% static 'js/vendor/charts.js' %}"></script>
-            <script type="text/javascript" src="{% static 'js/bar_chart.js' %}"></script>
+    <script type="text/javascript" src="{% static 'js/vendor/charts.js' %}"></script>
+    <script type="text/javascript" src="{% static 'js/bar_chart.js' %}"></script>
     <script type="text/javascript" src="{% static 'js/course_detail_accordions.js' %}"></script>
     <script type="text/javascript" src="{% static 'js/label_explanation_popups.js' %}"></script>
     <script type="text/javascript" src="{% static 'js/overview_blocks.js' %}"></script>
