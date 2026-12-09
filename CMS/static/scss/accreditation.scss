@@ -1,48 +1,46 @@
-@import '../../../CMS/static/scss/fonts';
-@import '../../../CMS/static/scss/variables';
+@import 'fonts';
+@import 'variables';
 
 .accreditation__block {
   .accreditation__info {
-    background-color: $box-background;
-    margin-bottom: 20px;
+    background-color: $ice-blue;
   }
 
   .accreditation__overview {
 
     text-align: center;
-    border: solid 1px $royal-blue;
-    border-radius: 8px;
+    border: solid 3px $duck-egg-blue;
 
     .accreditation__overview-lead {
-      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-family: 'Nunito Sans', sans-serif;
       font-size: 1.5rem;
       font-weight: normal;
-      color: $royal-blue;
+      color: #000000;
       text-decoration: none;
     }
 
     .accreditation__overview-sublead {
-      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-family: 'Nunito Sans', sans-serif;
       font-size: 0.875rem;
       font-weight: normal;
-      color: $royal-blue;
+      color: $brownish-grey;
       text-decoration: none;
     }
 
     a {
-      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-family: 'Nunito Sans', sans-serif;
       font-size: 0.875rem;
       font-weight: normal;
       text-decoration: underline;
-      color: $royal-blue;
+      color: $dark-green-blue;
     }
   }
 
   .accreditation__heading {
     @include s-heading-mixin();
-    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-family: 'Nunito Sans', sans-serif;
     font-weight: normal;
-    color: $royal-blue;
+    color: #000000;
     font-size: 1.75rem;
   }
 
@@ -51,10 +49,10 @@
     font-family: 'Nunito Sans', sans-serif;
     font-weight: normal;
     font-size: 0.875rem;
-    color: $royal-blue;
+    color: $brownish-grey;
 
     a {
-      color: $royal-blue;
+      color: $dark-green-blue;
       font-weight: normal;
       text-decoration: underline;
     }
@@ -69,38 +67,36 @@
 @media only screen and (min-width: 770px) {
   .accreditation__block {
     .accreditation__info {
-      background-color: $box-background;
-      margin-bottom: 20px;
-      border-radius: 8px;
+      background-color: $ice-blue;
     }
 
     .accreditation__overview {
 
       text-align: center;
-      border: solid 1px $royal-blue;
+      border: solid 3px $duck-egg-blue;
 
       .accreditation__overview-lead {
-        font-family: 'Plus Jakarta Sans', sans-serif;
+        font-family: 'Nunito Sans', sans-serif;
         font-size: 1.75rem;
         font-weight: normal;
-        color: $royal-blue;
+        color: #000000;
         text-decoration: none;
       }
 
       .accreditation__overview-sublead {
-        font-family: 'Plus Jakarta Sans', sans-serif;
+        font-family: 'Nunito Sans', sans-serif;
         font-size: 1rem;
         font-weight: normal;
-        color: $royal-blue;
+        color: $brownish-grey;
         text-decoration: none;
       }
 
       a {
-        font-family: 'Plus Jakarta Sans', sans-serif;
+        font-family: 'Nunito Sans', sans-serif;
         font-size: 1rem;
         font-weight: normal;
         text-decoration: underline;
-        color: $royal-blue;
+        color: $dark-green-blue;
       }
     }
 
@@ -111,13 +107,13 @@
 
     .accreditation__body {
       @include mobile-body-font-mixin();
-      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-family: 'Nunito Sans', sans-serif;
       font-weight: normal;
       font-size: 1rem;
-      color: $royal-blue;
+      color: $brownish-grey;
 
       a {
-        color: $royal-blue;
+        color: $dark-green-blue;
         font-weight: normal;
         text-decoration: underline;
       }

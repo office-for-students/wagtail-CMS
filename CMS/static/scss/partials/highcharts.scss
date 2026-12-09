@@ -1,4 +1,4 @@
-@import './new_variables';
+@import '../variables';
 
 
 .highcharts-series {
@@ -106,9 +106,10 @@ rect.highcharts-label-box, rect.highcharts-data-label-box {
     .highcharts-axis-line {
       fill: none;
     }
+
     .highcharts-title {
-    font-size: 2.5rem;
-  }
+      font-size: 2.5rem;
+    }
   }
 
   .bar-chart {
