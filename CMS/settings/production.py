@@ -1,11 +1,8 @@
-import os
-
 from .base import *
 
 SECRET_KEY = os.environ.get('SECRET_KEY')
 
 IS_PRODUCTION = True
-
 
 # Storage settings
 WAGTAILSDOCS_ENABLED = True
@@ -24,6 +21,14 @@ STORAGES = {
     "staticfiles": {
         "BACKEND": "whitenoise.storage.CompressedStaticFilesStorage",
     },
+    "azure_subjects": {
+        "BACKEND": "storages.backends.azure_storage.AzureStorage",
+        "OPTIONS": {
+            "account_name": AZURE_ACCOUNT_NAME,
+            "account_key": AZURE_ACCOUNT_KEY,
+            "azure_container": AZURE_SUBJECTS_CONTAINER,
+        },
+    },
 }
 
 # Cloudflare
@@ -36,7 +41,6 @@ WAGTAILFRONTENDCACHE = {
         'ZONEID': os.environ.get('CLOUDFLARE_ZONEID'),
     },
 }
-
 
 # Security settings
 
