@@ -1,3 +1,16 @@
+def build_institution_reference_json_ld(institution, page_url):
+    """
+    Build a lightweight institution entity for use
+    in another page's JSON-LD graph.
+    """
+    return {
+        "@type": "CollegeOrUniversity",
+        "@id": f"{page_url.rstrip('/')}#institution",
+        "name": institution.pub_ukprn_name,
+        "url": page_url,
+    }
+
+
 def build_institution_json_ld(institution, page_url):
     """
     Build JSON-LD describing an educational institution.

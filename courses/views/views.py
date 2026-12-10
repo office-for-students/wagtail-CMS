@@ -25,7 +25,7 @@ from courses.models import (
 from courses.views.tariff_affected_courses import TARIFF_AFFECTED_COURSES
 from structured_data.builders.course_builder import build_course_json_ld
 from structured_data.builders.page_builder import build_page_json_ld
-from structured_data.builders.dataset_builder import build_dataset_json_ld
+from structured_data.builders.institution_builder import build_institution_reference_json_ld
 from structured_data.serialiser import serialise_json_ld
 from structured_data.builders.faq_builder import build_faq_json_ld
 from structured_data.builders.course_faq_builder import build_course_faqs
@@ -319,14 +319,22 @@ def courses_detail(request, institution_id, course_id, kis_mode, language=enums.
         )
     )
 
-    institution_id = f"{institution_url.rstrip('/')}#institution"
+    # Institution structured data
+    institution_data = build_institution_reference_json_ld(
+        institution=course.institution,
+        page_url=institution_url,
+    )
 
+    institution_id = institution_data["@id"]
+
+    # Course structured data
     course_data = build_course_json_ld(
         course=course,
         page_url=page_url,
         institution_id=institution_id,
     )
 
+    # Course FAQs
     course_faqs = build_course_faqs(
         course=course,
         page=page,
@@ -339,11 +347,13 @@ def courses_detail(request, institution_id, course_id, kis_mode, language=enums.
         questions=course_faqs,
     )
 
-    entities = []
+    # Additional entities
+    entities = [institution_data]
 
     if faq_data:
         entities.append(faq_data)
 
+    # Complete page graph
     page_data = build_page_json_ld(
         page_url=page_url,
         page_title=course.display_title(),
