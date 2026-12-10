@@ -1,10 +1,9 @@
-@import "./partials/nav";
 @import "./partials/footer";
 @import "./partials/pagination";
 @import "./partials/forms";
 @import "./partials/filters";
 @import "./partials/compare";
-@import "./buttons";
+@import "buttons";
 
 body {
   margin: 0;
