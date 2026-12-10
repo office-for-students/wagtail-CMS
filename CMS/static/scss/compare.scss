@@ -1,6 +1,5 @@
-@import '../../../CMS/static/scss/fonts';
-@import '../../../CMS/static/scss/variables';
-@import '../../../CMS/static/scss/partials/forms';
+@import 'fonts';
+@import 'variables';
 
 .course_added {
   font-size: 1.25rem;
@@ -249,7 +248,7 @@
     font-size: 0.9rem;
     font-weight: 600;
     text-align: center;
-     color:$white!important;
+    color: $white !important;
   }
 
   .nav-item.nav-link.scrollto.active {
