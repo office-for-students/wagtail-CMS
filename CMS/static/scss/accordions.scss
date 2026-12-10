@@ -1,6 +1,5 @@
-@import '../../../CMS/static/scss/fonts';
-@import '../../../CMS/static/scss/variables';
-@import '../../../CMS/static/scss/partials/forms';
+@import 'CMS/static/scss/fonts';
+@import 'CMS/static/scss/variables';
 
 //Accordion CSS
 .accordion-header {
@@ -17,18 +16,19 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  background:$royal-blue;
+  background: $royal-blue;
   color: #FFFFFF;
   border: 3px solid transparent;
   border-radius: 4px;
+
   .title {
     color: white;
   }
 }
 
 .green:focus {
-      outline: 3px solid #0F1D40;
-      outline-offset: 2px;
+  outline: 3px solid #0F1D40;
+  outline-offset: 2px;
 }
 
 .accordion-title {

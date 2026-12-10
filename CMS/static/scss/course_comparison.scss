@@ -1,11 +1,96 @@
-@import '../../../CMS/static/scss/fonts';
-@import '../../../CMS/static/scss/variables';
-@import '../../../CMS/static/scss/partials/forms';
-//@import 'forms';
+@import 'CMS/static/scss/fonts';
+@import 'CMS/static/scss/variables';
 
-//*:focus {
-//  outline: none;
-//}
+
+@mixin custom-selector() {
+  position: relative;
+
+  .select-selected {
+    background-color: $form-grey;
+
+    &:after {
+      position: absolute;
+      content: "";
+      top: 25px;
+      right: 25px;
+      width: 0;
+      height: 0;
+      border: 8px solid transparent;
+      border-color: $ux-grey-3 transparent transparent transparent;
+    }
+
+    &.select-arrow-active:after {
+      border-color: transparent transparent $ux-grey-3 transparent;
+      top: 17px;
+    }
+  }
+
+  select.visible ~ .select-selected {
+    display: block;
+  }
+
+  select.hidden ~ .select-selected {
+    display: none;
+  }
+
+  .select-items {
+    position: absolute;
+    background-color: $form-grey;
+    top: 100%;
+    left: 0;
+    right: 0;
+    z-index: 99;
+    max-height: 232px;
+    overflow-y: scroll;
+
+    .option {
+      &:hover, &.same-as-selected {
+        @include green-gradient-background-mixin();
+      }
+    }
+  }
+
+  .select-items .option, .select-selected {
+    @include mobile-body-font-mixin();
+
+    padding: 21px;
+
+    color: $helper-grey;
+    cursor: pointer;
+  }
+
+  .select-hide {
+    display: none;
+  }
+
+  @media only screen and (min-width: 770px) {
+    .select-selected {
+
+      &:after {
+        top: 34px;
+        right: 30px;
+        border: 10px solid transparent;
+        border-color: $ux-grey-3 transparent transparent transparent;
+      }
+
+      &.select-arrow-active:after {
+        top: 23px;
+      }
+    }
+
+    .select-items {
+      max-height: 308px;
+    }
+
+    .select-items .option, .select-selected {
+      @include xs-heading-mixin();
+
+      padding: 28px;
+
+      color: $helper-grey;
+    }
+  }
+}
 
 
 .comparison__xs-rotate {
