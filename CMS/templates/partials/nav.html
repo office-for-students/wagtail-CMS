@@ -1,5 +1,8 @@
-{% load static discover_uni_tags %}
+{% load static discover_uni_tags sass_tags %}
 {% nav_is_english as is_english %}
+{% block extra_css %}
+    <link href="{% sass_src 'scss/partials/nav.scss' %}?{% code_version %}" rel="stylesheet" type="text/css">
+{% endblock extra_css %}
 {% block js %}
     <script src="{% static 'js/nav.js' %}"></script>
 {% endblock %}
