@@ -1001,63 +1001,56 @@ div.course-detail.course-details-thin {
   .box-row {
     display: flex;
     flex-direction: row;
-    @media only screen and (max-width: 766px) {
+    @include responsive(xs, sm) {
       flex-direction: column;
     }
     padding: 10px 0;
 
     .box {
-      @media only screen and (min-width: 576px) and (max-width: 766px) {
+      @include responsive(sm) {
         margin-bottom: 1rem;
         margin-top: 0;
       }
 
-      @media only screen and (min-width: 767px) and (max-width: 991px) {
+      @include responsive(md) {
         margin-bottom: 0;
         margin-top: 0;
         width: 220px;
       }
 
-      @media only screen and (min-width: 992px) and (max-width: 1199px) {
+      @include responsive(lg) {
         margin-bottom: 0;
         margin-top: 0;
         width: 325px;
       }
 
-      @media only screen and (min-width: 1200px) {
+      @include responsive(xl) {
         margin-bottom: 5px;
         margin-top: 5px;
         height: 100%;
       }
 
       .box-title {
-        @media only screen and (min-width: 576px) and (max-width: 766px) {
+        @include responsive(sm, md) {
           font-size: 1.3rem;
         }
       }
 
       .box-bold {
-        @media only screen and (min-width: 576px) and (max-width: 766px) {
+        @include responsive(sm, md) {
           font-size: 2rem;
         }
       }
 
       .box-subtitle {
-        @media only screen and (min-width: 576px) and (max-width: 766px) {
+        @include responsive(sm, md) {
           font-size: 1.1rem;
-        }
-        @media only screen and (min-width: 767px) and (max-width: 991px) {
-          font-size: 1rem !important;
-          font-weight: 400 !important;
         }
       }
 
       .box-small {
-        @media only screen and (min-width: 576px) and (max-width: 766px) {
+        @include responsive(sm, md) {
           font-size: 1rem;
-        }
-        @media only screen and (min-width: 767px) and (max-width: 991px) {
-          font-size: 0.84rem !important;
         }
       }
     }
@@ -1067,7 +1060,7 @@ div.course-detail.course-details-thin {
 .section-scroll.course-detail {
   margin-top: 0;
 
-  @media only screen and (min-width: 992px) {
+  @include responsive(lg, xl) {
     width: fit-content;
   }
 }

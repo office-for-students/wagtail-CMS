@@ -1,5 +1,5 @@
-$teal: #027C78;  // keep for sidenav
-$grey-hover: #F4F8F8;  // keep for sidenav
+$teal: #027C78; // keep for sidenav
+$grey-hover: #F4F8F8; // keep for sidenav
 $soft-grey: #F7F7F7; // keep for sidenav + footer carousel
 
 // Teal theme gradients (darkest to lightest)
@@ -30,7 +30,7 @@ $core-brand3: #323945;
 $core-brand2: #1F283A;
 $core-brand1: #151E30;
 
-$course-accordion-gradient:linear-gradient(145.9deg, $blue2 13.02%, $blue1 85.42%);
+$course-accordion-gradient: linear-gradient(145.9deg, $blue2 13.02%, $blue1 85.42%);
 
 // Small tablets and large smartphones (landscape view)
 $screen-xs: 375px;
@@ -54,17 +54,18 @@ $container-max: 1280px;
 
 
 @mixin blue-yellow-btn() {
-    background-color: $royal-blue;
-    border-radius: 100px;
-    border: 1px solid $call-to-action;
-    color: $call-to-action;
-    font-size: 1rem;
+  background-color: $royal-blue;
+  border-radius: 100px;
+  border: 1px solid $call-to-action;
+  color: $call-to-action;
+  font-size: 1rem;
 }
+
 @mixin yellow-btn() {
-    background-color: $call-to-action;
-    border-radius: 100px;
-    border: none;
-    color: black;
+  background-color: $call-to-action;
+  border-radius: 100px;
+  border: none;
+  color: black;
 }
 
 $black: #000000;
@@ -166,7 +167,26 @@ $btn-yellow: #FCD835;
 $soft-grey: #F7F7F7;
 $text: #151E30;
 $carousel-background: #F4F8F8;
-$teal1 : #002162;
+$teal1: #002162;
 $breadcrumb: #7EBCDF;
 $soft-blue: #93CAED2E;
 
+$breakpoints: (
+        xs: "only screen and (max-width: 575.98px)",
+        sm: "only screen and (min-width: 576px) and (max-width: 766.98px)",
+        md: "only screen and (min-width: 767px) and (max-width: 991.98px)",
+        lg: "only screen and (min-width: 992px) and (max-width: 1199.98px)",
+        xl: "only screen and (min-width: 1200px)",
+);
+
+@mixin responsive($names...) {
+  $queries: ();
+
+  @each $name in $names {
+    $queries: append($queries, unquote(map-get($breakpoints, $name)), comma);
+  }
+
+  @media #{$queries} {
+    @content;
+  }
+}
