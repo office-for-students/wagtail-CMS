@@ -17,17 +17,6 @@
   bottom: 15px;
 }
 
-.compare-courses-box {
-  display: flex;
-  width: 100vw;
-  min-height: 147px;
-  margin: 0px -17px 0px -17px;
-  padding: 20px 15px 20px 14px;
-  background-color: $ice-blue;
-  position: relative;
-  align-items: center;
-}
-
 .green_button {
   background: linear-gradient(145.9deg, #0B3588 13.02%, #002162 85.42%);
   box-shadow: 6px 5px 15px rgba(0, 0, 0, .1);
@@ -68,10 +57,6 @@
   background: grey !important;
 }
 
-.compare-courses-img {
-  height: 90px;
-}
-
 .compare-text {
   font-family: 'Plus Jakarta Sans', sans-serif;
 
@@ -94,39 +79,6 @@
     font-size: 1rem;
     font-weight: bold;
     color: #1E5485FF;
-  }
-}
-
-.course-detail__compare-btn-white {
-  @include small-font--bold-mixin();
-  padding: 5px 10px;
-  border: 1.5px solid $blue2;
-  color: $blue2;
-  border-radius: 16px;
-  cursor: pointer;
-  background-color: $white;
-
-  .remove {
-    display: none;
-  }
-
-  &.selected {
-    @include green-gradient-background-mixin();
-
-    border: 1.5px solid $gradient-light-green;
-
-    .add {
-      display: none;
-    }
-
-    .remove {
-      display: inline-block;
-    }
-  }
-
-
-  img {
-    margin-right: 6px;
   }
 }
 
