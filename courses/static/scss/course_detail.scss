@@ -627,7 +627,41 @@
 div.course-detail.course-details-thin {
   width: 95%;
   padding-top: 16px;
+
+  @media only screen and (max-width: 575px) {
+    margin-left: auto !important;
+    margin-right: auto !important;
+  }
+
+  @media only screen and (min-width: 576px) and (max-width: 766px) {
+    width: 540px !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+    display: block;
+  }
+
+  @media only screen and (min-width: 767px) and (max-width: 991px) {
+    width: 720px !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+    display: block;
+  }
+
+  @media only screen and (min-width: 992px) and (max-width: 1199px) {
+    width: 960px !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+    display: block;
+  }
+
+  @media only screen and (min-width: 1200px) {
+    width: 1140px !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+    display: block;
+  }
 }
+
 
 @media only screen and (min-width: 770px) and (max-width: 1100px) {
   .course-detail {
@@ -956,167 +990,84 @@ div.course-detail.course-details-thin {
 }
 
 
-@media only screen and (max-width: 575px) {
-  div.course-detail.course-details-thin {
-    margin-left: auto !important;
-    margin-right: auto !important;
-  }
-}
+.course-detail .course-detail__course-summary .box-container {
+  width: 75%;
 
-@media only screen and (min-width: 576px) and (max-width: 766px) {
-  div.course-detail.course-details-thin {
-    width: 540px !important;
-    margin-left: auto !important;
-    margin-right: auto !important;
-    display: block;
+  h3 {
+    width: 100%;
+    text-align: left;
   }
 
-  .course-detail .course-detail__course-summary .box-container {
-    width: 75%;
-
-    h3 {
-      width: 100%;
-      text-align: left;
-    }
-
-    .box-row {
-      display: flex;
+  .box-row {
+    display: flex;
+    flex-direction: row;
+    @media only screen and (max-width: 766px) {
       flex-direction: column;
-      padding: 10px 0;
+    }
+    padding: 10px 0;
 
-      .box {
+    .box {
+      @media only screen and (min-width: 576px) and (max-width: 766px) {
         margin-bottom: 1rem;
         margin-top: 0;
-
-        .box-title {
-          font-size: 1.3rem;
-        }
-
-        .box-bold {
-          font-size: 2rem;
-        }
-
-        .box-subtitle {
-          font-size: 1.1rem;
-        }
-
-        .box-small {
-          font-size: 1rem;
-        }
       }
-    }
-  }
-  .section-scroll.course-detail {
-    margin-top: 0;
-  }
-}
 
-@media only screen and (min-width: 767px) and (max-width: 991px) {
-  div.course-detail.course-details-thin {
-    width: 720px !important;
-    margin-left: auto !important;
-    margin-right: auto !important;
-    display: block;
-  }
-  .course-detail .course-detail__course-summary .box-container {
-    width: 75%;
-
-    h3 {
-      width: 100%;
-      text-align: left;
-    }
-
-    .box-row {
-      flex-direction: row;
-      padding: 10px 0;
-
-      .box {
+      @media only screen and (min-width: 767px) and (max-width: 991px) {
         margin-bottom: 0;
         margin-top: 0;
         width: 220px;
       }
 
-      .box-subtitle {
-        font-size: 1rem !important;
-        font-weight: 400 !important;
-      }
-
-      .box-small {
-        font-size: 0.84rem !important;
-      }
-    }
-
-  }
-  .section-scroll.course-detail {
-    margin-top: 0;
-  }
-}
-
-@media only screen and (min-width: 992px) and (max-width: 1199px) {
-  div.course-detail.course-details-thin {
-    width: 960px !important;
-    margin-left: auto !important;
-    margin-right: auto !important;
-    display: block;
-  }
-  .course-detail .course-detail__course-summary .box-container {
-    width: 75%;
-
-    h3 {
-      width: 100%;
-      text-align: left;
-    }
-
-    .box-row {
-      flex-direction: row;
-      padding: 10px 0;
-
-      .box {
+      @media only screen and (min-width: 992px) and (max-width: 1199px) {
         margin-bottom: 0;
         margin-top: 0;
         width: 325px;
       }
-    }
-  }
 
-  .section-scroll.course-detail {
-    width: fit-content;
-    margin-top: 0;
-  }
-}
-
-@media only screen and (min-width: 1200px) {
-  div.course-detail.course-details-thin {
-    width: 1140px !important;
-    margin-left: auto !important;
-    margin-right: auto !important;
-    display: block;
-  }
-  .course-detail .course-detail__course-summary .box-container {
-    width: 75%;
-
-    h3 {
-      width: 100%;
-      text-align: left;
-    }
-
-    .box-row {
-      display: flex;
-      flex-direction: row;
-      padding: 10px 0;
-
-      .box {
+      @media only screen and (min-width: 1200px) {
         margin-bottom: 5px;
         margin-top: 5px;
         height: 100%;
       }
+
+      .box-title {
+        @media only screen and (min-width: 576px) and (max-width: 766px) {
+          font-size: 1.3rem;
+        }
+      }
+
+      .box-bold {
+        @media only screen and (min-width: 576px) and (max-width: 766px) {
+          font-size: 2rem;
+        }
+      }
+
+      .box-subtitle {
+        @media only screen and (min-width: 576px) and (max-width: 766px) {
+          font-size: 1.1rem;
+        }
+        @media only screen and (min-width: 767px) and (max-width: 991px) {
+          font-size: 1rem !important;
+          font-weight: 400 !important;
+        }
+      }
+
+      .box-small {
+        @media only screen and (min-width: 576px) and (max-width: 766px) {
+          font-size: 1rem;
+        }
+        @media only screen and (min-width: 767px) and (max-width: 991px) {
+          font-size: 0.84rem !important;
+        }
+      }
     }
-  }
-  
-  .section-scroll.course-detail {
-    width: fit-content;
-    margin-top: 0;
   }
 }
 
+.section-scroll.course-detail {
+  margin-top: 0;
 
+  @media only screen and (min-width: 992px) {
+    width: fit-content;
+  }
+}
