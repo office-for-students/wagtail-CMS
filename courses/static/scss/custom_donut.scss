@@ -1,3 +1,5 @@
+@import 'CMS/static/scss/variables';
+
 .custom-donut {
   font-family: "Plus Jakarta Sans", Sans-Serif;
   display: flex;
@@ -42,7 +44,7 @@
 
 }
 
-@media only screen and (min-width: 770px) {
+@include responsive(md, lg, xl) {
   .custom-donut {
     .container {
       .circular-progress {

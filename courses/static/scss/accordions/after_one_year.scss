@@ -177,7 +177,7 @@
 
 }
 
-@media only screen and (min-width: 770px) {
+@include responsive(md, lg, xl) {
   .rich-text {
     font-family: 'Nunito Sans', sans-serif;
     font-size: 1rem;
@@ -290,7 +290,7 @@
   }
 }
 
-@media only screen and (min-width: 990px) {
+@include responsive(lg, xl) {
   .one-year-block__chart-label {
     text-align: right;
   }

@@ -6,7 +6,7 @@
   display: block;
 }
 
-@media only screen and (min-width: 770px) {
+@include responsive(md, lg, xl) {
   .lg-chart {
     display: block;
   }
@@ -239,7 +239,7 @@
 }
 
 
-@media only screen and (min-width: 770px) {
+@include responsive(md, lg, xl) {
   .charts {
     flex-direction: row;
   }
@@ -448,7 +448,7 @@
   }
 }
 
-@media only screen and (max-width: 770px) {
+@include responsive(md, lg, xl) {
   .scrolling-wrapper {
     display: flex;
     flex-wrap: nowrap;
@@ -486,7 +486,7 @@
 }
 
 
-@media only screen and (min-width: 767px) and (max-width: 991px) {
+@include responsive(md) {
   .five-box-outer {
     margin: 0;
   }
@@ -496,7 +496,7 @@
 }
 
 
-@media only screen and (min-width: 770px) and (max-width: 1100px) {
+@include responsive(md, lg) {
   .student-satisfaction__block .student-satisfaction__data-group .student-satisfaction__title-box {
     min-width: 264.67px;
   }
@@ -515,14 +515,8 @@
   }
 }
 
-@media only screen and (min-width: 1101px) {
+@include responsive(xl) {
   .student-satisfaction__block .student-satisfaction__data-group .student-satisfaction__title-box {
     min-width: 314.13px;
-  }
-}
-
-@media only screen and (min-width: 1101px) and (max-width: 1199px) {
-  .smaller-width {
-    width: 93%;
   }
 }

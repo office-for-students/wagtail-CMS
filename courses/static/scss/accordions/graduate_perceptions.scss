@@ -84,7 +84,7 @@
   flex-direction: column;
 }
 
-@media only screen and (min-width: 770px) {
+@include responsive(md, lg, xl) {
   .discover-uni-container {
     .graduate_perceptions__block {
 
