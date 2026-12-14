@@ -172,7 +172,8 @@ $breadcrumb: #7EBCDF;
 $soft-blue: #93CAED2E;
 
 $breakpoints: (
-        xs: "only screen and (max-width: 575.98px)",
+        2xs: "only screen and (max-width: 374.98px)",
+        xs: "only screen and (min-width: 375px) and (max-width: 575.98px)",
         sm: "only screen and (min-width: 576px) and (max-width: 766.98px)",
         md: "only screen and (min-width: 767px) and (max-width: 991.98px)",
         lg: "only screen and (min-width: 992px) and (max-width: 1199.98px)",

@@ -64,7 +64,7 @@
 }
 
 
-@media only screen and (min-width: 770px) {
+@include responsive(md, lg, xl) {
   .accreditation__block {
     .accreditation__info {
       background-color: $ice-blue;

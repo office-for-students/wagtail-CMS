@@ -230,7 +230,7 @@
   }
 }
 
-@media only screen and (min-width: 770px) {
+@include responsive(md, lg, xl) {
   .employment-after-course__block .employment-after-course__stats-heading, .employment-after-course__lead-block .employment-after-course__stats-heading, .employment-after-course_occupation-block .employment-after-course__stats-heading {
     font-size: 1.875rem;
   }

@@ -659,33 +659,33 @@ div.course-detail.course-details-thin {
   width: 95%;
   padding-top: 16px;
 
-  @media only screen and (max-width: 575px) {
+  @include responsive(xs) {
     margin-left: auto !important;
     margin-right: auto !important;
   }
 
-  @media only screen and (min-width: 576px) and (max-width: 766px) {
+  @include responsive(sm) {
     width: 540px !important;
     margin-left: auto !important;
     margin-right: auto !important;
     display: block;
   }
 
-  @media only screen and (min-width: 767px) and (max-width: 991px) {
+  @include responsive(md) {
     width: 720px !important;
     margin-left: auto !important;
     margin-right: auto !important;
     display: block;
   }
 
-  @media only screen and (min-width: 992px) and (max-width: 1199px) {
+  @include responsive(lg) {
     width: 960px !important;
     margin-left: auto !important;
     margin-right: auto !important;
     display: block;
   }
 
-  @media only screen and (min-width: 1200px) {
+  @include responsive(xl) {
     width: 1140px !important;
     margin-left: auto !important;
     margin-right: auto !important;
@@ -694,7 +694,7 @@ div.course-detail.course-details-thin {
 }
 
 
-@media only screen and (min-width: 770px) and (max-width: 1100px) {
+@include responsive(md, lg) {
   .course-detail {
 
     .course-detail__lead {
@@ -800,7 +800,7 @@ div.course-detail.course-details-thin {
   }
 }
 
-@media only screen and (min-width: 1100px) {
+@include responsive(xl) {
   .course-detail .course-detail__lead a.course-detail__institution-name {
     font-size: 28px;
   }

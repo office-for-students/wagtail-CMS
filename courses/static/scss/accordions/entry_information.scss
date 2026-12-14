@@ -159,7 +159,7 @@
   }
 }
 
-@media only screen and (min-width: 770px) {
+@include responsive(md, lg, xl) {
   .entry-information__block .entry-information__qualification-charts .entry-information__qualification_intro, .entry-information__block .entry-information__tariff-charts .entry-information__qualification_intro, .entry-information__block .entry-information__ucas-points .entry-information__qualification_intro {
     font-size: 1rem;
   }
@@ -291,7 +291,7 @@
   }
 }
 
-@media only screen and (min-width: 990px) {
+@include responsive(lg, xl) {
   .entry-information__block {
     .entry-information__qualification-charts, .entry-information__tariff-charts {
 
