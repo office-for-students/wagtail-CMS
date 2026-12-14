@@ -1,4 +1,4 @@
-from breadcrumbs import build_breadcrumbs
+from breadcrumb.breadcrumbs import build_breadcrumbs
 
 
 class CourseBreadcrumbProvider:

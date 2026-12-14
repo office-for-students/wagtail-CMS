@@ -1,9 +1,41 @@
-<div class="breadcrumbs">
-    {% for ancestor in page.get_breadcrumbs %}
-        <a href="{{ancestor.url}}">{{ancestor.title}}</a>
+{% if breadcrumbs %}
+<div
+    class="breadcrumbs"
+    aria-label="Breadcrumb"
+>
+    <ol class="breadcrumbs__list">
 
-        <span class="breadcrumbs__divider">></span>
-    {% endfor %}
+        {% for item in breadcrumbs %}
 
-    {{page.title}}
+            <li class="breadcrumbs__item">
+
+                {% if not forloop.first %}
+                    <span
+                        class="breadcrumbs__separator"
+                        aria-hidden="true"
+                    >
+                        >
+                    </span>
+                {% endif %}
+
+                {% if item.is_current %}
+
+                    <span aria-current="page">
+                        {{ item.name }}
+                    </span>
+
+                {% else %}
+
+                    <a href="{{ item.url }}">
+                        {{ item.name }}
+                    </a>
+
+                {% endif %}
+
+            </li>
+
+        {% endfor %}
+
+    </ol>
 </div>
+{% endif %}

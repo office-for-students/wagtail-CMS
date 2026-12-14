@@ -1,8 +1,17 @@
-from breadcrumbs import build_breadcrumbs
+from breadcrumb.breadcrumbs import build_breadcrumbs
+
 
 class WagtailBreadcrumbProvider:
+
     def get_breadcrumbs(self, request, *, page):
-        ancestors = page.get_breadcrumbs()
+
+        get_page_ancestors = getattr(page, 'get_breadcrumbs', None)
+
+        # Only display breadcrumbs on pages that opt in.
+        if not callable(get_page_ancestors):
+            return []
+
+        ancestors = get_page_ancestors()
 
         items = []
 
@@ -11,18 +20,18 @@ class WagtailBreadcrumbProvider:
 
             if url:
                 items.append({
-                    "name": ancestor.title,
-                    "url": url,
-                    "is_current": False,
+                    'name': ancestor.title,
+                    'url': url,
+                    'is_current': False,
                 })
 
         current_url = page.get_url(request)
 
         if current_url:
             items.append({
-                "name": page.title,
-                "url": current_url,
-                "is_current": True,
+                'name': page.title,
+                'url': current_url,
+                'is_current': True,
             })
 
         return build_breadcrumbs(items)
