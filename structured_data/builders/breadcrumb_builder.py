@@ -12,7 +12,7 @@ def build_breadcrumb_json_ld(items, breadcrumb_id):
         name = item.get("name")
         url = item.get("url")
 
-        if not name or not url:
+        if not name:
             raise ValueError(
                 "Breadcrumb items require a name and URL."
             )

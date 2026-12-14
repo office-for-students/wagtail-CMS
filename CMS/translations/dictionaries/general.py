@@ -635,6 +635,10 @@ DICT = {
         "cy": "",
         "en": "Higher National Diploma (HND)"
     },
+    "home": {
+      "cy": "Cartref",
+      "en": "Home"
+    },
     "home_page_video": {
         "cy": "Fideo hafan",
         "en": "Home page video"

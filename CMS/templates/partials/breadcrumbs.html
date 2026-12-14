@@ -1,41 +1,36 @@
-{% if breadcrumbs %}
-<div
-    class="breadcrumbs"
-    aria-label="Breadcrumb"
->
-    <ol class="breadcrumbs__list">
+{% for item in breadcrumbs %}
+    <li class="breadcrumbs__item">
+        {% if not forloop.first %}
+            <span class="breadcrumbs__separator" aria-hidden="true">
+                &gt;
+            </span>
+        {% endif %}
 
-        {% for item in breadcrumbs %}
+        {% if item.is_current %}
+            <span aria-current="page">{{ item.name }}</span>
 
-            <li class="breadcrumbs__item">
+        {% elif item.children %}
+            <details class="breadcrumbs__dropdown">
+                <summary>{{ item.name }}</summary>
 
-                {% if not forloop.first %}
-                    <span
-                        class="breadcrumbs__separator"
-                        aria-hidden="true"
-                    >
-                        >
-                    </span>
-                {% endif %}
+                <ul class="breadcrumbs__dropdown-list">
+                    {% for child in item.children %}
+                        <li>
+                            {% if child.url %}
+                                <a href="{{ child.url }}">{{ child.name }}</a>
+                            {% else %}
+                                <span>{{ child.name }}</span>
+                            {% endif %}
+                        </li>
+                    {% endfor %}
+                </ul>
+            </details>
 
-                {% if item.is_current %}
+        {% elif item.url %}
+            <a href="{{ item.url }}">{{ item.name }}</a>
 
-                    <span aria-current="page">
-                        {{ item.name }}
-                    </span>
-
-                {% else %}
-
-                    <a href="{{ item.url }}">
-                        {{ item.name }}
-                    </a>
-
-                {% endif %}
-
-            </li>
-
-        {% endfor %}
-
-    </ol>
-</div>
-{% endif %}
+        {% else %}
+            <span>{{ item.name }}</span>
+        {% endif %}
+    </li>
+{% endfor %}
