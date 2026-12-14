@@ -1,4 +1,8 @@
-{% load static discover_uni_tags %}
+{% load static discover_uni_tags sass_tags %}
+
+{% block extra_css %}
+    <link href="{% sass_src 'scss/compare_popup.scss' %}?{% code_version %}" rel="stylesheet" type="text/css">
+{% endblock %}
 
 
 <div class="compare-popup">
@@ -10,8 +14,11 @@
                     <i class="fas fa-check-circle checkmark"></i>
                     {% get_translation key='course_saved' language=page.get_language %}</p>
                 <p class="compare-popup__count">
-                    {% get_translation key='n_courses_bookmarked_pt_1' language=page.get_language %} <strong><span class="count"></span>&nbsp;{% get_translation key='saved_courses_lower' language=page.get_language %}</strong>
-                    <a class="compare-popup-saved_courses_link" href="{{manage_link}}">{% get_translation key='view_saved_courses' language=page.get_language %}</a>
+                    {% get_translation key='n_courses_bookmarked_pt_1' language=page.get_language %} <strong><span
+                        class="count"></span>&nbsp;{% get_translation key='saved_courses_lower' language=page.get_language %}
+                </strong>
+                    <a class="compare-popup-saved_courses_link"
+                       href="{{ manage_link }}">{% get_translation key='view_saved_courses' language=page.get_language %}</a>
                 </p>
             </div>
 
@@ -39,7 +46,8 @@
 
         <div class="compare-popup__remove">
             <p>{% get_translation key='course_removed' language=page.get_language %}
-            <a href="{{manage_link}}">{% get_translation key='bookmarked_courses' language=page.get_language %}</a></p>
+                <a href="{{ manage_link }}">{% get_translation key='bookmarked_courses' language=page.get_language %}</a>
+            </p>
         </div>
 
         <div class="compare-popup__too-many">
@@ -48,7 +56,7 @@
             </p>
             <p>
                 {% get_translation key='remove_others' language=page.get_language %}
-                <a href="{{manage_link}}">{% get_translation key='bookmarked_courses' language=page.get_language %}</a>
+                <a href="{{ manage_link }}">{% get_translation key='bookmarked_courses' language=page.get_language %}</a>
             </p>
         </div>
     </div>
