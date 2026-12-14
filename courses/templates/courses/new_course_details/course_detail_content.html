@@ -1,7 +1,9 @@
 {% load static %}
 {% load discover_uni_tags %}
 
+
 {% include './partials/sticky_header.html' with sections=page.accordions %}
+
 
 <!--Informational banner-->
 {% if display_informational_banner %}
@@ -27,6 +29,8 @@
     {% include 'courses/new_course_details/partials/course_summary.html' %}
 
     <div id="course-detail__body" class="course-detail__body course-detail course-details-thin">
+
+
         <div class="course-detail__accordion-block">
             {% for accordion in page.accordions %}
                 {% with heading=accordion.value.heading %}

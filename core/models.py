@@ -66,6 +66,7 @@ class DiscoverUniBasePage(Page):
         context['breadcrumbs'] = WagtailBreadcrumbProvider().get_breadcrumbs(
             request,
             page=self,
+            language=self.get_language(),
         )
         return context
 

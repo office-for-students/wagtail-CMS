@@ -1,42 +1,87 @@
+from CMS import translations
+
 from breadcrumb.breadcrumbs import build_breadcrumbs
 
+MAX_VISIBLE_SUBJECTS = 2
 
-class CourseBreadcrumbProvider:
 
-    def get_breadcrumbs(
-            self,
-            request,
-            *,
-            course_name,
-            course_url,
-            home_url,
-            course_search_url,
-            subjects,
-    ):
-        items = [
-            {
-                "name": "Home",
-                "url": home_url,
-                "is_current": False,
-            },
-            {
-                "name": "Course search",
-                "url": course_search_url,
-                "is_current": False,
-            },
-        ]
+def get_course_breadcrumbs(
+        *,
+        course,
+        home_url,
+        course_search_url,
+        course_url,
+        language,
+):
+    items = [
+        {
+            "name": translations.term_for_key(
+                key="Home",
+                language=language,
+            ),
+            "url": home_url,
+        },
+        {
+            "name": translations.term_for_key(
+                key="Course search",
+                language=language,
+            ),
+            "url": course_search_url,
+        },
+    ]
 
-        for subject in subjects:
-            items.append({
-                "name": subject["name"],
-                "url": subject["url"],
-                "is_current": False,
-            })
+    subjects = list(course.subject_names)
+
+    subject_items = [
+        {
+            "name": subject.display_subject_name(),
+            "url": None,
+        }
+        for subject in subjects
+    ]
+
+    if subject_items:
+        if len(subject_items) == 1:
+            subject_name = subject_items[0]["name"]
+            hidden_subjects = []
+
+        elif len(subject_items) == 2:
+            conjunction = translations.term_for_key(
+                key="and",
+                language=language,
+            )
+
+            subject_name = (
+                f"{subject_items[0]['name']} "
+                f"{conjunction} "
+                f"{subject_items[1]['name']}"
+            )
+            hidden_subjects = []
+
+        else:
+            hidden_subjects = subject_items[1:]
+
+            more_word = translations.term_for_key(
+                key="more",
+                language=language,
+            )
+
+            subject_name = (
+                f"{subject_items[0]['name']} "
+                f"+{len(hidden_subjects)} {more_word}"
+            )
 
         items.append({
-            "name": course_name,
-            "url": course_url,
-            "is_current": True,
+            "name": subject_name,
+            "url": None,
+            "children": hidden_subjects,
+            "more_count": len(hidden_subjects),
         })
 
-        return build_breadcrumbs(items)
+    items.append({
+        "name": course.display_title(),
+        "url": course_url,
+        "is_current": True,
+    })
+
+    return build_breadcrumbs(items)

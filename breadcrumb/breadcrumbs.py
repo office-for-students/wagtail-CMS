@@ -1,31 +1,38 @@
 def build_breadcrumbs(items):
     """
-    Validate and return a normalised breadcrumb trail.
-
-    Each item must contain:
-    - name
-    - url
-    - is_current
+    Validate and normalise a breadcrumb trail.
     """
-    if not items:
-        return []
-
     breadcrumbs = []
 
     for item in items:
-        name = item.get("name")
-        url = item.get("url")
-        is_current = item.get("is_current", False)
+        if not item:
+            continue
 
-        if not name or not url:
-            raise ValueError(
-                "Breadcrumb items require a name and URL."
-            )
+        name = item.get("name")
+
+        if not name:
+            raise ValueError("Breadcrumb items require a name.")
+
+        children = []
+
+        for child in item.get("children", []):
+            if not child.get("name"):
+                raise ValueError("Breadcrumb children require a name.")
+
+            children.append({
+                "name": child["name"],
+                "url": child.get("url"),
+            })
 
         breadcrumbs.append({
             "name": name,
-            "url": url,
-            "is_current": is_current,
+            "url": item.get("url"),
+            "is_current": bool(item.get("is_current", False)),
+            "children": children,
+            "more_count": item.get("more_count", 0),
         })
+
+    if breadcrumbs:
+        breadcrumbs[-1]["is_current"] = True
 
     return breadcrumbs

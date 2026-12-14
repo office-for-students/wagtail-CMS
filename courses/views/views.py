@@ -8,6 +8,7 @@ from django.shortcuts import (
     render,
 )
 
+from breadcrumb.course_breadcrumb import get_course_breadcrumbs
 from CMS import translations
 from CMS.enums import enums
 from CMS.translations.dictionaries.unavailable import UNAVAILABLE
@@ -23,6 +24,7 @@ from courses.models import (
     CourseManagePage,
 )
 from courses.views.tariff_affected_courses import TARIFF_AFFECTED_COURSES
+from home.models import HomePage
 from structured_data.builders.course_builder import build_course_json_ld
 from structured_data.builders.page_builder import build_page_json_ld
 from structured_data.builders.institution_builder import build_institution_reference_json_ld
@@ -246,6 +248,18 @@ def regional_earnings(request):
         return JsonResponse({'retval': 'unhandled error'}),
 
 
+def get_course_search_url(request, language):
+    if language == enums.languages.WELSH:
+        url = reverse(
+            'course_finder_results',
+            kwargs={'language': language},
+        )
+    else:
+        url = reverse('course_finder_results')
+
+    return request.build_absolute_uri(url)
+
+
 def courses_detail(request, institution_id, course_id, kis_mode, language=enums.languages.ENGLISH):
     course, error = Course.find(institution_id, course_id, kis_mode, language)
     if error:
@@ -309,6 +323,30 @@ def courses_detail(request, institution_id, course_id, kis_mode, language=enums.
         "reason_heading": UNAVAILABLE["new_course_agg_blank_header"][language],
         "reason_body": UNAVAILABLE["part_time_tariff_message"][language],
     }
+    # Resolve the course's canonical URL.
+    page_url = request.build_absolute_uri(request.path)
+
+    # Resolve the Home page.
+    home_page = get_page_for_language(
+        language,
+        HomePage.objects.all(),
+    )
+
+    home_url = (
+        request.build_absolute_uri(home_page.get_url(request))
+        if home_page else None
+    )
+
+    # Resolve the Course search URL here.
+    course_search_url = get_course_search_url(request, language)
+
+    context["breadcrumbs"] = get_course_breadcrumbs(
+        course=course,
+        home_url=home_url,
+        course_search_url=course_search_url,
+        course_url=page_url,
+        language=language,
+    )
 
     page_url = request.build_absolute_uri(request.path)
 
@@ -359,7 +397,7 @@ def courses_detail(request, institution_id, course_id, kis_mode, language=enums.
         page_title=course.display_title(),
         main_entity=course_data,
         entities=entities,
-        breadcrumb_items=context.get("breadcrumb_items"),
+        breadcrumb_items=context.get("breadcrumbs"),
     )
 
     context["structured_data"] = serialise_json_ld(page_data)
