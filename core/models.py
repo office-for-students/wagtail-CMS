@@ -15,6 +15,7 @@ from wagtail.blocks import (
 from wagtail.fields import StreamField
 from wagtail.models import Page
 
+from breadcrumb.wagtail_breadcrumb import WagtailBreadcrumbProvider
 from CMS.enums import enums
 from core import utils
 from core.utils import get_page_for_language
@@ -62,6 +63,10 @@ class DiscoverUniBasePage(Page):
         context['translated_url'] = self.url_for_language()
         context['load_error'] = request.GET.get('load_error', '')
         context['error_type'] = request.GET.get('error_type', '')
+        context['breadcrumbs'] = WagtailBreadcrumbProvider().get_breadcrumbs(
+            request,
+            page=self,
+        )
         return context
 
     def _get_translation(self):
