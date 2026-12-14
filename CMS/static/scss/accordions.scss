@@ -1,15 +1,9 @@
-@import 'CMS/static/scss/fonts';
-@import 'CMS/static/scss/variables';
+@import 'fonts';
+@import 'variables';
 
-//Accordion CSS
 .accordion-header {
-  //background: #f2f2f2;
   cursor: pointer;
   margin-bottom: 8px;
-
-  //&:focus, &:active {
-  //  outline: none;
-  //}
 }
 
 .green {
@@ -40,7 +34,7 @@
   padding: 9px 12px 9px 12px;
 }
 
-@media only screen and (min-width: 780px) {
+@include responsive(md, lg, xl) {
   .accordion-padding {
     padding: 20px 40px 20px 29px;
   }
@@ -48,6 +42,3 @@
     font-size: 1.25rem;
   }
 }
-
-
-//#Accordion CSS END

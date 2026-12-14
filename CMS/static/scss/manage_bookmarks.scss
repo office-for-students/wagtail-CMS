@@ -1,5 +1,5 @@
-@import '../../../CMS/static/scss/fonts';
-@import '../../../CMS/static/scss/variables';
+@import 'fonts';
+@import 'variables';
 
 
 .bookmark {
@@ -164,7 +164,7 @@
   }
 }
 
-@media only screen and (min-width: 770px) {
+@include responsive(md, lg, xl) {
   .bookmark {
     &__course {
 
@@ -202,7 +202,7 @@
 }
 
 input[type=checkbox] {
-  display:none;
+  display: none;
 }
 
 input[type=checkbox] + label:focus-visible {
@@ -210,9 +210,9 @@ input[type=checkbox] + label:focus-visible {
 }
 
 input[type=checkbox] + label {
-  display:inline-block;
+  display: inline-block;
   padding: 0 0 0 0;
-  background:url("/static/assets/empty_check.png") no-repeat;
+  background: url("/static/assets/empty_check.png") no-repeat;
   height: 30px;
   width: 30px;;
   background-size: 100%;
@@ -222,24 +222,24 @@ input[type=checkbox] + label {
 }
 
 input[type=checkbox]:checked + label {
-  background:url("/static/assets/checked.png") no-repeat;
+  background: url("/static/assets/checked.png") no-repeat;
   padding: 0 0 0 0;
   height: 30px;
   width: 30px;
-  display:inline-block;
+  display: inline-block;
   background-size: 100%;
   margin-bottom: auto;
   margin-top: 35px;
   margin-right: 63px;
 }
 
-@media only screen and (min-width: 575px) {
+@include responsive(sm, md, lg, xl) {
   .bookmark-check {
     margin-right: 95px;
   }
 }
 
-@media only screen and (max-width: 575px) {
+@include responsive(2xs, xs) {
   div.bookmark.discover-uni-container {
     margin-left: auto !important;
     margin-right: auto !important;
@@ -249,7 +249,7 @@ input[type=checkbox]:checked + label {
   }
 }
 
-@media only screen and (min-width: 576px) and (max-width: 766px) {
+@include responsive(sm) {
   div.bookmark.discover-uni-container {
     width: 540px !important;
     margin-left: auto !important;
@@ -257,7 +257,7 @@ input[type=checkbox]:checked + label {
   }
 }
 
-@media only screen and (min-width: 767px) and (max-width: 991px) {
+@include responsive(md) {
   div.bookmark.discover-uni-container {
     width: 720px !important;
     margin-left: auto !important;
@@ -265,7 +265,7 @@ input[type=checkbox]:checked + label {
   }
 }
 
-@media only screen and (min-width: 992px) and (max-width: 1199px) {
+@include responsive(lg) {
   div.bookmark.discover-uni-container {
     width: 960px !important;
     margin-left: auto !important;
@@ -273,7 +273,7 @@ input[type=checkbox]:checked + label {
   }
 }
 
-@media only screen and (min-width: 1200px) {
+@include responsive(xl) {
   div.bookmark.discover-uni-container {
     width: 1140px !important;
     margin-left: auto !important;

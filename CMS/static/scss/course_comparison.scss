@@ -1,5 +1,5 @@
-@import 'CMS/static/scss/fonts';
-@import 'CMS/static/scss/variables';
+@import 'fonts';
+@import 'variables';
 
 
 @mixin custom-selector() {
@@ -63,7 +63,7 @@
     display: none;
   }
 
-  @media only screen and (min-width: 770px) {
+  @include responsive(md, lg, xl) {
     .select-selected {
 
       &:after {
@@ -1116,7 +1116,7 @@ $grey-border: #E6E8EB;
   display: none !important;
 }
 
-@media only screen and (min-width: 992px) {
+@include responsive(lg, xl) {
   .guidance_box {
     flex-direction: row;
 
@@ -1127,7 +1127,7 @@ $grey-border: #E6E8EB;
   }
 }
 
-@media only screen and (min-width: 770px) {
+@include responsive(md, lg, xl) {
   .comparison__header-bg-icon {
     padding-top: 15px;
     height: 150px;
@@ -1202,7 +1202,7 @@ $grey-border: #E6E8EB;
   }
 }
 
-@media only screen and (max-width: 575px) {
+@include responsive(sm, md, lg, xl) {
   div.comparison__body, div.course-detail__body {
     margin-left: auto !important;
     margin-right: auto !important;
@@ -1212,10 +1212,6 @@ $grey-border: #E6E8EB;
       width: 220px;
     }
   }
-}
-
-@media only screen and (min-width: 576px) {
-
   .comparison__top-container {
     .need-help-box {
       .image {
@@ -1240,7 +1236,7 @@ $grey-border: #E6E8EB;
   }
 }
 
-@media only screen and (min-width: 576px) and (max-width: 766px) {
+@include responsive(sm) {
   div.comparison__body, div.course-detail__body {
     margin-left: auto !important;
     margin-right: auto !important;
@@ -1277,7 +1273,7 @@ $grey-border: #E6E8EB;
   }
 }
 
-@media only screen and (min-width: 767px) and (max-width: 991px) {
+@include responsive(md) {
   div.comparison__body, div.course-detail__body {
     margin-left: auto !important;
     margin-right: auto !important;
@@ -1338,14 +1334,7 @@ $grey-border: #E6E8EB;
   }
 }
 
-//@media only screen and (min-width: 767px) {
-//  #course-cards-container {
-//    position: sticky;
-//    top: 0px;
-//  }
-//}
-
-@media only screen and (min-width: 992px) and (max-width: 1199px) {
+@include responsive(lg) {
 
   div.comparison__body, div.course-detail__body {
     margin-left: auto !important;
@@ -1549,7 +1538,7 @@ $grey-border: #E6E8EB;
   }
 }
 
-@media only screen and (min-width: 1200px) {
+@include responsive(xl) {
   .comparison .course-detail__course-container {
     .number_selected {
       display: inline;
@@ -1770,7 +1759,7 @@ $grey-border: #E6E8EB;
   color: $bruise;
 }
 
-@media only screen and (min-width: 414px) {
+@include responsive(xs, sm, md, lg, xl) {
   .rating {
     display: inline-block;
   }

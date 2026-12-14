@@ -40,7 +40,7 @@ a {
   }
 }
 
-@media only screen and (min-width: 770px) {
+@include responsive(md, lg, xl) {
   .discover-uni-container {
     max-width: 1140px;
     margin-right: auto;
@@ -87,7 +87,7 @@ a {
     text-decoration: none;
     font-family: Nunito Sans;
 
-    @media only screen and (min-width: 1025px) {
+    @include responsive(lg, xl) {
       width: 1140px;
     }
   }
@@ -242,7 +242,7 @@ a {
   }
 }
 
-@media only screen and (min-width: 770px) {
+@include responsive(md, lg, xl) {
   .breadcrumbs {
     @include small-font-mixin();
 
@@ -318,7 +318,7 @@ body {
   }
 }
 
-@media only screen and (min-width: 770px) {
+@include responsive(md, lg, xl) {
   .not-enough-data-disclaimer {
     //border: solid 3px #cee9e7 !important;
     font-size: 1.125rem;

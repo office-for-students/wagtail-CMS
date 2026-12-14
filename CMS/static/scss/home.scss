@@ -1,6 +1,6 @@
-@import '../../../CMS/static/scss/fonts';
-@import '../../../CMS/static/scss/variables';
-@import '../../../CMS/static/scss/buttons';
+@import 'fonts';
+@import 'variables';
+@import 'buttons';
 
 
 .line-height-1-5 {
@@ -27,7 +27,7 @@
     margin-right: 0;
   }
 
-  .center{
+  .center {
     justify-content: center;
   }
 
@@ -88,7 +88,7 @@
 
 
     input#institution_query-search.search-field-input {
-      border-width: 1px solid #ced4da !important;
+      border: 1px solid #ced4da !important;
       width: 100%;
       border-radius: 5px 5px 5px 5px;
       font-size: 1rem;
@@ -102,6 +102,7 @@
 
   .home-page__bookmark-body {
     background: linear-gradient(to left, #8E3B74DB, #8e3b74);
+
     .home-page__bookmark-body-inner {
       h4 {
         font-size: 1rem;
@@ -124,11 +125,13 @@
         text-decoration: underline;
       }
     }
-    .pt-2andhalf{
+
+    .pt-2andhalf {
       padding-top: 0.7rem;
     }
   }
-  .pr-1-pixel{
+
+  .pr-1-pixel {
     padding-right: 1px;
   }
 }
@@ -205,7 +208,7 @@
   height: 0;
 }
 
-.course-finder__course-wizard__desktop-width{
+.course-finder__course-wizard__desktop-width {
   width: 50%;
 }
 
@@ -213,7 +216,7 @@
   overflow: visible !important;
 }
 
-@media only screen and (min-width: 500px) and (max-width: 992px) {
+@include responsive(sm, md) {
   .home-page__header {
     .home-page__intro-panel {
       margin-left: 2rem;
@@ -234,7 +237,7 @@
   }
 }
 
-@media only screen and (min-width: 992px) {
+@include responsive(lg, xl) {
   .home-page__header {
     .home-page__header-bg-icon {
       padding-top: 15px;
@@ -306,7 +309,7 @@
 }
 
 
-@media only screen and (max-width: 575px) {
+@include responsive(2xs, xs) {
   #home-page__intro-panel, .home-page__header-text, .home-page__body-panel, .home-page__bookmark-body-inner {
     margin-left: auto !important;
     margin-right: auto !important;
@@ -317,34 +320,34 @@
   .home-page__bookmark-body-inner {
     padding-left: 1rem;
   }
-  .course-finder__course-wizard__mobile-width{
+  .course-finder__course-wizard__mobile-width {
     width: 85% !important;
-}
+  }
 }
 
-@media only screen and (min-width: 576px) and (max-width: 766px) {
+@include responsive(sm) {
   #home-page__intro-panel, .home-page__header-text, .home-page__body-panel, .home-page__bookmark-body-inner {
     width: 540px !important;
     margin-left: auto !important;
     margin-right: auto !important;
   }
-  .course-finder__course-wizard__mobile-width{
+  .course-finder__course-wizard__mobile-width {
     width: 85% !important;
-}
+  }
 }
 
-@media only screen and (min-width: 767px) and (max-width: 991px) {
+@include responsive(md) {
   #home-page__intro-panel, .course_comparison-search, .home-page__header-text, .home-page__body-panel, .home-page__bookmark-body-inner {
     width: 720px !important;
     margin-left: auto !important;
     margin-right: auto !important;
   }
-  .course-finder__course-wizard__mobile-width{
+  .course-finder__course-wizard__mobile-width {
     width: 85% !important;
-}
+  }
 }
 
-@media only screen and (min-width: 992px) and (max-width: 1199px) {
+@include responsive(lg) {
   #home-page__intro-panel, .course_comparison-search, .home-page__header-text, .home-page__body-panel, .home-page__bookmark-body-inner {
     width: 960px !important;
     margin-left: auto !important;
@@ -352,7 +355,7 @@
   }
 }
 
-@media only screen and (min-width: 1200px) {
+@include responsive(xl) {
   #home-page__intro-panel, .course_comparison-search, .home-page__header-text, .home-page__body-panel, .home-page__bookmark-body-inner {
     width: 1140px !important;
     margin-left: auto !important;

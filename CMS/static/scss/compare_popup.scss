@@ -155,7 +155,7 @@
   }
 }
 
-@media only screen and (min-width: 770px) {
+@include responsive(md, lg, xl) {
   .course-detail__compare-btn {
     @include small-font--bold-mixin();
 
@@ -231,7 +231,7 @@
 }
 
 /* for small screens */
-@media (max-width: 767px) {
+@include responsive(2xs, xs, sm) {
   #sticky_nav_course_detail {
 
     .navbar-nav .nav-link.active {
@@ -253,7 +253,7 @@
   }
 }
 
-@media (min-width: 426px) {
+@include responsive(sm, md, lg, xl) {
   .compare_courses_btn {
     position: absolute;
     top: 25%;
@@ -280,7 +280,7 @@
 }
 
 /* for larger screens */
-@media (min-width: 768px) {
+@include responsive(md, lg, xl) {
   #sticky_nav_course_detail {
     .navbar .collapse .navbar-nav .nav-item {
       visibility: visible;
@@ -294,7 +294,7 @@
   }
 }
 
-@media only screen and (min-width: 767px) and (max-width: 991px) {
+@include responsive(md) {
 
   .compare-courses-box {
     display: flex;
@@ -328,7 +328,7 @@
   }
 }
 
-@media only screen and (min-width: 1280px) {
+@include responsive(xl) {
   .compare-courses-img-block {
     margin-left: auto;
   }
