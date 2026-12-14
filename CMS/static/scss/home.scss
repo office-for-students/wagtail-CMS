@@ -380,56 +380,34 @@
 }
 
 
-@include responsive(2xs, xs) {
-  #home-page__intro-panel, .home-page__header-text, .home-page__body-panel, .home-page__bookmark-body-inner {
-    margin-left: auto !important;
-    margin-right: auto !important;
+#home-page__intro-panel, .course_comparison-search, .home-page__header-text, .home-page__body-panel, .home-page__bookmark-body-inner {
+  margin-left: auto !important;
+  margin-right: auto !important;
+  @include responsive(sm) {
+    width: 540px !important;
   }
+  @include responsive(md) {
+    width: 720px !important;
+  }
+  @include responsive(lg) {
+    width: 960px !important;
+  }
+  @include responsive(xl) {
+    width: 1140px !important;
+  }
+}
+
+@include responsive(2xs, xs) {
   .home-page__header .home-page__bookmark-body {
     background: #8e3b74;
   }
   .home-page__bookmark-body-inner {
     padding-left: 1rem;
   }
+}
+
+@include responsive(2xs, xs, sm, md) {
   .course-finder__course-wizard__mobile-width {
     width: 85% !important;
-  }
-}
-
-@include responsive(sm) {
-  #home-page__intro-panel, .home-page__header-text, .home-page__body-panel, .home-page__bookmark-body-inner {
-    width: 540px !important;
-    margin-left: auto !important;
-    margin-right: auto !important;
-  }
-  .course-finder__course-wizard__mobile-width {
-    width: 85% !important;
-  }
-}
-
-@include responsive(md) {
-  #home-page__intro-panel, .course_comparison-search, .home-page__header-text, .home-page__body-panel, .home-page__bookmark-body-inner {
-    width: 720px !important;
-    margin-left: auto !important;
-    margin-right: auto !important;
-  }
-  .course-finder__course-wizard__mobile-width {
-    width: 85% !important;
-  }
-}
-
-@include responsive(lg) {
-  #home-page__intro-panel, .course_comparison-search, .home-page__header-text, .home-page__body-panel, .home-page__bookmark-body-inner {
-    width: 960px !important;
-    margin-left: auto !important;
-    margin-right: auto !important;
-  }
-}
-
-@include responsive(xl) {
-  #home-page__intro-panel, .course_comparison-search, .home-page__header-text, .home-page__body-panel, .home-page__bookmark-body-inner {
-    width: 1140px !important;
-    margin-left: auto !important;
-    margin-right: auto !important;
   }
 }
