@@ -34,7 +34,6 @@
 }
 
 .course-detail {
-  // overflow-x: hidden;
   &__bookmark-compare-btn {
 
     @include small-font--bold-mixin();
@@ -158,7 +157,6 @@
 
     .course-detail__overview-lead h2 {
       font-size: 1rem;
-      //font-weight: bold;
       margin-bottom: 0;
       color: $black;
     }
@@ -281,7 +279,7 @@
     background-size: cover;
 
     .box-container {
-      width: 95%;
+      width: 75%;
       display: flex;
       max-width: 1100px;
       flex-direction: column;
@@ -293,13 +291,17 @@
         color: white;
         padding-top: 45px;
         font-size: 1.5rem;
-        width: 350px;
+        width: 100%;
+        text-align: left;
       }
 
       .box-row {
         display: flex;
-        flex-direction: column;
-        padding: 0;
+        flex-direction: row;
+        @include responsive(xs, sm) {
+          flex-direction: column;
+        }
+        padding: 10px 0;
         justify-content: space-evenly;
 
         .box-link {
@@ -320,24 +322,53 @@
           padding: 16px;
           width: 350px;
           height: 279px;
-          margin-left: 7px;
-          margin-right: 7px;
-          margin-top: 5px;
-          margin-bottom: 5px;
+          margin: 5px 7px;
           min-height: 361px;
+
+          @include responsive(sm) {
+            margin-bottom: 1rem;
+            margin-top: 0;
+          }
+
+          @include responsive(md) {
+            margin-bottom: 0;
+            margin-top: 0;
+            width: 220px;
+          }
+
+          @include responsive(lg) {
+            margin-bottom: 0;
+            margin-top: 0;
+            width: 325px;
+          }
+
+          @include responsive(xl) {
+            margin-bottom: 5px;
+            margin-top: 5px;
+            height: 100%;
+          }
 
           .box-title {
             font-size: 1.5rem;
+            @include responsive(sm, md) {
+              font-size: 1.3rem;
+            }
             margin: auto;
           }
 
           .box-bold {
             font-size: 3rem;
+            @include responsive(md) {
+              font-size: 2rem;
+            }
             margin: auto;
           }
 
           .box-subtitle {
             font-size: 1.26rem;
+            @include responsive(sm, md) {
+              font-size: 1.1rem;
+            }
             margin: auto;
             font-weight: 400;
             text-align: center;
@@ -683,7 +714,6 @@ div.course-detail.course-details-thin {
       float: right;
       padding: 12px 20px 12px 20px;
       border-radius: 100px;
-      //         color: $ux-grey-3;
       color: #fdfafa;
       background-color: transparent;
 
@@ -987,74 +1017,6 @@ div.course-detail.course-details-thin {
   border-radius: 70px;
   height: 40px;
   scroll-behavior: smooth;
-}
-
-
-.course-detail .course-detail__course-summary .box-container {
-  width: 75%;
-
-  h3 {
-    width: 100%;
-    text-align: left;
-  }
-
-  .box-row {
-    display: flex;
-    flex-direction: row;
-    @include responsive(xs, sm) {
-      flex-direction: column;
-    }
-    padding: 10px 0;
-
-    .box {
-      @include responsive(sm) {
-        margin-bottom: 1rem;
-        margin-top: 0;
-      }
-
-      @include responsive(md) {
-        margin-bottom: 0;
-        margin-top: 0;
-        width: 220px;
-      }
-
-      @include responsive(lg) {
-        margin-bottom: 0;
-        margin-top: 0;
-        width: 325px;
-      }
-
-      @include responsive(xl) {
-        margin-bottom: 5px;
-        margin-top: 5px;
-        height: 100%;
-      }
-
-      .box-title {
-        @include responsive(sm, md) {
-          font-size: 1.3rem;
-        }
-      }
-
-      .box-bold {
-        @include responsive(sm, md) {
-          font-size: 2rem;
-        }
-      }
-
-      .box-subtitle {
-        @include responsive(sm, md) {
-          font-size: 1.1rem;
-        }
-      }
-
-      .box-small {
-        @include responsive(sm, md) {
-          font-size: 1rem;
-        }
-      }
-    }
-  }
 }
 
 .section-scroll.course-detail {
