@@ -3,7 +3,7 @@ from CMS import translations
 from breadcrumb.breadcrumbs import build_breadcrumbs
 
 MAX_VISIBLE_SUBJECTS = 2
-
+BREADCRUMB_SUBJECT_LEVEL = 3
 
 def get_course_breadcrumbs(
         *,
@@ -29,8 +29,8 @@ def get_course_breadcrumbs(
             "url": course_search_url,
         },
     ]
-
-    subjects = list(course.subject_names)
+    # TODO: use the subject directory API or map level in separate function
+    subjects = course.get_subjects_by_level(BREADCRUMB_SUBJECT_LEVEL)
 
     subject_items = [
         {

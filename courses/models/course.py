@@ -11,11 +11,23 @@ from institutions.models import InstitutionOverview
 
 from .continuationstatistics import ContinuationStatistics
 from .courseaccrediation import CourseAccreditation
-from .courseother import CourseDistanceLearning, CourseFoundationYear, CourseLength, CourseLink, CourseLocation
+from .courseother import (
+    CourseDistanceLearning,
+    CourseFoundationYear,
+    CourseLength,
+    CourseLink,
+    CourseLocation,
+)
 from .coursesubject import CourseSubject
 from .employmentstatistics import EmploymentStatistics
 from .entrystatistics import EntryStatistics
-from .generics import CourseCountry, CourseMode, CourseQualification, CourseSandwichYear, CourseYearAbroad
+from .generics import (
+    CourseCountry,
+    CourseMode,
+    CourseQualification,
+    CourseSandwichYear,
+    CourseYearAbroad,
+)
 from .graduateperceptionstats import GraduatePerceptionStatistics
 from .joblist import JobList
 from .jobtypestats import JobTypeStatistics
@@ -27,6 +39,7 @@ from .tariffstats import TariffStatistics
 from .utils import separate_unavail_reason
 
 logger = logging.getLogger(__name__)
+
 
 class Course:
     MODES = {
@@ -264,6 +277,20 @@ class Course:
 
         return unavailable
 
+    def get_subjects_by_level(self, level):
+        """
+        Return course subjects filtered by CAH classification level.
+
+        Level 1: CAHnn
+        Level 2: CAHnn-nn
+        Level 3: CAHnn-nn-nn
+        """
+        return [
+            subject
+            for subject in self.subject_names
+            if subject.level == level
+        ]
+
     def get_subject_codes_for_earnings_aggregation(self):
         subject_codes = []
         all_salaries_inst = self.go_salaries_inst + self.leo3_salaries_inst + self.leo5_salaries_inst
@@ -431,7 +458,8 @@ class Course:
             if response.ok:
                 course = cls(response.json(), language)
             else:
-                error = ApiError(response.status_code, f'Loading details for course {course_id} {mode} at {institution_id}')
+                error = ApiError(response.status_code,
+                                 f'Loading details for course {course_id} {mode} at {institution_id}')
         elif type(response) is dict:
             course = cls(response, language)
 
