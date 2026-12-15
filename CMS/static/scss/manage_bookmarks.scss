@@ -290,3 +290,38 @@ input[type=checkbox]:checked + label {
 .red {
   color: red;
 }
+
+
+.course-detail__compare-btn, .course-detail__bookmark-compare-btn {
+  @include small-font--bold-mixin();
+  padding: 7px 23px;
+  border: 2.5px solid #3ab183;
+  color: black !important;
+  border-radius: 8px;
+  cursor: pointer;
+  background: white;
+
+  .remove {
+    display: none;
+  }
+
+  &.selected {
+    @include green-gradient-background-mixin();
+
+    border: 2.5px solid $gradient-light-green;
+    color: white !important;
+
+    .add {
+      display: none;
+    }
+
+    .remove {
+      display: inline-block;
+    }
+  }
+
+
+  img {
+    margin-right: 6px;
+  }
+}
