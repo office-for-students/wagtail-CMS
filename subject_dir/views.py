@@ -1,5 +1,6 @@
 import json
 import logging
+import pprint
 from datetime import datetime
 
 from django.shortcuts import render
@@ -18,18 +19,24 @@ from subject_dir.models import (
 from subject_dir.storage import get_subjects_from_storage
 
 
-def subject_directory(request, subject_code: str, language: str = enums.languages.ENGLISH):
+def subject_directory(
+    request,
+    subject_code: str,
+    language: str = enums.languages.ENGLISH,
+):
     """View for subject directory for a given subject code"""
 
     subjects_data = get_subjects_from_storage()
     subject_title_map = build_level_1_subject_title_map(subjects_data)
+    pprint.pprint(subject_title_map)
     subject_title = subject_title_map[subject_code][language]
 
     response = get_response_for_subject_code(subject_code)
 
     page = NonWagtailPage()
     page.language = language
-    page.search_description = f"View a list of all university courses in {subject_title} on DiscoverUni using official UK data"
+    page.search_description = (f"View a list of all university courses in "
+                               f"{subject_title} on DiscoverUni using official UK data")
 
     courses = build_subject_directory_courses(
         response.data,
@@ -65,11 +72,12 @@ def get_response_for_subject_code(subject_code: str) -> SubjectDirResponse:
 
 
 def build_subject_directory_courses(
-        course_data: list[SubjectDirCourseMin],
-        keys_map: dict[str, str],
-        lang: enums.languages,
+    course_data: list[SubjectDirCourseMin],
+    keys_map: dict[str, str],
+    lang: enums.languages,
 ) -> list[SubjectDirCourse]:
-    """Generates a list of courses given a response from the subject directory API and a language"""
+    """Generates a list of courses given a response from the subject directory API
+    and a language"""
     courses: list[SubjectDirCourse] = []
 
     for data in course_data:
@@ -113,10 +121,10 @@ def build_subject_directory_courses(
 
 
 def build_du_link_for_course(
-        institution_id: str,
-        course_id: str,
-        kis_mode: str,
-        lang: enums.languages,
+    institution_id: str,
+    course_id: str,
+    kis_mode: str,
+    lang: enums.languages,
 ) -> str:
     """Builds a DU link from a course identifier"""
     lang_url = "/cy" if lang == enums.languages.WELSH else ""
