@@ -49,9 +49,6 @@ class DiscoverUniBasePage(Page):
             self.__class__.objects.all(),
         ).url
 
-    class Meta:
-        abstract = True
-
     def manage_link(self):
         from courses.models import CourseManagePage
         bookmark_page = get_page_for_language(self.get_language(), CourseManagePage.objects.all())

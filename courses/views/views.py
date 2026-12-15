@@ -1,16 +1,34 @@
 import json
 import logging
 
+from django.urls import reverse
 from django.http import JsonResponse
-from django.shortcuts import redirect, render
+from django.shortcuts import (
+    redirect,
+    render,
+)
 
 from CMS import translations
 from CMS.enums import enums
 from CMS.translations.dictionaries.unavailable import UNAVAILABLE
 from core.request_handler import is_ajax
-from core.utils import get_new_landing_page_for_language, get_page_for_language
-from courses.models import Course, CourseComparisonPage, CourseDetailPage, CourseManagePage
+from core.utils import (
+    get_new_landing_page_for_language,
+    get_page_for_language,
+)
+from courses.models import (
+    Course,
+    CourseComparisonPage,
+    CourseDetailPage,
+    CourseManagePage,
+)
 from courses.views.tariff_affected_courses import TARIFF_AFFECTED_COURSES
+from structured_data.builders.course_builder import build_course_json_ld
+from structured_data.builders.page_builder import build_page_json_ld
+from structured_data.builders.institution_builder import build_institution_reference_json_ld
+from structured_data.serialiser import serialise_json_ld
+from structured_data.builders.faq_builder import build_faq_json_ld
+from structured_data.builders.course_faq_builder import build_course_faqs
 
 logger = logging.getLogger(__name__)
 
@@ -235,21 +253,24 @@ def courses_detail(request, institution_id, course_id, kis_mode, language=enums.
         # redirect_page = get_page_for_language(language, SearchLandingPage.objects.all()).url
         return redirect(redirect_page + '?load_error=true&error_type=0')
     institution_name = course.institution.pub_ukprn_name
-    if ", the" in institution_name:
-        institution_name = f"The {institution_name.replace(', the', '')}"
+
+    if institution_name and institution_name.lower().endswith(", the"):
+        institution_name = f"The {institution_name[:-5]}"
+
     course_title = course.satisfaction_stats[0].display_subject_name
     if course.satisfaction_stats[0].aggregation_level == 14:
         course_title = course.display_title()
 
     page = get_page_for_language(language, CourseDetailPage.objects.all())
+
+    if not page:
+        return render(request, '404.html')
+
     page.uni_site_links_header = page.uni_site_links_header.replace('{{institution_name}}',
                                                                     course.institution.pub_ukprn_name)
 
     comparison_page = get_page_for_language(language, CourseComparisonPage.objects.all())
     bookmark_page = get_page_for_language(language, CourseManagePage.objects.all())
-
-    if not page:
-        return render(request, '404.html')
 
     path = request.path.replace("/en/", "/")
     if language == enums.languages.ENGLISH:
@@ -289,6 +310,60 @@ def courses_detail(request, institution_id, course_id, kis_mode, language=enums.
         "reason_body": UNAVAILABLE["part_time_tariff_message"][language],
     }
 
+    page_url = request.build_absolute_uri(request.path)
+
+    institution_url = request.build_absolute_uri(
+        reverse(
+            "institution_detail",
+            kwargs={"institution_id": course.institution.pub_ukprn},
+        )
+    )
+
+    # Institution structured data
+    institution_data = build_institution_reference_json_ld(
+        institution=course.institution,
+        page_url=institution_url,
+    )
+
+    institution_id = institution_data["@id"]
+
+    # Course structured data
+    course_data = build_course_json_ld(
+        course=course,
+        page_url=page_url,
+        institution_id=institution_id,
+    )
+
+    # Course FAQs
+    course_faqs = build_course_faqs(
+        course=course,
+        page=page,
+        context=context,
+        request=request,
+    )
+
+    faq_data = build_faq_json_ld(
+        page_url=page_url,
+        questions=course_faqs,
+    )
+
+    # Additional entities
+    entities = [institution_data]
+
+    if faq_data:
+        entities.append(faq_data)
+
+    # Complete page graph
+    page_data = build_page_json_ld(
+        page_url=page_url,
+        page_title=course.display_title(),
+        main_entity=course_data,
+        entities=entities,
+        breadcrumb_items=context.get("breadcrumb_items"),
+    )
+
+    context["structured_data"] = serialise_json_ld(page_data)
+
     return render(request, 'courses/new_course_details/course_detail_page.html', context)
 
 
@@ -302,7 +377,7 @@ def compare_courses(request, language=enums.languages.ENGLISH):
 
     context.update(
         dict(
-            page=page        )
+            page=page)
     )
 
     return render(request, 'courses/course_comparison_page.html', context)
