@@ -62,25 +62,25 @@
     .earnings-after-course-stat-salary-range {
       color: $brownish-grey;
       font-weight: normal;
-      font-size: 0.875rem;
+      font-size: $small-font-size;
       font-family: $nunito;
     }
 
     .earnings-after-course-stat-small {
       color: $brownish-grey;
       font-weight: normal;
-      font-size: 0.875rem;
+      font-size: $small-font-size;
       font-family: $nunito;
 
       a {
         color: $dark-green-blue;
         font-weight: normal;
         text-decoration: underline;
-        font-size: 0.875rem;
+        font-size: $small-font-size;
       }
 
       #sample-size-text {
-        font-size: 0.875rem;
+        font-size: $small-font-size;
         font-family: $nunito;
 
         @include responsive(md, lg, xl) {

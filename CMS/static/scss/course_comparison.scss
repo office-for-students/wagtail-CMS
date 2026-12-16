@@ -5,7 +5,6 @@ $widthOfWideArrow: 49px;
 $widthOfNarrowArrow: 27px;
 
 $course_comparison_line_height: 51px;
-$course_comparison_font_normal: 0.875rem;
 $course_comparison_show_more: 1rem;
 $course_comparison_first_column_width: 250px;
 $grey-background: #F7F7F7;
@@ -147,7 +146,7 @@ $grey-border: #E6E8EB;
   color: $royal-blue;
   font-weight: bold;
   text-decoration: underline;
-  font-size: 0.875rem;
+  font-size: $small-font-size;
 }
 
 #addCourses:hover {
@@ -169,7 +168,7 @@ $grey-border: #E6E8EB;
     background-color: #e4e4e4;
     box-shadow: 2px 5px 5px 2px grey;
     text-align: left;
-    font-size: 0.875rem;
+    font-size: $small-font-size;
     padding: 15px;
     border-radius: 3px;
     z-index: 9;
@@ -398,7 +397,7 @@ $grey-border: #E6E8EB;
 
     &-details_background {
       background: $divider-grey;
-      font-size: 0.875rem;
+      font-size: $small-font-size;
 
       &:last-child {
         border-bottom: none;
@@ -455,7 +454,7 @@ $grey-border: #E6E8EB;
 
       &:nth-child(4),
       &:nth-child(5) {
-        font-size: 0.875rem;
+        font-size: $small-font-size;
       }
 
       .header {
@@ -533,7 +532,7 @@ $grey-border: #E6E8EB;
       padding-bottom: 4px;
       color: $royal-blue;
       padding-left: 10px;
-      font-size: $course_comparison_font_normal;
+      font-size: $small-font-size;
       min-height: 20px;
       text-align: left;
       background: inherit;
@@ -595,7 +594,7 @@ $grey-border: #E6E8EB;
     display: flex;
     align-items: center;
     justify-content: flex-start;
-    font-size: 0.875rem;
+    font-size: $small-font-size;
     height: $course_comparison_line_height;
     background: inherit;
     color: $royal-blue;
@@ -627,7 +626,7 @@ $grey-border: #E6E8EB;
 .institution-link {
   color: $blue2;
   text-decoration: underline;
-  font-size: 0.875rem !important;
+  font-size: $small-font-size !important;
   padding: 10px;
 }
 
@@ -970,7 +969,7 @@ div.course-detail__body {
       }
 
       .text {
-        font-size: 0.875rem;
+        font-size: $small-font-size;
         margin-bottom: 0;
         text-align: left;
 
@@ -1275,7 +1274,7 @@ div.course-detail__body {
         }
 
         @include responsive(xl) {
-          font-size: 0.875rem;
+          font-size: $small-font-size;
         }
       }
 
@@ -1326,7 +1325,7 @@ div.course-detail__body {
   }
 
   .item {
-    font-size: 0.875rem;
+    font-size: $small-font-size;
     margin-bottom: 2px;
 
     &:last-child {
@@ -1335,7 +1334,7 @@ div.course-detail__body {
   }
 
   .link {
-    font-size: 0.875rem;
+    font-size: $small-font-size;
     padding-left: 40px;
     display: block;
   }

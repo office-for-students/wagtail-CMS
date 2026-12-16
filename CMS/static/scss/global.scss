@@ -15,7 +15,7 @@ a {
 }
 
 #sample-size-text {
-  font-size: 0.875rem;
+  font-size: $small-font-size;
   font-weight: normal;
   color: $brownish-grey;
 
@@ -309,7 +309,7 @@ a[target="_blank"] {
   }
 
   h6 {
-    font-size: 0.875rem;
+    font-size: $small-font-size;
     font-weight: normal;
 
     @include responsive(md, lg, xl) {
