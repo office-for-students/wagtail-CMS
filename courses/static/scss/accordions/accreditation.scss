@@ -12,7 +12,7 @@
     border: solid 3px $duck-egg-blue;
 
     .accreditation__overview-lead {
-      font-family: 'Nunito Sans', sans-serif;
+      font-family: $nunito;
       font-size: 1.5rem;
       font-weight: normal;
       color: #000000;
@@ -20,7 +20,7 @@
     }
 
     .accreditation__overview-sublead {
-      font-family: 'Nunito Sans', sans-serif;
+      font-family: $nunito;
       font-size: 0.875rem;
       font-weight: normal;
       color: $brownish-grey;
@@ -28,7 +28,7 @@
     }
 
     a {
-      font-family: 'Nunito Sans', sans-serif;
+      font-family: $nunito;
       font-size: 0.875rem;
       font-weight: normal;
       text-decoration: underline;
@@ -38,7 +38,7 @@
 
   .accreditation__heading {
     @include s-heading-mixin();
-    font-family: 'Nunito Sans', sans-serif;
+    font-family: $nunito;
     font-weight: normal;
     color: #000000;
     font-size: 1.75rem;
@@ -46,7 +46,7 @@
 
   .accreditation__body {
     @include mobile-body-font-mixin();
-    font-family: 'Nunito Sans', sans-serif;
+    font-family: $nunito;
     font-weight: normal;
     font-size: 0.875rem;
     color: $brownish-grey;
@@ -76,7 +76,7 @@
       border: solid 3px $duck-egg-blue;
 
       .accreditation__overview-lead {
-        font-family: 'Nunito Sans', sans-serif;
+        font-family: $nunito;
         font-size: 1.75rem;
         font-weight: normal;
         color: #000000;
@@ -84,7 +84,7 @@
       }
 
       .accreditation__overview-sublead {
-        font-family: 'Nunito Sans', sans-serif;
+        font-family: $nunito;
         font-size: 1rem;
         font-weight: normal;
         color: $brownish-grey;
@@ -92,7 +92,7 @@
       }
 
       a {
-        font-family: 'Nunito Sans', sans-serif;
+        font-family: $nunito;
         font-size: 1rem;
         font-weight: normal;
         text-decoration: underline;
@@ -107,7 +107,7 @@
 
     .accreditation__body {
       @include mobile-body-font-mixin();
-      font-family: 'Nunito Sans', sans-serif;
+      font-family: $nunito;
       font-weight: normal;
       font-size: 1rem;
       color: $brownish-grey;

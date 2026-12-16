@@ -10,21 +10,21 @@
   background-color: $box-background;
   border-radius: 8px;
   color: #000000;
-  font-family: 'Nunito Sans', sans-serif;
+  font-family: $nunito;
 
   .earnings-after-course__stats-heading, .earnings-after-course__stats-heading .rich-text p {
     @include s-heading-mixin();
     color: $black;
     font-weight: normal;
     font-size: 1.125rem;
-    font-family: 'Nunito Sans', sans-serif;
+    font-family: $nunito;
   }
 
   .earnings-after-course_explanation-text .rich-text p {
     color: $black;
     font-weight: normal;
     font-size: 1.125rem;
-    font-family: 'Nunito Sans', sans-serif;
+    font-family: $nunito;
   }
 
   .earnings-after-course_section-block .earnings-after-course-stat {
@@ -41,28 +41,28 @@
     color: $black;
     font-weight: bold;
     font-size: 1rem;
-    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-family: $jakarta;
   }
 
   .earnings-after-course-stat-salary {
     color: $black;
     font-weight: normal;
     font-size: 1.875rem;
-    font-family: 'Nunito Sans', sans-serif;
+    font-family: $nunito;
   }
 
   .earnings-after-course-stat-salary-range {
     color: $brownish-grey;
     font-weight: normal;
     font-size: 0.875rem;
-    font-family: 'Nunito Sans', sans-serif;
+    font-family: $nunito;
   }
 
   .earnings-after-course-stat-small {
     color: $brownish-grey;
     font-weight: normal;
     font-size: 0.875rem;
-    font-family: 'Nunito Sans', sans-serif;
+    font-family: $nunito;
 
     a {
       color: $dark-green-blue;
@@ -73,7 +73,7 @@
 
     #sample-size-text {
       font-size: 0.875rem;
-      font-family: 'Nunito Sans', sans-serif;
+      font-family: $nunito;
     }
   }
 
@@ -136,7 +136,7 @@
 
   .earnings-after-course__lead-title {
     @include s-heading-mixin();
-    font-family: 'Nunito Sans', sans-serif;
+    font-family: $nunito;
     font-size: 24px;
     font-weight: normal;
     color: #000000;
@@ -208,14 +208,14 @@
       color: $black;
       font-weight: normal;
       font-size: 24px;
-      font-family: 'Nunito Sans', sans-serif;
+      font-family: $nunito;
     }
 
     .earnings-after-course_explanation-text .rich-text p {
       color: $black;
       font-weight: normal;
       font-size: 1rem;
-      font-family: 'Nunito Sans', sans-serif;
+      font-family: $nunito;
     }
 
     .earnings-after-course__data-point {
@@ -251,7 +251,7 @@
     @include desktop-body-font-mixin();
 
     .earnings-after-course__lead-title {
-      font-family: 'Nunito Sans', sans-serif;
+      font-family: $nunito;
       font-size: 32px;
       font-weight: normal;
       color: $black;
@@ -302,7 +302,7 @@
     background-color: $box-background;
     border-radius: 8px;
     color: #000000;
-    font-family: 'Nunito Sans', sans-serif;
+    font-family: $nunito;
 
     .earnings-after-course_section-block .earnings-after-course-stat {
       background-color: #ffffff;
@@ -317,28 +317,28 @@
       color: $black;
       font-weight: normal;
       font-size: 24px;
-      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-family: $jakarta;
     }
 
     .earnings-after-course-stat-salary {
       color: $black;
       font-weight: normal;
       font-size: 1.875rem;
-      font-family: 'Nunito Sans', sans-serif;
+      font-family: $nunito;
     }
 
     .earnings-after-course-stat-salary-range {
       color: $brownish-grey;
       font-weight: normal;
       font-size: 0.875rem;
-      font-family: 'Nunito Sans', sans-serif;
+      font-family: $nunito;
     }
 
     .earnings-after-course-stat-small {
       color: $brownish-grey;
       font-weight: normal;
       font-size: 0.875rem;
-      font-family: 'Nunito Sans', sans-serif;
+      font-family: $nunito;
 
       a {
         color: $dark-green-blue;
@@ -349,7 +349,7 @@
 
       #sample-size-text {
         font-size: 1rem;
-        font-family: 'Nunito Sans', sans-serif;
+        font-family: $nunito;
       }
     }
   }

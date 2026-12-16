@@ -56,12 +56,12 @@
   font-size: 0.875rem;
   color: $black;
   font-weight: normal;
-  font-family: 'Nunito Sans', sans-serif;
+  font-family: $nunito;
   text-align: center;
 }
 
 .student-satisfaction__chart .graduate-perceptions__chart-title {
-  font-family: 'Nunito Sans', sans-serif;
+  font-family: $nunito;
   font-size: 0.875rem;
   text-align: center;
   margin-bottom: 0;
@@ -105,7 +105,7 @@
     font-size: 1.125rem;
     color: $brownish-grey;
     font-weight: normal;
-    font-family: 'Nunito Sans', sans-serif;
+    font-family: $nunito;
     text-align: center;
   }
 

@@ -83,7 +83,7 @@
 
   .student-satisfaction__overview-lead {
     @include l-heading-mixin();
-    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-family: $jakarta;
     color: #000000;
     font-weight: normal;
     font-size: 32px;
@@ -189,7 +189,7 @@
 
       .entry-information__chart-label {
         @include small-font-mixin();
-        font-family: 'Plus Jakarta Sans', sans-serif;
+        font-family: $jakarta;
         display: block;
         margin-top: 7px;
         color: #666666;
@@ -225,7 +225,7 @@
           }
 
           .rich-text p {
-            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-family: $jakarta;
           }
         }
       }
@@ -304,7 +304,7 @@
 
     .student-satisfaction__overview-lead {
       @include xl-heading-mixin();
-      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-family: $jakarta;
       color: #000000;
       font-weight: normal;
       font-size: 1.875rem;
@@ -380,7 +380,7 @@
 
         .entry-information__chart-label {
           @include small-font-mixin();
-          font-family: 'Plus Jakarta Sans', sans-serif;
+          font-family: $jakarta;
           display: block;
           margin-top: 7px;
           color: #666666;
