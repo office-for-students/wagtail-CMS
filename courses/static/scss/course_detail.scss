@@ -10,8 +10,6 @@
 @import 'accordions/accreditation';
 @import 'accordions/graduate_perceptions';
 
-$nunito: 'Nunito Sans', sans-serif;
-$jakarta: 'Plus Jakarta Sans', sans-serif;
 
 @mixin course-detail-selected-btn($border-width) {
   &.selected {
