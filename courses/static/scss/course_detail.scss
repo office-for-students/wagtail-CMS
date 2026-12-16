@@ -59,9 +59,9 @@
     }
 
     &.selected {
-      @include green-gradient-background-mixin();
+      @include blue-gradient-background-mixin();
 
-      border: 2.5px solid $gradient-light-green;
+      border: 2.5px solid $blue2;
       color: white !important;
 
       .add {
@@ -95,16 +95,16 @@
 
 
     &.selected {
-      @include green-gradient-background-mixin();
+      @include blue-gradient-background-mixin();
 
       border: 1.5px solid $blue2;
+      color: white !important;
 
       .add {
         display: none;
       }
 
       .remove {
-        margin-right: 12px;
         display: inline-block;
       }
     }
@@ -718,16 +718,16 @@ div.course-detail.course-details-thin {
       background-color: transparent;
 
       &.selected {
-        @include green-gradient-background-mixin();
+        @include blue-gradient-background-mixin();
 
-        border: 1.5px solid $gradient-light-green;
+        border: 1.5px solid $blue2;
+        color: white !important;
 
         .add {
           display: none;
         }
 
         .remove {
-          margin-right: 12px;
           display: inline-block;
         }
       }
