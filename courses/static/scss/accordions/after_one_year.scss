@@ -1,49 +1,63 @@
 @import 'CMS/static/scss/fonts';
 @import 'CMS/static/scss/variables';
 
-.rich-text {
+@mixin one-year-body-text {
   font-family: $nunito;
-  font-size: 0.875rem;
+  font-size: $small-font-size;
   color: $brownish-grey;
   font-weight: normal;
   letter-spacing: normal;
   line-height: 1.5;
 
-
+  @include responsive(md, lg, xl) {
+    font-size: 1rem;
+  }
 }
 
-.one-year__block, .one-year__lead-block {
+.rich-text {
+  @include one-year-body-text;
 
-  p {
-    font-family: $nunito;
-    font-size: 0.875rem;
-    color: $brownish-grey;
-    font-weight: normal;
-    letter-spacing: normal;
-    line-height: 1.5;
+  @include responsive(md, lg, xl) {
+    text-align: left;
+  }
+}
 
+.one-year {
+  &__block,
+  &__lead-block {
+    p,
+    .rich-text {
+      @include one-year-body-text;
+    }
+
+    a {
+      font-family: $nunito;
+      font-weight: normal;
+    }
   }
 
-  .rich-text {
-    font-family: $nunito;
-    font-size: 0.875rem;
-    color: $brownish-grey;
-    font-weight: normal;
-    letter-spacing: normal;
-    line-height: 1.5;
+  &__heading {
+    @include responsive(md, lg, xl) {
+      @include m-heading-mixin();
+
+      margin: 0;
+      color: $ux-grey-2;
+    }
   }
 
-  a {
-    font-family: $nunito;
-    font-weight: normal;
-  }
-
-  .one-year__lead {
+  &__lead {
     @include small-font-mixin();
+
     margin-top: 5px;
+
+    @include responsive(md, lg, xl) {
+      @include desktop-body-font-mixin();
+
+      margin-top: 5px;
+    }
   }
 
-  .one-year__qualification-charts {
+  &__qualification-charts {
     background-color: $box-background;
     border-radius: 8px;
 
@@ -57,104 +71,158 @@
     }
 
     .one-year__lead {
-
       font-family: $nunito;
       font-weight: normal;
-      color: #000000;
-      font-size: 0.875rem;
+      color: $black;
+      font-size: $small-font-size;
       letter-spacing: normal;
 
+      @include responsive(md, lg, xl) {
+        font-size: 1rem;
+      }
+
       a {
-        //text-decoration: underline;
         color: $almost-black;
         font-weight: normal;
       }
     }
+  }
 
-    .one-year__chart {
-      margin-bottom: 5px;
+  &__chart {
+    margin-bottom: 5px;
 
-      &:last-of-type {
-        margin-bottom: 5px;
-      }
+    &-label {
+      @include small-font-mixin();
 
-      .one-year-block__chart-label {
+      margin-top: 5px;
+
+      @include responsive(md, lg, xl) {
         font-family: $jakarta;
-        font-size: 1rem;
+        text-align: right;
+        font-size: 1.25rem;
         font-weight: normal;
         font-stretch: normal;
         font-style: normal;
         line-height: 1.5;
         letter-spacing: normal;
-        color: #505050;
+        color: $black;
       }
+    }
+  }
 
-      .one-year__chart-label {
-        @include small-font-mixin();
+  &__overview {
+    border: solid 1px $royal-blue;
+    border-radius: 8px;
+    color: $brownish-grey;
+    font-size: $small-font-size;
 
-        margin-top: 5px;
+    @include desktop-body-font-mixin();
+
+    @include responsive(md, lg, xl) {
+      font-family: $nunito;
+      font-size: 1.75rem;
+      font-weight: normal;
+      font-stretch: normal;
+      font-style: normal;
+      line-height: 1.5;
+      letter-spacing: normal;
+      color: $black;
+      text-decoration: none;
+    }
+
+    &-lead,
+    & p#{&}-lead {
+      @include l-heading-mixin();
+      font-family: $nunito;
+      color: $almost-black;
+      font-weight: normal;
+      letter-spacing: normal;
+      font-size: 1.875rem;
+
+      @include responsive(md, lg, xl) {
+        @include xl-heading-mixin();
+        font-size: 1.875rem;
+        font-weight: 400;
+        font-stretch: normal;
+        font-style: normal;
+        line-height: 1.5;
+      }
+    }
+
+    h2 {
+      font-family: $nunito;
+      font-size: 1.125rem;
+      font-weight: normal;
+      font-stretch: normal;
+      font-style: normal;
+      line-height: 1.5;
+      letter-spacing: normal;
+      color: $black;
+      text-decoration: none;
+    }
+
+    p,
+    a {
+      font-family: $nunito;
+      font-size: $small-font-size;
+
+      @include responsive(md, lg, xl) {
+        font-size: 1rem;
+      }
+    }
+
+    p {
+      margin: 0;
+      font-weight: normal;
+      font-stretch: normal;
+      font-style: normal;
+      line-height: 1.5;
+      letter-spacing: normal;
+      color: $brownish-grey;
+    }
+
+    a {
+      text-decoration: underline;
+      color: $almost-black;
+      font-weight: normal;
+    }
+
+    &-sublead {
+      font-size: 1rem;
+
+      p,
+      li {
+        @include responsive(md, lg, xl) {
+          font-family: $nunito;
+          font-weight: normal;
+          font-stretch: normal;
+          font-style: normal;
+          line-height: 1.5;
+          letter-spacing: normal;
+          color: $black;
+        }
       }
     }
   }
 }
 
+.one-year-block__chart-label {
+  font-family: $jakarta;
+  font-size: 1rem;
+  font-weight: normal;
+  font-stretch: normal;
+  font-style: normal;
+  line-height: 1.5;
+  letter-spacing: normal;
+  color: #505050;
 
-.one-year__overview {
-  border: solid 1px $royal-blue;
-  border-radius: 8px;
-
-  @include desktop-body-font-mixin();
-
-  p {
-    margin: 0;
-  }
-
-  .one-year__overview-lead {
-    @include l-heading-mixin();
-    font-family: $nunito;
-    color: #000000;
-    font-weight: normal;
-    letter-spacing: normal;
-    font-size: 2rem;
-  }
-
-  .one-year__overview-sublead {
-
-  }
-
-  h2 {
-    font-family: $nunito;
+  @include responsive(md, lg, xl) {
     font-size: 1.125rem;
-    font-weight: normal;
-    font-stretch: normal;
-    font-style: normal;
-    line-height: 1.5;
-    letter-spacing: normal;
-    color: #000000;
-    text-decoration: none;
   }
 
-  p {
-    font-family: $nunito;
-    font-size: 0.875rem;
-    font-weight: normal;
-    font-stretch: normal;
-    font-style: normal;
-    line-height: 1.5;
-    letter-spacing: normal;
-    color: $brownish-grey;
+  @include responsive(lg, xl) {
+    text-align: right;
   }
-
-  a {
-    font-family: $nunito;
-    text-decoration: underline;
-    color: $almost-black;
-    font-weight: normal;
-    font-size: 0.875rem;
-  }
-
-  color: $brownish-grey;
-  font-size: 0.875rem;
 }
 
 .additional-class {
@@ -173,125 +241,5 @@
     :hover {
       color: $dark-green-blue;
     }
-  }
-
-}
-
-@include responsive(md, lg, xl) {
-  .rich-text {
-    font-family: $nunito;
-    font-size: 1rem;
-    color: $brownish-grey;
-    font-weight: normal;
-    letter-spacing: normal;
-    line-height: 1.5;
-    text-align: left;
-  }
-
-  .one-year__block .one-year__qualification-charts .one-year__chart .one-year-block__chart-label, .one-year__lead-block .one-year__qualification-charts .one-year__chart .one-year-block__chart-label {
-    font-size: 1.125rem;
-  }
-  .one-year__overview {
-    font-family: $nunito;
-    font-size: 1.75rem;
-    font-weight: normal;
-    font-stretch: normal;
-    font-style: normal;
-    line-height: 1.5;
-    letter-spacing: normal;
-    color: #000000;
-    text-decoration: none;
-  }
-  .one-year__overview-sublead p, li {
-    font-family: $nunito;
-    font-weight: normal;
-    font-stretch: normal;
-    font-style: normal;
-    line-height: 1.5;
-    letter-spacing: normal;
-    color: #000000;
-    font-size: 1rem;
-  }
-  .one-year__block, .one-year__lead-block {
-    p {
-      font-family: $nunito;
-      font-size: 1rem;
-      color: $brownish-grey;
-      font-weight: normal;
-      letter-spacing: normal;
-      line-height: 1.5;
-    }
-
-    .rich-text {
-      font-size: 1rem;
-      color: $brownish-grey;
-      font-weight: normal;
-      letter-spacing: normal;
-      line-height: 1.5;
-      font-family: $nunito;
-    }
-
-    a {
-      font-weight: normal;
-      font-family: $nunito;
-    }
-
-    .one-year__heading {
-      @include m-heading-mixin();
-
-      margin: 0;
-
-      color: $ux-grey-2;
-    }
-
-    .one-year__lead {
-      @include desktop-body-font-mixin();
-
-      margin-top: 5px;
-    }
-
-    .one-year__qualification-charts {
-      .one-year__chart {
-        margin-bottom: 5px;
-
-        &:last-of-type {
-          margin-bottom: 5px;
-        }
-
-        .one-year__chart-label {
-          font-family: $jakarta;
-          margin-top: 5px;
-          text-align: right;
-          font-size: 1.25rem;
-          font-weight: normal;
-          font-stretch: normal;
-          font-style: normal;
-          line-height: 1.5;
-          letter-spacing: normal;
-          color: #000000;
-        }
-      }
-    }
-  }
-
-  .one-year__overview {
-
-    .one-year__overview-lead {
-      @include xl-heading-mixin();
-      font-family: $nunito;
-      font-size: 1.875rem;
-      font-weight: 400;
-      font-stretch: normal;
-      font-style: normal;
-      line-height: 1.5;
-      letter-spacing: normal;
-      color: #000000;
-    }
-  }
-}
-
-@include responsive(lg, xl) {
-  .one-year-block__chart-label {
-    text-align: right;
   }
 }

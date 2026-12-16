@@ -7,23 +7,56 @@
   text-align: left;
   border: solid 1px $royal-blue;
   border-radius: 8px;
+
+  p {
+    @include responsive(md, lg, xl) {
+      text-align: left;
+    }
+  }
+
+  .entry-information__intro {
+    @include responsive(md, lg, xl) {
+      font-family: $nunito;
+      font-size: 0.9rem;
+      columns: $brownish-grey;
+      font-weight: 300;
+      text-align: left;
+    }
+  }
 }
 
 .entry-information__block {
-  .entry-information__ucas-points {
-    .rich-text {
-      color: $brownish-grey;
-      font-size: 0.875rem;
-      font-weight: normal;
-      font-stretch: normal;
-      font-style: normal;
-      line-height: 1.5;
-      letter-spacing: normal;
+  .entry-information__ucas-points .rich-text {
+    color: $brownish-grey;
+    font-size: 0.875rem;
+    font-weight: normal;
+    font-stretch: normal;
+    font-style: normal;
+    line-height: 1.5;
+    letter-spacing: normal;
 
+    @include responsive(md, lg, xl) {
+      font-size: 1rem;
     }
   }
 
   .entry-information__overview {
+    a {
+      text-decoration: underline;
+      font-size: 0.875rem;
+      font-weight: 600;
+      font-stretch: normal;
+      font-style: normal;
+      line-height: 1.5;
+      letter-spacing: normal;
+      color: $core-brand1;
+      text-align: center;
+
+      @include responsive(md, lg, xl) {
+        font-size: 1rem;
+        padding-left: 10px;
+      }
+    }
 
     .entry-information__overview-lead {
       font-family: $nunito;
@@ -33,8 +66,12 @@
       font-style: normal;
       line-height: 1.5;
       letter-spacing: normal;
-      color: #000000;
+      color: $black;
       text-align: center;
+
+      @include responsive(md, lg, xl) {
+        font-size: 1.75rem;
+      }
     }
 
     .entry-information__intro {
@@ -46,6 +83,11 @@
       line-height: 1.5;
       letter-spacing: normal;
       color: $brownish-grey;
+
+      @include responsive(md, lg, xl) {
+        font-size: 1rem;
+        color: #505050;
+      }
 
       p {
         font-family: $nunito;
@@ -59,20 +101,6 @@
         text-align: center;
       }
     }
-
-    a {
-      text-decoration: underline;
-      font-size: 0.875rem;
-      font-weight: 600;
-      font-stretch: normal;
-      font-style: normal;
-      line-height: 1.5;
-      letter-spacing: normal;
-      color: $core-brand1;
-      text-align: center;
-
-    }
-
   }
 
   .entry-information__heading {
@@ -84,7 +112,7 @@
     font-style: normal;
     line-height: 1.5;
     letter-spacing: normal;
-    color: #000000;
+    color: $black;
   }
 
   .entry-information__lead {
@@ -92,9 +120,18 @@
 
     margin-top: 5px;
     margin-bottom: 34px;
+
+    @include responsive(md, lg, xl) {
+      @include desktop-body-font-mixin();
+
+      margin-top: 5px;
+      margin-bottom: 40px;
+    }
   }
 
-  .entry-information__qualification-charts, .entry-information__tariff-charts, .entry-information__ucas-points {
+  .entry-information__qualification-charts,
+  .entry-information__tariff-charts,
+  .entry-information__ucas-points {
     background-color: $box-background;
     border-radius: 8px;
 
@@ -115,77 +152,49 @@
       text-decoration: underline;
       font-weight: normal;
     }
+  }
 
-    .entry-information__qualification_intro {
-      color: #212121;
-      font-size: 0.875rem;
+  .entry-information__qualification-charts,
+  .entry-information__tariff-charts {
+    @include responsive(md, lg, xl) {
+      font-family: $nunito;
+    }
+  }
+
+  .entry-information__qualification_intro {
+    color: $almost-black;
+    font-size: 0.875rem;
+    font-weight: normal;
+    font-stretch: normal;
+    font-style: normal;
+    line-height: 1.5;
+    letter-spacing: normal;
+    font-family: $nunito;
+
+    @include responsive(md, lg, xl) {
+      font-size: 1rem;
+    }
+
+    a {
+      color: $almost-black;
+      text-decoration: none;
       font-weight: normal;
-      font-stretch: normal;
-      font-style: normal;
-      line-height: 1.5;
-      letter-spacing: normal;
-      font-family: $nunito;
-
-      a {
-        color: #212121;
-        text-decoration: none;
-        font-weight: normal;
-      }
-    }
-
-    .entry-information__chart {
-      margin-bottom: 7px;
-
-      &:last-of-type {
-        margin-bottom: 13px;
-      }
-
-      .entry-information__chart-label {
-        @include small-font-mixin();
-
-        display: block;
-        margin-top: 7px;
-        font-family: $jakarta;
-        font-size: 1rem;
-        font-weight: normal;
-        font-stretch: normal;
-        font-style: normal;
-        line-height: 1.5;
-        letter-spacing: normal;
-        color: $brownish-grey;
-
-      }
-    }
-  }
-}
-
-@include responsive(md, lg, xl) {
-  .entry-information__block .entry-information__qualification-charts .entry-information__qualification_intro, .entry-information__block .entry-information__tariff-charts .entry-information__qualification_intro, .entry-information__block .entry-information__ucas-points .entry-information__qualification_intro {
-    font-size: 1rem;
-  }
-  .entry-information__overview {
-    @include desktop-body-font-mixin();
-
-    text-align: left;
-    border: solid 1px $royal-blue;
-
-    p {
-      text-align: left;
-
-    }
-
-    .entry-information__intro {
-      font-family: $nunito;
-      font-size: 0.9rem;
-      columns: $brownish-grey;
-      font-weight: 300;
-      text-align: left;
     }
   }
 
+  .entry-information__chart {
+    margin-bottom: 7px;
 
-  .entry-information__block {
-    .entry-information__ucas-points .rich-text {
+    &:last-of-type {
+      margin-bottom: 13px;
+    }
+
+    .entry-information__chart-label {
+      @include small-font-mixin();
+
+      display: block;
+      margin-top: 7px;
+      font-family: $jakarta;
       font-size: 1rem;
       font-weight: normal;
       font-stretch: normal;
@@ -194,87 +203,21 @@
       letter-spacing: normal;
       color: $brownish-grey;
     }
+  }
 
-    .entry-information__qualification_intro {
-      color: #212121;
-      font-size: 1rem;
-      font-weight: normal;
-      font-stretch: normal;
-      font-style: normal;
-      line-height: 1.5;
-      letter-spacing: normal;
-      font-family: $nunito;
-
-      a {
-        color: #212121;
-        text-decoration: none;
-        font-weight: normal;
-      }
-    }
-
-    .entry-information__overview {
-      a {
-        font-size: 1rem;
-        font-weight: 600;
-        font-stretch: normal;
-        font-style: normal;
-        line-height: 1.5;
-        letter-spacing: normal;
-        color: $core-brand1;
-        padding-left: 10px;
-      }
-
-      .entry-information__overview-lead {
-        font-size: 1.75rem;
-        font-weight: normal;
-        font-stretch: normal;
-        font-style: normal;
-        line-height: 1.5;
-        letter-spacing: normal;
-        color: #000000;
-      }
-
-      .entry-information__intro {
-        font-size: 1rem;
-        font-weight: normal;
-        font-stretch: normal;
-        font-style: normal;
-        line-height: 1.5;
-        letter-spacing: normal;
-        color: #505050;
-      }
-
-    }
-
-    .entry-information__heading {
-      font-family: $nunito;
-      font-size: 1.5rem;
-      font-weight: normal;
-      font-stretch: normal;
-      font-style: normal;
-      line-height: 1.5;
-      letter-spacing: normal;
-      color: #000000;
-    }
-
-    .entry-information__lead {
-      @include desktop-body-font-mixin();
-
-      margin-top: 5px;
-      margin-bottom: 40px;
-    }
-
-    .entry-information__qualification-charts, .entry-information__tariff-charts {
-      font-family: $nunito;
-
-      .entry-information__chart {
+  .entry-information__qualification-charts,
+  .entry-information__tariff-charts {
+    .entry-information__chart {
+      @include responsive(md, lg, xl) {
         margin-bottom: 10px;
 
         &:last-of-type {
           margin-bottom: 13px;
         }
+      }
 
-        .entry-information__chart-label {
+      .entry-information__chart-label {
+        @include responsive(md, lg, xl) {
           @include desktop-body-font-mixin();
           color: $black;
           font-family: $jakarta;
@@ -284,27 +227,11 @@
           font-style: normal;
           line-height: 1.5;
           letter-spacing: normal;
-
         }
-      }
-    }
-  }
-}
 
-@include responsive(lg, xl) {
-  .entry-information__block {
-    .entry-information__qualification-charts, .entry-information__tariff-charts {
-
-      .entry-information__chart {
-        .entry-information__chart-label {
+        @include responsive(lg, xl) {
           text-align: right;
-          font-size: 1.125rem;
-          font-weight: normal;
-          font-stretch: normal;
-          font-style: normal;
           line-height: normal;
-          letter-spacing: normal;
-          color: #000000;
         }
       }
     }

@@ -1,22 +1,36 @@
 @import 'CMS/static/scss/fonts';
 @import 'CMS/static/scss/variables';
 
-
 .sm-chart {
   display: block;
+
+  @include responsive(md, lg, xl) {
+    display: none;
+  }
 }
 
-@include responsive(md, lg, xl) {
-  .lg-chart {
+.lg-chart {
+  @include responsive(md, lg, xl) {
     display: block;
-  }
-  .sm-chart {
-    display: none;
   }
 }
 
 .charts {
   flex-direction: column;
+
+  @include responsive(md, lg, xl) {
+    flex-direction: row;
+  }
+
+  .student-satisfaction__chart-wrapper.hero-wrapper {
+    @include responsive(md, lg, xl) {
+      background-color: $white;
+      border-radius: 8px;
+      padding: 16px 16px 25px 16px;
+      margin: 8px 0;
+      height: 350px;
+    }
+  }
 }
 
 .satisfaction_subject_name {
@@ -24,7 +38,6 @@
 
   margin-top: 70px;
   margin-bottom: 0;
-
   color: $brownish-grey;
 
   & + .student-satisfaction__overview {
@@ -33,14 +46,25 @@
 }
 
 .student-satisfaction__overview {
+  @include desktop-body-font-mixin();
+
   display: flex;
   flex-direction: row;
   align-items: center;
+  text-align: center;
+  border: solid 1px $royal-blue;
+  border-radius: 8px;
+
+  @include responsive(md, lg, xl) {
+    // padding: 1rem;
+    margin-left: 1rem;
+    margin-right: 1rem;
+    margin-top: 1rem;
+  }
 
   .student-satisfaction_overall-chart {
     width: 25%;
     padding: 10px;
-
   }
 
   .student-satisfaction__chart-title {
@@ -48,45 +72,61 @@
     text-align: left;
   }
 
-
-  @include desktop-body-font-mixin();
-
   #sample-size-text {
     font-size: 0.875rem;
     font-weight: normal;
     color: $brownish-grey;
+
+    @include responsive(md, lg, xl) {
+      font-size: 1rem;
+    }
   }
 
-  text-align: center;
-  border: solid 1px $royal-blue;
-  border-radius: 8px;
+  .student-satisfaction__intro {
+    .rich-text p {
+      @include s-heading-mixin();
+      font-size: 0.875rem;
+      color: $brownish-grey;
+      font-weight: normal;
 
-  .student-satisfaction__intro .rich-text p {
-    @include s-heading-mixin();
-    font-size: 0.875rem;
-    color: $brownish-grey;
-    font-weight: normal;
-  }
+      @include responsive(md, lg, xl) {
+        font-size: 1rem;
+      }
+    }
 
-  .student-satisfaction__intro .rich-text {
-    @include s-heading-mixin();
-    font-size: 0.875rem;
-    color: $brownish-grey;
-    font-weight: normal;
-  }
+    .rich-text {
+      @include s-heading-mixin();
+      font-size: 0.875rem;
+      color: $brownish-grey;
+      font-weight: normal;
 
-  .student-satisfaction__intro .rich-text a {
-    color: $royal-blue;
-    font-weight: 600;
-    text-decoration: underline;
+      @include responsive(md, lg, xl) {
+        font-size: 1rem;
+      }
+    }
+
+    .rich-text a {
+      color: $royal-blue;
+      font-weight: 600;
+      text-decoration: underline;
+
+      @include responsive(md, lg, xl) {
+        font-size: 1rem;
+      }
+    }
   }
 
   .student-satisfaction__overview-lead {
     @include l-heading-mixin();
     font-family: $jakarta;
-    color: #000000;
+    color: $black;
     font-weight: normal;
     font-size: 32px;
+
+    @include responsive(md, lg, xl) {
+      @include xl-heading-mixin();
+      font-size: 1.875rem;
+    }
   }
 
   p {
@@ -95,6 +135,13 @@
     letter-spacing: normal;
     line-height: 1.5;
     font-weight: normal;
+
+    @include responsive(md, lg, xl) {
+      @include s-heading-mixin();
+      margin-left: 5px;
+      margin-right: 5px;
+      font-size: 1.75rem;
+    }
   }
 }
 
@@ -103,34 +150,55 @@
 }
 
 .student-satisfaction__block {
-
   #sample-size-text {
     font-size: 0.875rem;
     font-weight: normal;
     color: $brownish-grey;
+
+    @include responsive(md, lg, xl) {
+      font-size: 1rem;
+      text-align: left;
+    }
   }
 
   .rich-text {
     font-size: 0.875rem;
     font-weight: normal;
     color: $brownish-grey;
+
+    @include responsive(md, lg, xl) {
+      font-size: 1rem;
+    }
   }
 
   .student-satisfaction__intro {
     @include small-font-mixin();
 
     text-align: left;
-
     color: $brownish-grey;
+
+    @include responsive(md, lg, xl) {
+      padding-left: 150px;
+      padding-right: 150px;
+    }
 
     p {
       margin: 0;
+
+      @include responsive(md, lg, xl) {
+        @include small-font-mixin();
+        color: $royal-blue;
+      }
     }
 
     a {
       color: $royal-blue;
       font-weight: normal;
       text-decoration: underline;
+
+      @include responsive(md, lg, xl) {
+        font-weight: 400;
+      }
     }
 
     .student-satisfaction__nss_logo {
@@ -140,7 +208,6 @@
 
   .inside-box {
     max-width: 1082px;
-
   }
 
   .student-satisfaction__data-group {
@@ -150,212 +217,16 @@
     padding: 10px;
     border-radius: 8px;
 
-    .student-satisfaction__title-box {
-      background-color: white;
-      color: $royal-blue;
-      flex-direction: column;
-      text-align: center;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      border-radius: 8px;
-      margin: 8px;
-      padding: 16px 0;
-      width: 95%;
-      min-width: 242.34px;
-
-
-      p {
-        padding: 15px;
-      }
-    }
-
-    .one-box-title {
-      height: 70px;
-      width: 95%;
-
-      h2 {
-        padding: 10px;
-      }
-    }
-
-    .fill-if-big {
-      width: 100%;
-    }
-
-    .student-satisfaction__charts {
-      display: flex;
-      flex-wrap: wrap;
-
-      .entry-information__chart-label {
-        @include small-font-mixin();
-        font-family: $jakarta;
-        display: block;
-        margin-top: 7px;
-        color: #666666;
-        font-weight: normal;
-        font-size: 1rem;
-      }
-
-      .student-satisfaction__chart-wrapper {
-        width: 100%;
-        background-color: white;
-        margin: 8px 8px 10px 8px;
-        //padding: 16px;
-        border-radius: 8px;
-
-        .student-satisfaction__chart {
-          margin-bottom: 20px;
-
-          .student-satisfaction__chart-title {
-            @include small-font--bold-mixin();
-            font-size: 1rem;
-            text-align: left;
-            margin-bottom: 0;
-            margin-top: 14px;
-            font-weight: normal;
-            color: #505050;
-
-          }
-
-          .student-satisfaction__chart-percentage {
-            font-size: 1.875rem;
-            font-weight: 500;
-            padding-right: 10px;
-          }
-
-          .rich-text p {
-            font-family: $jakarta;
-          }
-        }
-      }
-
-      .top-row, .bottom-row {
-        flex-direction: column;
-        width: 95%;
-      }
-    }
-  }
-}
-
-
-@include responsive(md, lg, xl) {
-  .charts {
-    flex-direction: row;
-  }
-  .student-satisfaction__block .student-satisfaction__data-group .one-box-title {
-    height: 70px;
-    width: fit-content;
-  }
-  .student-satisfaction__title-box {
-    padding: 16px;
-    min-width: 314.13px;
-  }
-  .student-satisfaction__block .student-satisfaction__data-group .student-satisfaction__charts .top-row, .student-satisfaction__block .student-satisfaction__data-group .student-satisfaction__charts .bottom-row {
-    flex-direction: row;
-    width: 100%;
-  }
-  .student-satisfaction__overview #sample-size-text {
-    font-size: 1rem;
-  }
-  .student-satisfaction__block {
-
-    #sample-size-text {
-      font-size: 1rem;
-      font-weight: normal;
-      color: $brownish-grey;
-      text-align: left;
-    }
-
-    .rich-text {
-      font-size: 1rem;
-      font-weight: normal;
-      color: $brownish-grey;
-    }
-  }
-  .student-satisfaction__overview {
-    // padding: 1rem;
-    margin-left: 1rem;
-    margin-right: 1rem;
-    margin-top: 1rem;
-    text-align: center;
-    display: flex;
-    flex-direction: row;
-
-    .student-satisfaction__intro .rich-text p {
-      font-size: 1rem;
-      color: $brownish-grey;
-      font-weight: normal;
-    }
-
-    .student-satisfaction__intro .rich-text {
-      @include s-heading-mixin();
-      font-size: 1rem;
-      color: $brownish-grey;
-      font-weight: normal;
-    }
-
-    .student-satisfaction__intro .rich-text a {
-      color: $royal-blue;
-      font-weight: 600;
-      text-decoration: underline;
-      font-size: 1rem;
-    }
-
-    .student-satisfaction__overview-lead {
-      @include xl-heading-mixin();
-      font-family: $jakarta;
-      color: #000000;
-      font-weight: normal;
-      font-size: 1.875rem;
-    }
-
-    p {
-      @include s-heading-mixin();
-      margin-left: 5px;
-      margin-right: 5px;
-      font-size: 1.75rem;
-      font-weight: normal;
-    }
-  }
-
-  .student-satisfaction__block {
-
-    .student-satisfaction__intro {
-      @include small-font-mixin();
-
-      text-align: left;
-      padding-left: 150px;
-      padding-right: 150px;
-
-      color: $brownish-grey;
-
-      p {
-        @include small-font-mixin();
-        color: $royal-blue;
-        margin: 0;
-      }
-
-      a {
-        color: $royal-blue;
-        font-weight: 400;
-        text-decoration: underline;
-      }
-
-      .student-satisfaction__nss_logo {
-        margin-top: 5px;
-      }
-
-    }
-
-    .student-satisfaction__data-group {
+    @include responsive(md, lg, xl) {
       margin-top: 20px;
       margin-bottom: 30px;
       // padding: 1rem;
+    }
 
-      .student-satisfaction__data-group-heading {
-        text-align: left;
+    .student-satisfaction__data-group-heading {
+      @include responsive(md, lg, xl) {
         @include s-heading-mixin();
+        text-align: left;
         margin-top: 0;
         padding-top: 15px;
         font-weight: 400;
@@ -372,55 +243,153 @@
           font-size: 1rem;
         }
       }
+    }
 
-      .student-satisfaction__charts {
-        display: flex;
-        flex-wrap: wrap;
+    .student-satisfaction__title-box {
+      background-color: $white;
+      color: $royal-blue;
+      flex-direction: column;
+      text-align: center;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      border-radius: 8px;
+      margin: 8px;
+      padding: 16px 0;
+      width: 95%;
+      min-width: 242.34px;
+
+      @include responsive(md, lg) {
+        min-width: 264.67px;
+      }
+
+      @include responsive(xl) {
+        min-width: 314.13px;
+      }
+
+      p {
+        padding: 15px;
+      }
+    }
+
+    .one-box-title {
+      height: 70px;
+      width: 95%;
+
+      @include responsive(md, lg, xl) {
+        width: fit-content;
+      }
+
+      h2 {
+        padding: 10px;
+      }
+    }
+
+    .fill-if-big {
+      width: 100%;
+    }
+
+    .student-satisfaction__charts {
+      display: flex;
+      flex-wrap: wrap;
+
+      @include responsive(md, lg, xl) {
         justify-content: center;
 
-        .entry-information__chart-label {
-          @include small-font-mixin();
-          font-family: $jakarta;
-          display: block;
-          margin-top: 7px;
-          color: #666666;
-          font-weight: normal;
+        div {
+          flex-direction: column;
+        }
+      }
+
+      .entry-information__chart-label {
+        @include small-font-mixin();
+        font-family: $jakarta;
+        display: block;
+        margin-top: 7px;
+        color: #666666;
+        font-weight: normal;
+        font-size: 1rem;
+
+        @include responsive(md, lg, xl) {
           font-size: 1.125rem;
         }
+      }
 
-        .student-satisfaction__chart-wrapper {
-          //width: 25%;
-          background-color: white;
+      .student-satisfaction__chart-wrapper {
+        width: 100%;
+        background-color: $white;
+        margin: 8px 8px 10px 8px;
+        //padding: 16px;
+        border-radius: 8px;
+
+        @include responsive(md, lg, xl) {
           margin: 8px;
-          border-radius: 8px;
-          //padding: 16px;
+        }
 
+        .student-satisfaction__chart {
+          margin-bottom: 20px;
 
-          .student-satisfaction__chart {
-            .student-satisfaction__chart-title {
-              @include small-font--bold-mixin();
+          .student-satisfaction__chart-title {
+            @include small-font--bold-mixin();
+            font-size: 1rem;
+            text-align: left;
+            margin-bottom: 0;
+            margin-top: 14px;
+            font-weight: normal;
+            color: #505050;
 
+            @include responsive(md, lg, xl) {
               font-size: 1.125rem;
-              font-weight: normal;
-              color: #505050;
               margin: 14px 0.5rem 1rem 0.5rem;
             }
+
+            @include responsive(md, lg) {
+              font-size: 1rem;
+            }
           }
+
+          .student-satisfaction__chart-percentage {
+            font-size: 1.875rem;
+            font-weight: 500;
+            padding-right: 10px;
+          }
+
+          .rich-text p {
+            font-family: $jakarta;
+          }
+        }
+      }
+
+      .top-row,
+      .bottom-row {
+        flex-direction: column;
+        width: 95%;
+
+        @include responsive(md, lg, xl) {
+          flex-direction: row;
+          width: 100%;
         }
       }
     }
   }
-  .charts {
-    .student-satisfaction__chart-wrapper.hero-wrapper {
-      background-color: white;
-      border-radius: 8px;
-      padding: 16px 16px 25px 16px;
-      margin: 8px 0;
-      height: 350px;
-    }
+}
+
+.student-satisfaction__title-box {
+  @include responsive(md, lg, xl) {
+    padding: 16px;
+    min-width: 314.13px;
   }
 
-  .student-satisfaction__chart .discover-uni-chart .doughnut .doughnut-chart {
+  .custom-donut .container .circular-progress {
+    @include responsive(md, lg) {
+      height: 150px;
+      width: 150px;
+    }
+  }
+}
+
+.student-satisfaction__chart .discover-uni-chart .doughnut .doughnut-chart {
+  @include responsive(md, lg, xl) {
     width: 139px;
     height: 142px;
     background-image: linear-gradient(
@@ -430,93 +399,75 @@
             $blue4 100%
     );
   }
-  .student-satisfaction__data-group-heading {
-    font-size: 1.25rem;
-  }
+}
 
-  .five-box-outer {
-    margin: 0 16px;
-  }
-  .five-box-wrapper {
-    padding: 5px;
-  }
-  .box-wrapper {
-    padding: 16px;
-  }
-  .five-box-title {
-    min-width: 314px;
+.student-satisfaction__data-group-heading {
+  @include responsive(md, lg, xl) {
+    padding-top: 15px;
+    font-size: 1.25rem;
   }
 }
 
-@include responsive(md, lg, xl) {
-  .scrolling-wrapper {
+.five-box-outer {
+  @include responsive(md, lg, xl) {
+    margin: 0 16px;
+  }
+
+  @include responsive(md) {
+    margin: 0;
+  }
+}
+
+.five-box-wrapper {
+  @include responsive(md, lg, xl) {
+    padding: 16px;
+  }
+}
+
+.box-wrapper {
+  @include responsive(md, lg, xl) {
+    padding: 16px;
+  }
+
+  @include responsive(md, lg) {
+    padding: 7px;
+  }
+}
+
+.five-box-title {
+  @include responsive(md, lg, xl) {
+    min-width: 314px;
+  }
+
+  @include responsive(md) {
+    min-width: 242px;
+  }
+}
+
+.smaller-width {
+  @include responsive(md, lg, xl) {
+    width: 100%;
+  }
+}
+
+.scrolling-wrapper {
+  @include responsive(md, lg, xl) {
     display: flex;
     flex-wrap: nowrap;
     flex-direction: column;
     overflow-x: auto;
     -webkit-overflow-scrolling: touch;
 
-
-    .student-satisfaction__data-group:last-child {
-      margin-right: 10px
-    }
-
-    .student-satisfaction__data-group:first-child {
-      margin-left: 10px
-    }
-  }
-  .scrolling-wrapper {
     &::-webkit-scrollbar {
       display: none;
     }
-  }
-  .student-satisfaction__data-group-heading {
-    padding-top: 15px;
-    font-size: 1.25rem;
-  }
-  .student-satisfaction__block .student-satisfaction__data-group .student-satisfaction__charts div {
-    flex-direction: column;
-  }
-  .five-box-wrapper, .box-wrapper {
-    padding: 16px;
-  }
-  .smaller-width {
-    width: 100%;
-  }
-}
 
+    .student-satisfaction__data-group:last-child {
+      margin-right: 10px;
+    }
 
-@include responsive(md) {
-  .five-box-outer {
-    margin: 0;
-  }
-  .five-box-title {
-    min-width: 242px;
-  }
-}
-
-
-@include responsive(md, lg) {
-  .student-satisfaction__block .student-satisfaction__data-group .student-satisfaction__title-box {
-    min-width: 264.67px;
-  }
-  .student-satisfaction__block .student-satisfaction__data-group .student-satisfaction__charts .student-satisfaction__chart-wrapper .student-satisfaction__chart .student-satisfaction__chart-title {
-    font-size: 1rem;
-  }
-  .box-wrapper {
-    padding: 7px;
-  }
-  .student-satisfaction__title-box .custom-donut .container .circular-progress {
-    height: 150px;
-    width: 150px;
-  }
-  .smaller-width {
-    width: 100%;
-  }
-}
-
-@include responsive(xl) {
-  .student-satisfaction__block .student-satisfaction__data-group .student-satisfaction__title-box {
-    min-width: 314.13px;
+    .student-satisfaction__data-group:first-child {
+      margin-left: 10px;
+    }
   }
 }

@@ -1,56 +1,78 @@
 @import 'CMS/static/scss/fonts';
 @import 'CMS/static/scss/variables';
 
-.accreditation__block {
-  .accreditation__info {
+.accreditation {
+  &__info {
     background-color: $ice-blue;
   }
 
-  .accreditation__overview {
-
+  &__overview {
     text-align: center;
     border: solid 3px $duck-egg-blue;
 
-    .accreditation__overview-lead {
+    &-lead,
+    &-sublead,
+    a {
       font-family: $nunito;
-      font-size: 1.5rem;
       font-weight: normal;
-      color: #000000;
+    }
+
+    &-lead,
+    &-sublead {
       text-decoration: none;
     }
 
-    .accreditation__overview-sublead {
-      font-family: $nunito;
+    &-lead {
+      font-size: 1.5rem;
+      color: $black;
+
+      @include responsive(md, lg, xl) {
+        font-size: 1.75rem;
+      }
+    }
+
+    &-sublead {
       font-size: 0.875rem;
-      font-weight: normal;
       color: $brownish-grey;
-      text-decoration: none;
+    }
+
+    &-sublead,
+    a {
+      @include responsive(md, lg, xl) {
+        font-size: 1rem;
+      }
     }
 
     a {
-      font-family: $nunito;
       font-size: 0.875rem;
-      font-weight: normal;
       text-decoration: underline;
       color: $dark-green-blue;
     }
   }
 
-  .accreditation__heading {
+  &__heading {
     @include s-heading-mixin();
     font-family: $nunito;
     font-weight: normal;
-    color: #000000;
+    color: $black;
     font-size: 1.75rem;
+
+    @include responsive(md, lg, xl) {
+      font-size: 2rem;
+    }
   }
 
-  .accreditation__body {
+  &__body {
     @include mobile-body-font-mixin();
     font-family: $nunito;
     font-weight: normal;
     font-size: 0.875rem;
     color: $brownish-grey;
 
+    @include responsive(md, lg, xl) {
+      font-size: 1rem;
+    }
+
     a {
       color: $dark-green-blue;
       font-weight: normal;
@@ -58,65 +80,7 @@
     }
   }
 
-  .accreditation__explanation {
+  &__explanation {
     @include small-font-mixin();
-  }
-}
-
-
-@include responsive(md, lg, xl) {
-  .accreditation__block {
-    .accreditation__info {
-      background-color: $ice-blue;
-    }
-
-    .accreditation__overview {
-
-      text-align: center;
-      border: solid 3px $duck-egg-blue;
-
-      .accreditation__overview-lead {
-        font-family: $nunito;
-        font-size: 1.75rem;
-        font-weight: normal;
-        color: #000000;
-        text-decoration: none;
-      }
-
-      .accreditation__overview-sublead {
-        font-family: $nunito;
-        font-size: 1rem;
-        font-weight: normal;
-        color: $brownish-grey;
-        text-decoration: none;
-      }
-
-      a {
-        font-family: $nunito;
-        font-size: 1rem;
-        font-weight: normal;
-        text-decoration: underline;
-        color: $dark-green-blue;
-      }
-    }
-
-    .accreditation__heading {
-      font-size: 2rem;
-    }
-
-
-    .accreditation__body {
-      @include mobile-body-font-mixin();
-      font-family: $nunito;
-      font-weight: normal;
-      font-size: 1rem;
-      color: $brownish-grey;
-
-      a {
-        color: $dark-green-blue;
-        font-weight: normal;
-        text-decoration: underline;
-      }
-    }
   }
 }
