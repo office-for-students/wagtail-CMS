@@ -3,12 +3,12 @@
 
 .accreditation {
   &__info {
-    background-color: $ice-blue;
+    background-color: $box-background;
+    border-radius: 8px;
   }
 
   &__overview {
     text-align: center;
-    border: solid 3px $duck-egg-blue;
 
     &-lead,
     &-sublead,
@@ -29,11 +29,6 @@
       @include responsive(md, lg, xl) {
         font-size: 1.75rem;
       }
-    }
-
-    &-sublead {
-      font-size: $small-font-size;
-      color: $brownish-grey;
     }
 
     &-sublead,
@@ -66,21 +61,12 @@
     @include mobile-body-font-mixin();
     font-family: $nunito;
     font-weight: normal;
-    font-size: $small-font-size;
     color: $brownish-grey;
-
-    @include responsive(md, lg, xl) {
-      font-size: 1rem;
-    }
 
     a {
       color: $dark-green-blue;
       font-weight: normal;
       text-decoration: underline;
     }
-  }
-
-  &__explanation {
-    @include small-font-mixin();
   }
 }
