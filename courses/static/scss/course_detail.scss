@@ -294,7 +294,7 @@
 
     &-heading {
       font-family: $nunito;
-      font-size: 0.875rem;
+      font-size: $small-font-size;
       font-weight: normal;
       font-stretch: normal;
       font-style: normal;
@@ -671,7 +671,7 @@
   .explanation-text {
     color: $brownish-grey;
     font-weight: normal;
-    font-size: 0.875rem;
+    font-size: $small-font-size;
   }
 
   .chart-label-explanation {

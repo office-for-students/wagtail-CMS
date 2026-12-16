@@ -32,7 +32,7 @@
     }
 
     #sample-size-text {
-      font-size: 0.875rem;
+      font-size: $small-font-size;
       font-weight: normal;
       color: $brownish-grey;
 
@@ -44,7 +44,7 @@
     #{$block}__intro {
       .rich-text p {
         @include s-heading-mixin();
-        font-size: 0.875rem;
+        font-size: $small-font-size;
         color: $brownish-grey;
         font-weight: normal;
 
@@ -55,7 +55,7 @@
 
       .rich-text {
         @include s-heading-mixin();
-        font-size: 0.875rem;
+        font-size: $small-font-size;
         color: $brownish-grey;
         font-weight: normal;
 
@@ -106,7 +106,7 @@
 
   &__block {
     #sample-size-text {
-      font-size: 0.875rem;
+      font-size: $small-font-size;
       font-weight: normal;
       color: $brownish-grey;
 
@@ -117,7 +117,7 @@
     }
 
     .rich-text {
-      font-size: 0.875rem;
+      font-size: $small-font-size;
       font-weight: normal;
       color: $brownish-grey;
 

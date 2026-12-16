@@ -32,7 +32,7 @@
     }
 
     &-sublead {
-      font-size: 0.875rem;
+      font-size: $small-font-size;
       color: $brownish-grey;
     }
 
@@ -44,7 +44,7 @@
     }
 
     a {
-      font-size: 0.875rem;
+      font-size: $small-font-size;
       text-decoration: underline;
       color: $dark-green-blue;
     }
@@ -66,7 +66,7 @@
     @include mobile-body-font-mixin();
     font-family: $nunito;
     font-weight: normal;
-    font-size: 0.875rem;
+    font-size: $small-font-size;
     color: $brownish-grey;
 
     @include responsive(md, lg, xl) {

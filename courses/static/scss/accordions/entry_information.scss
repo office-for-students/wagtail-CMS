@@ -29,7 +29,7 @@
   &__block {
     .entry-information__ucas-points .rich-text {
       color: $brownish-grey;
-      font-size: 0.875rem;
+      font-size: $small-font-size;
       font-weight: normal;
       font-stretch: normal;
       font-style: normal;
@@ -44,7 +44,7 @@
     .entry-information__overview {
       a {
         text-decoration: underline;
-        font-size: 0.875rem;
+        font-size: $small-font-size;
         font-weight: 600;
         font-stretch: normal;
         font-style: normal;
@@ -77,7 +77,7 @@
 
       .entry-information__intro {
         font-family: $nunito;
-        font-size: 0.875rem;
+        font-size: $small-font-size;
         font-weight: normal;
         font-stretch: normal;
         font-style: normal;
@@ -150,7 +150,7 @@
 
     .entry-information__qualification_intro {
       color: $almost-black;
-      font-size: 0.875rem;
+      font-size: $small-font-size;
       font-weight: normal;
       font-stretch: normal;
       font-style: normal;

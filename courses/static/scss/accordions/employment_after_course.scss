@@ -91,7 +91,7 @@
             color: $black;
             font-family: $nunito;
             font-weight: normal;
-            font-size: 0.875rem;
+            font-size: $small-font-size;
           }
         }
       }
@@ -165,7 +165,7 @@
 
     p {
       font-family: $nunito;
-      font-size: 0.875rem;
+      font-size: $small-font-size;
       font-weight: normal;
       color: $black;
       text-decoration: none;
@@ -189,7 +189,7 @@
     .explanation-text p,
     .explanation-text {
       font-family: $nunito;
-      font-size: 0.875rem;
+      font-size: $small-font-size;
       font-weight: normal;
       color: $brownish-grey;
 
@@ -200,7 +200,7 @@
 
     .explanation-text .rich-text p {
       font-family: $nunito;
-      font-size: 0.875rem;
+      font-size: $small-font-size;
       font-weight: normal;
       color: $brownish-grey;
     }
