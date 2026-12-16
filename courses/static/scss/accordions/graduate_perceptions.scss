@@ -10,12 +10,23 @@
 
       margin-top: 55px;
       margin-bottom: 25px;
-
       color: $ux-grey-2;
+
+      @include responsive(md, lg, xl) {
+        @include m-heading-mixin();
+
+        color: $brownish-grey;
+      }
     }
 
     .graduate_perceptions__body {
       @include mobile-body-font-mixin();
+
+      @include responsive(md, lg, xl) {
+        @include desktop-body-font-mixin();
+
+        width: 66%;
+      }
     }
 
     .graduate_perceptions__explanation {
@@ -25,7 +36,7 @@
 }
 
 .white-background {
-  background-color: white;
+  background-color: $white;
   border-radius: 8px;
 }
 
@@ -50,30 +61,47 @@
   padding: 16px;
   margin: 8px 0;
   width: 100%;
+
+  @include responsive(md, lg, xl) {
+    margin: 8px;
+  }
 }
 
-.student-satisfaction__chart .rich-text p {
-  font-size: 0.875rem;
-  color: $black;
-  font-weight: normal;
-  font-family: $nunito;
-  text-align: center;
-}
+.student-satisfaction__chart {
+  .rich-text p {
+    font-size: 0.875rem;
+    color: $black;
+    font-weight: normal;
+    font-family: $nunito;
+    text-align: center;
 
-.student-satisfaction__chart .graduate-perceptions__chart-title {
-  font-family: $nunito;
-  font-size: 0.875rem;
-  text-align: center;
-  margin-bottom: 0;
-  margin-top: 14px;
-  font-weight: normal;
-  color: $black;
+    @include responsive(md, lg, xl) {
+      font-size: 1.125rem;
+      color: $brownish-grey;
+    }
+  }
+
+  .graduate-perceptions__chart-title {
+    font-family: $nunito;
+    font-size: 0.875rem;
+    text-align: center;
+    margin-bottom: 0;
+    margin-top: 14px;
+    font-weight: normal;
+    color: $black;
+
+    @include responsive(md, lg, xl) {
+      font-size: 1.125rem;
+      margin-left: 0.5rem;
+      margin-right: 0.5rem;
+    }
+  }
 }
 
 .graduate-perceptions__bar-chart-label {
   line-height: 1.5;
-  color: #000000;
-  font-family: "Nunito Sans", sans-serif;
+  color: $black;
+  font-family: $nunito;
   display: block;
   margin-top: 7px;
   font-weight: normal;
@@ -82,48 +110,8 @@
 
 .outer-container {
   flex-direction: column;
-}
 
-@include responsive(md, lg, xl) {
-  .discover-uni-container {
-    .graduate_perceptions__block {
-
-      .graduate_perceptions__heading {
-        @include m-heading-mixin();
-
-        color: $brownish-grey;
-      }
-
-      .graduate_perceptions__body {
-        @include desktop-body-font-mixin();
-
-        width: 66%;
-      }
-    }
-  }
-  .student-satisfaction__chart .rich-text p {
-    font-size: 1.125rem;
-    color: $brownish-grey;
-    font-weight: normal;
-    font-family: $nunito;
-    text-align: center;
-  }
-
-
-  .student-satisfaction__chart .graduate-perceptions__chart-title {
-    font-size: 1.125rem;
-    font-weight: normal;
-    color: $black;
-    margin-left: 0.5rem;
-    margin-right: 0.5rem;
-  }
-
-  .box-padding {
-    margin: 8px;
-  }
-
-  .outer-container {
+  @include responsive(md, lg, xl) {
     flex-direction: row;
   }
-
 }
