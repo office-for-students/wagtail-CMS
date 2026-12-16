@@ -1,6 +1,375 @@
 @import 'CMS/static/scss/fonts';
 @import 'CMS/static/scss/variables';
 
+.student-satisfaction {
+  $block: &;
+
+  &__overview {
+    @include desktop-body-font-mixin();
+
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    text-align: center;
+    border: solid 1px $royal-blue;
+    border-radius: 8px;
+
+    @include responsive(md, lg, xl) {
+      // padding: 1rem;
+      margin-left: 1rem;
+      margin-right: 1rem;
+      margin-top: 1rem;
+    }
+
+    #{$block}_overall-chart {
+      width: 25%;
+      padding: 10px;
+    }
+
+    #{$block}__chart-title {
+      width: 70%;
+      text-align: left;
+    }
+
+    #sample-size-text {
+      font-size: 0.875rem;
+      font-weight: normal;
+      color: $brownish-grey;
+
+      @include responsive(md, lg, xl) {
+        font-size: 1rem;
+      }
+    }
+
+    #{$block}__intro {
+      .rich-text p {
+        @include s-heading-mixin();
+        font-size: 0.875rem;
+        color: $brownish-grey;
+        font-weight: normal;
+
+        @include responsive(md, lg, xl) {
+          font-size: 1rem;
+        }
+      }
+
+      .rich-text {
+        @include s-heading-mixin();
+        font-size: 0.875rem;
+        color: $brownish-grey;
+        font-weight: normal;
+
+        @include responsive(md, lg, xl) {
+          font-size: 1rem;
+        }
+      }
+
+      .rich-text a {
+        color: $royal-blue;
+        font-weight: 600;
+        text-decoration: underline;
+
+        @include responsive(md, lg, xl) {
+          font-size: 1rem;
+        }
+      }
+    }
+
+    #{$block}__overview-lead {
+      @include l-heading-mixin();
+      font-family: $jakarta;
+      color: $black;
+      font-weight: normal;
+      font-size: 32px;
+
+      @include responsive(md, lg, xl) {
+        @include xl-heading-mixin();
+        font-size: 1.875rem;
+      }
+    }
+
+    p {
+      margin: 10px;
+      font-size: 1.125rem;
+      letter-spacing: normal;
+      line-height: 1.5;
+      font-weight: normal;
+
+      @include responsive(md, lg, xl) {
+        @include s-heading-mixin();
+        margin-left: 5px;
+        margin-right: 5px;
+        font-size: 1.75rem;
+      }
+    }
+  }
+
+  &__block {
+    #sample-size-text {
+      font-size: 0.875rem;
+      font-weight: normal;
+      color: $brownish-grey;
+
+      @include responsive(md, lg, xl) {
+        font-size: 1rem;
+        text-align: left;
+      }
+    }
+
+    .rich-text {
+      font-size: 0.875rem;
+      font-weight: normal;
+      color: $brownish-grey;
+
+      @include responsive(md, lg, xl) {
+        font-size: 1rem;
+      }
+    }
+
+    #{$block}__intro {
+      @include small-font-mixin();
+
+      text-align: left;
+      color: $brownish-grey;
+
+      @include responsive(md, lg, xl) {
+        padding-left: 150px;
+        padding-right: 150px;
+      }
+
+      p {
+        margin: 0;
+
+        @include responsive(md, lg, xl) {
+          @include small-font-mixin();
+          color: $royal-blue;
+        }
+      }
+
+      a {
+        color: $royal-blue;
+        font-weight: normal;
+        text-decoration: underline;
+
+        @include responsive(md, lg, xl) {
+          font-weight: 400;
+        }
+      }
+    }
+
+    .inside-box {
+      max-width: 1082px;
+    }
+
+    #{$block}__data-group {
+      margin-top: 24px;
+      margin-bottom: 5px;
+      background-color: $box-background;
+      padding: 10px;
+      border-radius: 8px;
+
+      @include responsive(md, lg, xl) {
+        margin-top: 20px;
+        margin-bottom: 30px;
+        // padding: 1rem;
+      }
+
+      #{$block}__data-group-heading {
+        @include responsive(md, lg, xl) {
+          @include s-heading-mixin();
+          text-align: left;
+          margin-top: 0;
+          padding-top: 15px;
+          font-weight: 400;
+          margin-bottom: 0;
+          font-size: 1.50rem;
+          color: #666666;
+
+          p {
+            font-size: 1rem;
+            font-weight: normal;
+          }
+
+          a {
+            font-size: 1rem;
+          }
+        }
+      }
+
+      #{$block}__title-box {
+        background-color: $white;
+        color: $royal-blue;
+        flex-direction: column;
+        text-align: center;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        border-radius: 8px;
+        margin: 8px;
+        padding: 16px 0;
+        width: 95%;
+        min-width: 242.34px;
+
+        @include responsive(md, lg) {
+          min-width: 264.67px;
+        }
+
+        @include responsive(xl) {
+          min-width: 314.13px;
+        }
+
+        p {
+          padding: 15px;
+        }
+      }
+
+      .one-box-title {
+        height: 70px;
+        width: 95%;
+
+        @include responsive(md, lg, xl) {
+          width: fit-content;
+        }
+
+        h2 {
+          padding: 10px;
+        }
+      }
+
+      .fill-if-big {
+        width: 100%;
+      }
+
+      #{$block}__charts {
+        display: flex;
+        flex-wrap: wrap;
+
+        div {
+          flex-direction: column;
+        }
+
+        @include responsive(md, lg, xl) {
+          justify-content: center;
+
+          div {
+            flex-direction: row;
+          }
+        }
+
+        .entry-information__chart-label {
+          @include small-font-mixin();
+          font-family: $jakarta;
+          display: block;
+          margin-top: 7px;
+          color: #666666;
+          font-weight: normal;
+          font-size: 1rem;
+
+          @include responsive(md, lg, xl) {
+            font-size: 1.125rem;
+          }
+        }
+
+        #{$block}__chart-wrapper {
+          width: 100%;
+          background-color: $white;
+          margin: 8px 8px 10px 8px;
+          //padding: 16px;
+          border-radius: 8px;
+
+          @include responsive(md, lg, xl) {
+            margin: 8px;
+          }
+
+          #{$block}__chart {
+            margin-bottom: 20px;
+
+            #{$block}__chart-title {
+              @include small-font--bold-mixin();
+              font-size: 1rem;
+              text-align: left;
+              margin-bottom: 0;
+              margin-top: 14px;
+              font-weight: normal;
+              color: #505050;
+
+              @include responsive(md, lg, xl) {
+                font-size: 1.125rem;
+                margin: 14px 0.5rem 1rem 0.5rem;
+              }
+
+              @include responsive(md, lg) {
+                font-size: 1rem;
+              }
+            }
+
+            #{$block}__chart-percentage {
+              font-size: 1.875rem;
+              font-weight: 500;
+              padding-right: 10px;
+            }
+
+            .rich-text p {
+              font-family: $jakarta;
+            }
+          }
+        }
+
+        .top-row,
+        .bottom-row {
+          flex-direction: column;
+          width: 95%;
+
+          @include responsive(md, lg, xl) {
+            flex-direction: row;
+            width: 100%;
+          }
+        }
+      }
+    }
+  }
+
+  &__title-box {
+    @include responsive(md, lg, xl) {
+      padding: 16px;
+      min-width: 314.13px;
+    }
+
+    .custom-donut .container .circular-progress {
+      @include responsive(md, lg) {
+        height: 150px;
+        width: 150px;
+      }
+    }
+  }
+
+  &__chart .discover-uni-chart .doughnut .doughnut-chart {
+    @include responsive(md, lg, xl) {
+      width: 139px;
+      height: 142px;
+      background-image: linear-gradient(
+              to right,
+              $core-brand2 0%,
+              $blue3 36%,
+              $blue4 100%
+      );
+    }
+  }
+
+  &__data-group-heading {
+
+    @include responsive(2xs, xs, sm) {
+      padding-top: 15px;
+      font-size: 1.25rem;
+    }
+  }
+
+  @at-root ul#{$block}__intro.additional-class {
+    font-size: 1rem;
+    color: inherit;
+  }
+}
+
 .sm-chart {
   display: block;
 
@@ -33,381 +402,6 @@
   }
 }
 
-.satisfaction_subject_name {
-  @include m-heading--bold-mixin();
-
-  margin-top: 70px;
-  margin-bottom: 0;
-  color: $brownish-grey;
-
-  & + .student-satisfaction__overview {
-    margin-top: 30px;
-  }
-}
-
-.student-satisfaction__overview {
-  @include desktop-body-font-mixin();
-
-  display: flex;
-  flex-direction: row;
-  align-items: center;
-  text-align: center;
-  border: solid 1px $royal-blue;
-  border-radius: 8px;
-
-  @include responsive(md, lg, xl) {
-    // padding: 1rem;
-    margin-left: 1rem;
-    margin-right: 1rem;
-    margin-top: 1rem;
-  }
-
-  .student-satisfaction_overall-chart {
-    width: 25%;
-    padding: 10px;
-  }
-
-  .student-satisfaction__chart-title {
-    width: 70%;
-    text-align: left;
-  }
-
-  #sample-size-text {
-    font-size: 0.875rem;
-    font-weight: normal;
-    color: $brownish-grey;
-
-    @include responsive(md, lg, xl) {
-      font-size: 1rem;
-    }
-  }
-
-  .student-satisfaction__intro {
-    .rich-text p {
-      @include s-heading-mixin();
-      font-size: 0.875rem;
-      color: $brownish-grey;
-      font-weight: normal;
-
-      @include responsive(md, lg, xl) {
-        font-size: 1rem;
-      }
-    }
-
-    .rich-text {
-      @include s-heading-mixin();
-      font-size: 0.875rem;
-      color: $brownish-grey;
-      font-weight: normal;
-
-      @include responsive(md, lg, xl) {
-        font-size: 1rem;
-      }
-    }
-
-    .rich-text a {
-      color: $royal-blue;
-      font-weight: 600;
-      text-decoration: underline;
-
-      @include responsive(md, lg, xl) {
-        font-size: 1rem;
-      }
-    }
-  }
-
-  .student-satisfaction__overview-lead {
-    @include l-heading-mixin();
-    font-family: $jakarta;
-    color: $black;
-    font-weight: normal;
-    font-size: 32px;
-
-    @include responsive(md, lg, xl) {
-      @include xl-heading-mixin();
-      font-size: 1.875rem;
-    }
-  }
-
-  p {
-    margin: 10px;
-    font-size: 1.125rem;
-    letter-spacing: normal;
-    line-height: 1.5;
-    font-weight: normal;
-
-    @include responsive(md, lg, xl) {
-      @include s-heading-mixin();
-      margin-left: 5px;
-      margin-right: 5px;
-      font-size: 1.75rem;
-    }
-  }
-}
-
-.student-satisfaction__source {
-  padding-top: 30px;
-}
-
-.student-satisfaction__block {
-  #sample-size-text {
-    font-size: 0.875rem;
-    font-weight: normal;
-    color: $brownish-grey;
-
-    @include responsive(md, lg, xl) {
-      font-size: 1rem;
-      text-align: left;
-    }
-  }
-
-  .rich-text {
-    font-size: 0.875rem;
-    font-weight: normal;
-    color: $brownish-grey;
-
-    @include responsive(md, lg, xl) {
-      font-size: 1rem;
-    }
-  }
-
-  .student-satisfaction__intro {
-    @include small-font-mixin();
-
-    text-align: left;
-    color: $brownish-grey;
-
-    @include responsive(md, lg, xl) {
-      padding-left: 150px;
-      padding-right: 150px;
-    }
-
-    p {
-      margin: 0;
-
-      @include responsive(md, lg, xl) {
-        @include small-font-mixin();
-        color: $royal-blue;
-      }
-    }
-
-    a {
-      color: $royal-blue;
-      font-weight: normal;
-      text-decoration: underline;
-
-      @include responsive(md, lg, xl) {
-        font-weight: 400;
-      }
-    }
-
-    .student-satisfaction__nss_logo {
-      margin-top: 5px;
-    }
-  }
-
-  .inside-box {
-    max-width: 1082px;
-  }
-
-  .student-satisfaction__data-group {
-    margin-top: 24px;
-    margin-bottom: 5px;
-    background-color: $box-background;
-    padding: 10px;
-    border-radius: 8px;
-
-    @include responsive(md, lg, xl) {
-      margin-top: 20px;
-      margin-bottom: 30px;
-      // padding: 1rem;
-    }
-
-    .student-satisfaction__data-group-heading {
-      @include responsive(md, lg, xl) {
-        @include s-heading-mixin();
-        text-align: left;
-        margin-top: 0;
-        padding-top: 15px;
-        font-weight: 400;
-        margin-bottom: 0;
-        font-size: 1.50rem;
-        color: #666666;
-
-        p {
-          font-size: 1rem;
-          font-weight: normal;
-        }
-
-        a {
-          font-size: 1rem;
-        }
-      }
-    }
-
-    .student-satisfaction__title-box {
-      background-color: $white;
-      color: $royal-blue;
-      flex-direction: column;
-      text-align: center;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      border-radius: 8px;
-      margin: 8px;
-      padding: 16px 0;
-      width: 95%;
-      min-width: 242.34px;
-
-      @include responsive(md, lg) {
-        min-width: 264.67px;
-      }
-
-      @include responsive(xl) {
-        min-width: 314.13px;
-      }
-
-      p {
-        padding: 15px;
-      }
-    }
-
-    .one-box-title {
-      height: 70px;
-      width: 95%;
-
-      @include responsive(md, lg, xl) {
-        width: fit-content;
-      }
-
-      h2 {
-        padding: 10px;
-      }
-    }
-
-    .fill-if-big {
-      width: 100%;
-    }
-
-    .student-satisfaction__charts {
-      display: flex;
-      flex-wrap: wrap;
-
-      @include responsive(md, lg, xl) {
-        justify-content: center;
-
-        div {
-          flex-direction: column;
-        }
-      }
-
-      .entry-information__chart-label {
-        @include small-font-mixin();
-        font-family: $jakarta;
-        display: block;
-        margin-top: 7px;
-        color: #666666;
-        font-weight: normal;
-        font-size: 1rem;
-
-        @include responsive(md, lg, xl) {
-          font-size: 1.125rem;
-        }
-      }
-
-      .student-satisfaction__chart-wrapper {
-        width: 100%;
-        background-color: $white;
-        margin: 8px 8px 10px 8px;
-        //padding: 16px;
-        border-radius: 8px;
-
-        @include responsive(md, lg, xl) {
-          margin: 8px;
-        }
-
-        .student-satisfaction__chart {
-          margin-bottom: 20px;
-
-          .student-satisfaction__chart-title {
-            @include small-font--bold-mixin();
-            font-size: 1rem;
-            text-align: left;
-            margin-bottom: 0;
-            margin-top: 14px;
-            font-weight: normal;
-            color: #505050;
-
-            @include responsive(md, lg, xl) {
-              font-size: 1.125rem;
-              margin: 14px 0.5rem 1rem 0.5rem;
-            }
-
-            @include responsive(md, lg) {
-              font-size: 1rem;
-            }
-          }
-
-          .student-satisfaction__chart-percentage {
-            font-size: 1.875rem;
-            font-weight: 500;
-            padding-right: 10px;
-          }
-
-          .rich-text p {
-            font-family: $jakarta;
-          }
-        }
-      }
-
-      .top-row,
-      .bottom-row {
-        flex-direction: column;
-        width: 95%;
-
-        @include responsive(md, lg, xl) {
-          flex-direction: row;
-          width: 100%;
-        }
-      }
-    }
-  }
-}
-
-.student-satisfaction__title-box {
-  @include responsive(md, lg, xl) {
-    padding: 16px;
-    min-width: 314.13px;
-  }
-
-  .custom-donut .container .circular-progress {
-    @include responsive(md, lg) {
-      height: 150px;
-      width: 150px;
-    }
-  }
-}
-
-.student-satisfaction__chart .discover-uni-chart .doughnut .doughnut-chart {
-  @include responsive(md, lg, xl) {
-    width: 139px;
-    height: 142px;
-    background-image: linear-gradient(
-            to right,
-            $core-brand2 0%,
-            $blue3 36%,
-            $blue4 100%
-    );
-  }
-}
-
-.student-satisfaction__data-group-heading {
-  @include responsive(md, lg, xl) {
-    padding-top: 15px;
-    font-size: 1.25rem;
-  }
-}
-
 .five-box-outer {
   @include responsive(md, lg, xl) {
     margin: 0 16px;
@@ -418,12 +412,6 @@
   }
 }
 
-.five-box-wrapper {
-  @include responsive(md, lg, xl) {
-    padding: 16px;
-  }
-}
-
 .box-wrapper {
   @include responsive(md, lg, xl) {
     padding: 16px;
@@ -431,16 +419,6 @@
 
   @include responsive(md, lg) {
     padding: 7px;
-  }
-}
-
-.five-box-title {
-  @include responsive(md, lg, xl) {
-    min-width: 314px;
-  }
-
-  @include responsive(md) {
-    min-width: 242px;
   }
 }
 
