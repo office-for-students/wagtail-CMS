@@ -1,6 +1,16 @@
 @import 'fonts';
 @import 'variables';
 
+$widthOfWideArrow: 49px;
+$widthOfNarrowArrow: 27px;
+
+$course_comparison_line_height: 51px;
+$course_comparison_font_normal: 0.875rem;
+$course_comparison_show_more: 1rem;
+$course_comparison_first_column_width: 250px;
+$grey-background: #F7F7F7;
+$grey-border: #E6E8EB;
+
 
 @mixin custom-selector() {
   position: relative;
@@ -16,12 +26,25 @@
       width: 0;
       height: 0;
       border: 8px solid transparent;
-      border-color: $ux-grey-3 transparent transparent transparent;
+      border-top-color: $ux-grey-3;
     }
 
     &.select-arrow-active:after {
       border-color: transparent transparent $ux-grey-3 transparent;
       top: 17px;
+    }
+
+    @include responsive(md, lg, xl) {
+      &:after {
+        top: 34px;
+        right: 30px;
+        border: 10px solid transparent;
+        border-top-color: $ux-grey-3;
+      }
+
+      &.select-arrow-active:after {
+        top: 23px;
+      }
     }
   }
 
@@ -44,51 +67,35 @@
     overflow-y: scroll;
 
     .option {
-      &:hover, &.same-as-selected {
+      &:hover,
+      &.same-as-selected {
         @include green-gradient-background-mixin();
       }
     }
+
+    @include responsive(md, lg, xl) {
+      max-height: 308px;
+    }
   }
 
-  .select-items .option, .select-selected {
+  .select-items .option,
+  .select-selected {
     @include mobile-body-font-mixin();
 
     padding: 21px;
-
     color: $helper-grey;
     cursor: pointer;
+
+    @include responsive(md, lg, xl) {
+      @include xs-heading-mixin();
+
+      padding: 28px;
+      color: $helper-grey;
+    }
   }
 
   .select-hide {
     display: none;
-  }
-
-  @include responsive(md, lg, xl) {
-    .select-selected {
-
-      &:after {
-        top: 34px;
-        right: 30px;
-        border: 10px solid transparent;
-        border-color: $ux-grey-3 transparent transparent transparent;
-      }
-
-      &.select-arrow-active:after {
-        top: 23px;
-      }
-    }
-
-    .select-items {
-      max-height: 308px;
-    }
-
-    .select-items .option, .select-selected {
-      @include xs-heading-mixin();
-
-      padding: 28px;
-
-      color: $helper-grey;
-    }
   }
 }
 
@@ -98,7 +105,7 @@
 
   h3 {
     color: #1F283A;
-    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-family: $jakarta;
   }
 }
 
@@ -106,13 +113,9 @@
   display: none;
 }
 
-
 .accordion-block {
   margin-bottom: 32px !important;
 }
-
-$widthOfWideArrow: 49px;
-$widthOfNarrowArrow: 27px;
 
 .course-info-right {
   margin-right: $widthOfWideArrow;
@@ -135,7 +138,6 @@ $widthOfNarrowArrow: 27px;
   min-width: $widthOfNarrowArrow;
 }
 
-
 .chevron {
   font-size: 1.25rem;
   margin-left: 4px;
@@ -156,10 +158,6 @@ $widthOfNarrowArrow: 27px;
   margin-right: 22px;
 }
 
-#addCourses:hover {
-  color: $text;
-}
-
 .no_data_container {
   font-size: 1rem;
   position: relative;
@@ -175,6 +173,14 @@ $widthOfNarrowArrow: 27px;
     padding: 15px;
     border-radius: 3px;
     z-index: 9;
+
+    @include responsive(sm, md) {
+      width: 185px;
+    }
+
+    @include responsive(lg, xl) {
+      width: 220px;
+    }
   }
 
   .information-icon {
@@ -186,6 +192,10 @@ $widthOfNarrowArrow: 27px;
 
   .close_button_mobile {
     float: right;
+
+    @include responsive(md, lg, xl) {
+      display: none;
+    }
   }
 
   .left {
@@ -197,13 +207,6 @@ $widthOfNarrowArrow: 27px;
   }
 }
 
-$course_comparison_line_height: 51px;
-$course_comparison_font_normal: 0.875rem;
-$course_comparison_show_more: 1rem;
-$course_comparison_first_column_width: 250px;
-$grey-background: #F7F7F7;
-$grey-border: #E6E8EB;
-
 .unavailable {
   font-size: 1rem !important;
   padding: 5px;
@@ -214,52 +217,89 @@ $grey-border: #E6E8EB;
   text-align: left;
   font-size: 1rem;
   margin-left: 0;
+
+  @include responsive(sm, md, lg, xl) {
+    padding: 0;
+    margin: 0;
+  }
+
+  @include responsive(lg, xl) {
+    padding: 5px 7px 5px 10px;
+    margin-left: 10px;
+  }
 }
 
 .course_comparison-table {
   &__tick-icon {
     font-size: 22px;
     color: $royal-blue;
-    //background: -webkit-gradient(linear, left top, left bottom, from(#4EA27D), to($blue2));
     -webkit-background-clip: text;
-    //-webkit-text-fill-color: transparent;
     display: initial;
     vertical-align: middle;
+  }
+
+  &__column-first.subtitle {
+    @include responsive(sm, md, lg, xl) {
+      margin-top: 0;
+      padding-top: 0;
+      padding-bottom: 10px;
+    }
   }
 
   .comparison_row {
     display: block;
     text-align: center;
     min-height: 44px;
-    border: 1px solid #E6E8EB;
+    border: 1px solid $grey-border;
 
     &:first-child {
       border-radius: 8px;
     }
 
+    @include responsive(lg, xl) {
+      display: flex;
+      min-height: $course_comparison_line_height;
+      flex-direction: row;
+      color: black;
+      align-items: center;
+    }
+
     &-header {
       min-height: $course_comparison_line_height;
-      //margin-bottom: 16px;
       display: flex;
       align-items: center;
-      background: #f2f2f2;
-      color: $royal-blue;
+      background: $royal-blue;
+      color: white;
       padding: 8px 8px 8px 23px;
       font-weight: 300;
       font-size: 1.125rem;
       cursor: pointer;
-      border: 1px solid #E6E8EB;
+      border: 1px solid $grey-border;
       border-radius: 8px 8px 0 0;
+      margin: auto auto 10px;
 
       .invert-image {
         -webkit-filter: invert(100%);
         filter: invert(100%);
       }
+
+      @include responsive(lg, xl) {
+        padding-left: 24px;
+      }
+
+      @include responsive(lg) {
+        height: $course_comparison_line_height;
+      }
+
+      @include responsive(xl) {
+        background: $grey-background;
+        color: $royal-blue;
+        font-size: 1.25rem;
+      }
     }
 
     &-donut-header {
       min-height: $course_comparison_line_height;
-      //margin-bottom: 16px;
       display: flex;
       align-items: center;
       background: $royal-blue;
@@ -268,49 +308,43 @@ $grey-border: #E6E8EB;
       font-weight: 300;
       font-size: 1.125rem;
       cursor: pointer;
-      border: 1px solid #E6E8EB;
+      border: 1px solid $grey-border;
       border-radius: 100px;
-      //border-bottom: none;
       width: fit-content;
-      margin: auto auto 10px auto;
-    }
+      margin: auto auto 10px;
 
-    &-header {
-      min-height: $course_comparison_line_height;
-      //margin-bottom: 16px;
-      display: flex;
-      align-items: center;
-      background: $royal-blue;
-      color: white;
-      padding: 8px 8px 8px 23px;
-      font-weight: 300;
-      font-size: 1.125rem;
-      cursor: pointer;
-      border: 1px solid #E6E8EB;
-      border-radius: 8px 8px 0 0;
-      //border-bottom: none;
-      margin: auto auto 10px auto;
-
+      @include responsive(xl) {
+        padding-left: 24px;
+        font-size: 1.25rem;
+      }
     }
 
     &-earnings {
       background: $divider-grey;
-      //margin-bottom: 8px;
       font-size: 1.25rem;
       border: 1px solid $grey-border;
 
       &:nth-child(1) {
         font-size: 1rem;
         margin-top: 8px;
+
+        @include responsive(lg) {
+          padding: 0 10px;
+        }
+
+        @include responsive(xl) {
+          border-radius: 8px 8px 0 0;
+        }
       }
 
-      &:nth-child(4), &:nth-child(6), &:nth-child(7) {
+      &:nth-child(4),
+      &:nth-child(6),
+      &:nth-child(7) {
         font-size: 1.125rem;
       }
 
       .column {
         border-right: none;
-
       }
 
       .comparison_row {
@@ -319,31 +353,52 @@ $grey-border: #E6E8EB;
 
       .column-title_container {
         border-left: none;
+      }
+
+      @include responsive(lg, xl) {
+        padding: 8px;
+
+        &:nth-child(2),
+        &:nth-child(4),
+        &:nth-child(5) {
+          margin-bottom: 0;
+        }
+
+        &:nth-child(5),
+        &:nth-child(7),
+        &:nth-child(8) {
+          font-size: 1.125rem;
+        }
       }
     }
 
     &-earnings_first {
       @extend .comparison_row-earnings;
-      border: 1px solid $grey-border;
 
-      .column {
-        border-right: none;
-
+      @include responsive(lg, xl) {
+        &:nth-child(3),
+        &:nth-child(5),
+        &:nth-child(6) {
+          margin-bottom: 0;
+        }
       }
 
-      .comparison_row {
-        border-top: none;
+      @include responsive(lg) {
+        &:nth-child(4) {
+          margin-bottom: 8px;
+        }
       }
 
-      .column-title_container {
-        border-left: none;
+      @include responsive(xl) {
+        &:nth-child(6) {
+          border-radius: 0 0 8px 8px;
+        }
       }
     }
 
     &-details_background {
       background: $divider-grey;
       font-size: 0.875rem;
-      //border: 1px solid #E6E8EB;
 
       &:last-child {
         border-bottom: none;
@@ -354,7 +409,6 @@ $grey-border: #E6E8EB;
       background: $grey-background;
       font-size: 1.25rem;
       border-radius: 8px 8px 0 0;
-
 
       &:nth-child(2) {
         font-size: 1.125rem;
@@ -381,6 +435,10 @@ $grey-border: #E6E8EB;
           border-top: none;
         }
       }
+
+      @include responsive(lg, xl) {
+        padding: 0;
+      }
     }
 
     &-yellow_background {
@@ -395,17 +453,30 @@ $grey-border: #E6E8EB;
         border: 1px solid $grey-border;
       }
 
-      &:nth-child(4), &:nth-child(5) {
+      &:nth-child(4),
+      &:nth-child(5) {
         font-size: 0.875rem;
       }
 
       .header {
-        background: #F7F7F7;
+        background: $grey-background;
+
+        @include responsive(xl) {
+          background: $grey-background !important;
+        }
+      }
+
+      @include responsive(lg, xl) {
+        margin-bottom: 0;
+      }
+
+      @include responsive(lg) {
+        padding: 0;
       }
     }
 
     .custom-donut .container .circular-progress::before {
-      background-color: #F7F7F7;
+      background-color: $grey-background;
     }
   }
 
@@ -415,13 +486,10 @@ $grey-border: #E6E8EB;
     justify-content: center;
     flex: 1 1 0;
     font-size: inherit;
-    //min-height: $course_comparison_line_height;
     background: inherit;
     color: $royal-blue;
-    //margin-bottom: auto;
-    //margin-top: auto;
     padding: 20px;
-    border: 1px solid #E6E8EB;
+    border: 1px solid $grey-border;
     min-height: 53px;
     border-bottom: none;
     border-top: none;
@@ -430,15 +498,31 @@ $grey-border: #E6E8EB;
       font-size: 1.25rem;
     }
 
+    @include responsive(lg, xl) {
+      padding: 0;
+    }
+
+    @include responsive(lg) {
+      min-height: 55px;
+    }
+
+    @include responsive(xl) {
+      height: 100%;
+    }
+
     &-title_container {
       display: flex;
       flex-direction: column;
-      border: 1px solid #E6E8EB;
-      //min-height: 40px;
+      border: 1px solid $grey-border;
       background: inherit;
       align-items: center;
       padding: 17px 10px 10px 18px;
       border-top: none;
+
+      @include responsive(lg, xl) {
+        padding: 0;
+        border-bottom: none;
+      }
     }
 
     &-first {
@@ -469,7 +553,7 @@ $grey-border: #E6E8EB;
         display: flex;
         flex-direction: row;
         justify-content: center;
-        background-color: $royal_blue;
+        background-color: $royal-blue;
         border-radius: 28px;
         width: 30%;
         margin: auto;
@@ -484,6 +568,25 @@ $grey-border: #E6E8EB;
       &.header_font {
         font-size: 1rem !important;
         font-weight: 600;
+      }
+
+      @include responsive(lg, xl) {
+        color: black;
+        min-height: $course_comparison_line_height;
+        flex: 1;
+      }
+
+      @include responsive(lg) {
+        max-width: 186px;
+        min-width: 186px;
+        border: none;
+        padding: 16px 0 16px 24px;
+      }
+
+      @include responsive(xl) {
+        max-width: $course_comparison_first_column_width;
+        min-width: $course_comparison_first_column_width;
+        padding: 0 0 0 24px;
       }
     }
   }
@@ -505,10 +608,18 @@ $grey-border: #E6E8EB;
   }
 }
 
+.column-first {
+  @include responsive(md) {
+    min-width: 100%;
+    max-width: 100%;
+    font-size: 1rem;
+  }
+}
+
 .last-row {
   height: 30px;
   border-radius: 0 0 8px 8px;
-  border: 1px solid #E6E8EB;
+  border: 1px solid $grey-border;
   border-top: none;
   background-color: #f2f2f2;
 }
@@ -531,6 +642,10 @@ $grey-border: #E6E8EB;
     position: relative;
     width: 100%;
     padding-bottom: 10px;
+
+    @include responsive(lg, xl) {
+      padding-bottom: 0;
+    }
   }
 
   .margin {
@@ -539,10 +654,18 @@ $grey-border: #E6E8EB;
     border-bottom: 4px solid white;
     width: 100vw;
     left: -170px;
+
+    @include responsive(lg, xl) {
+      display: none;
+    }
   }
 
   .population {
     padding-top: 24px;
+
+    @include responsive(lg, xl) {
+      padding-top: 10px;
+    }
   }
 }
 
@@ -552,6 +675,15 @@ $grey-border: #E6E8EB;
   margin-left: auto;
   background-color: inherit;
   align-items: center;
+
+  @include responsive(lg, xl) {
+    width: 100%;
+  }
+
+  @include responsive(xl) {
+    height: 100%;
+    flex: 1;
+  }
 }
 
 .subject_wrapper {
@@ -560,19 +692,37 @@ $grey-border: #E6E8EB;
   color: $royal-blue;
   margin-top: 10px;
 
+  @include responsive(lg, xl) {
+    display: flex;
+    flex-direction: row;
+    justify-content: flex-start;
+  }
+
   .box {
     background-color: #f2f2f2;
     min-width: 100%;
     display: block;
     padding: 16px 16px 16px 24px;
-    margin: 0 0 8px 0;
+    margin: 0 0 8px;
     border-radius: 8px;
-    border: 1px solid #E6E8EB;
+    border: 1px solid $grey-border;
 
     .header {
       font-weight: bold;
       font-size: 1rem;
       margin-bottom: 16px;
+    }
+
+    @include responsive(lg) {
+      max-width: 186px;
+      min-width: 186px;
+      margin-right: 4px;
+    }
+
+    @include responsive(xl) {
+      max-width: 250px;
+      min-width: 250px;
+      margin-right: 8px;
     }
   }
 
@@ -584,7 +734,7 @@ $grey-border: #E6E8EB;
     .header {
       background-color: #f2f2f2;
       position: relative;
-      padding: 16px 8px 13px 8px;
+      padding: 16px 8px 13px;
       border-radius: 4px;
     }
 
@@ -611,7 +761,7 @@ $grey-border: #E6E8EB;
         font: inherit;
         display: flex;
         background-color: rgba(239, 204, 75, 0.5);
-        margin: 6px 0 6px 0;
+        margin: 6px 0;
         padding: 8px 8px 8px 26px;
         border-radius: 4px;
         flex: 1;
@@ -627,7 +777,6 @@ $grey-border: #E6E8EB;
 
           &:before {
             content: "";
-            //background-image: url(/static/assets/tick.png);
             background-repeat: no-repeat;
             height: 17px;
             width: 12px;
@@ -637,6 +786,11 @@ $grey-border: #E6E8EB;
           }
         }
       }
+    }
+
+    @include responsive(lg, xl) {
+      min-width: 0;
+      width: 100%;
     }
   }
 }
@@ -655,28 +809,49 @@ $grey-border: #E6E8EB;
   padding-left: 20px;
 }
 
-.comparison {
-  padding: 5px 5px 0 5px;
-  font-family: 'Plus Jakarta Sans', sans-serif;
-  color: $white;
-
-  .comparison__header-bg-icon {
-    height: 100px;
-    width: auto;
+div.comparison__body,
+div.course-detail__body {
+  @include responsive(sm, md, lg, xl) {
+    margin-left: auto !important;
+    margin-right: auto !important;
   }
 
-  .comparison__body {
+  @include responsive(xl) {
+    width: 1140px !important;
+  }
+}
+
+.comparison {
+  padding: 5px 5px 0;
+  font-family: $jakarta;
+  color: $white;
+
+  @include responsive(md, lg, xl) {
+    padding: 35px 30px 55px;
+  }
+
+  &__header-bg-icon {
+    height: 100px;
+    width: auto;
+
+    @include responsive(md, lg, xl) {
+      padding-top: 15px;
+      height: 150px;
+    }
+  }
+
+  &__body {
     background-color: $white;
     position: relative;
   }
 
-  .comparison__subject-header {
+  &__subject-header {
     background-color: #f8d441;
 
     h1 {
       color: $royal-blue;
       font-size: 1.3rem;
-      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-family: $jakarta;
       font-weight: normal;
       font-stretch: normal;
       font-style: normal;
@@ -685,27 +860,39 @@ $grey-border: #E6E8EB;
     }
   }
 
-  &__overview {
-    h1 {
-      font-size: 1.3rem;
-      color: white;
-    }
+  &__overview h1 {
+    font-size: 1.3rem;
+    color: white;
 
+    @include responsive(md, lg, xl) {
+      font-size: 1.75rem;
+    }
   }
 
   &__top-container {
     margin-bottom: 20px;
     position: relative;
 
+    @include responsive(lg) {
+      margin-bottom: 10px;
+    }
+
     .add-btn {
       display: inline-block;
       position: relative;
       line-height: 0;
 
+      @include responsive(sm, md) {
+        margin-top: 32px;
+      }
+
+      @include responsive(lg, xl) {
+        display: flex;
+      }
+
       .add-courses-button {
         display: flex;
         align-items: center;
-        //width: 210px;
         max-height: 45px;
         height: 45px;
         margin: 0 16px 6.5px 0;
@@ -713,7 +900,7 @@ $grey-border: #E6E8EB;
         border-radius: 20px;
         border: 2px solid $text;
         color: $text;
-        font-family: 'Plus Jakarta Sans', sans-serif;
+        font-family: $jakarta;
         font-size: 1rem;
         font-weight: bold;
         line-height: 1.5;
@@ -731,6 +918,12 @@ $grey-border: #E6E8EB;
         &:hover {
           text-decoration: underline;
         }
+
+        @include responsive(lg, xl) {
+          top: 100%;
+          transform: translate(0%, -100%);
+          margin: 48px 16px 6.5px 0;
+        }
       }
 
       .compare-text {
@@ -739,6 +932,10 @@ $grey-border: #E6E8EB;
         vertical-align: top;
         margin-top: 16px;
         padding-left: 5px;
+
+        @include responsive(lg, xl) {
+          line-height: 1.5;
+        }
       }
     }
 
@@ -751,6 +948,19 @@ $grey-border: #E6E8EB;
       text-align: center;
       margin-bottom: 31px;
       border-radius: 8px;
+
+      @include responsive(sm, md) {
+        display: block;
+        width: 100%;
+        margin: auto;
+      }
+
+      @include responsive(lg, xl) {
+        display: block;
+        width: 45%;
+        margin: auto;
+        text-align: left;
+      }
 
       .header {
         font-size: 1rem;
@@ -776,6 +986,10 @@ $grey-border: #E6E8EB;
         height: auto;
         right: 5px;
         top: 10px;
+
+        @include responsive(sm, md, lg, xl) {
+          right: 50px;
+        }
       }
     }
   }
@@ -784,8 +998,6 @@ $grey-border: #E6E8EB;
     @include m-heading--bold-mixin();
 
     margin: 0 0 15px;
-
-
     color: $gradient-light-green;
   }
 
@@ -793,7 +1005,6 @@ $grey-border: #E6E8EB;
     @include xs-heading-mixin();
 
     margin: 0;
-
     color: $ux-grey-3;
   }
 
@@ -801,7 +1012,6 @@ $grey-border: #E6E8EB;
     margin-top: 20px;
     padding: 30px 26px;
     text-align: center;
-
     border: 1px solid #707070;
     border-radius: 10px;
 
@@ -812,10 +1022,8 @@ $grey-border: #E6E8EB;
         margin: 10px 0 0;
       }
 
-      &:first-child {
-        p {
-          margin-top: 0;
-        }
+      &:first-child p {
+        margin-top: 0;
       }
     }
   }
@@ -830,7 +1038,7 @@ $grey-border: #E6E8EB;
     line-height: 1.5;
     letter-spacing: normal;
     margin-bottom: 48px;
-    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-family: $jakarta;
   }
 
   &__courses {
@@ -858,10 +1066,8 @@ $grey-border: #E6E8EB;
         }
       }
 
-      &:last-child {
-        .comparison__course {
-          margin-right: 0;
-        }
+      &:last-child .comparison__course {
+        margin-right: 0;
       }
     }
 
@@ -890,10 +1096,8 @@ $grey-border: #E6E8EB;
         }
       }
 
-      &#course2 {
-        .select-items {
-          left: initial;
-        }
+      &#course2 .select-items {
+        left: initial;
       }
     }
   }
@@ -915,7 +1119,7 @@ $grey-border: #E6E8EB;
       cursor: pointer;
 
       h2 {
-        font-family: 'Plus Jakarta Sans', sans-serif;
+        font-family: $jakarta;
         font-weight: 400;
         font-size: 21px;
         line-height: 1.5;
@@ -936,20 +1140,17 @@ $grey-border: #E6E8EB;
       }
 
       &-heading {
+        @include green-gradient-background-mixin();
+
         display: block;
         width: 100%;
         padding: 0;
         color: $white;
         border: 0;
-        @include green-gradient-background-mixin();
         cursor: pointer;
 
-        &.open {
-          @include green-gradient-background-mixin();
-
-          h2 {
-            color: $white;
-          }
+        &.open h2 {
+          color: $white;
         }
       }
     }
@@ -966,6 +1167,18 @@ $grey-border: #E6E8EB;
       -webkit-transition: max-height 0.25s ease-out;
       -moz-transition: max-height 0.25s ease-out;
 
+      @include responsive(xs, sm, md, lg, xl) {
+        padding-top: 40px;
+      }
+
+      @include responsive(sm, md, lg, xl) {
+        display: flex;
+      }
+
+      @include responsive(lg, xl) {
+        flex-direction: row;
+        justify-content: center;
+      }
 
       .number_selected {
         color: $royal-blue;
@@ -979,6 +1192,20 @@ $grey-border: #E6E8EB;
 
         span {
           font-size: 24px;
+        }
+
+        @include responsive(md) {
+          width: 100%;
+          margin-bottom: 17px;
+        }
+
+        @include responsive(lg, xl) {
+          display: inline;
+        }
+
+        @include responsive(lg) {
+          min-width: 186px;
+          max-width: 186px;
         }
       }
 
@@ -1004,7 +1231,6 @@ $grey-border: #E6E8EB;
         }
       }
 
-
       .none-selected {
         font-size: 1rem;
         width: 250px;
@@ -1018,13 +1244,12 @@ $grey-border: #E6E8EB;
           margin-bottom: 18px;
         }
       }
-
     }
 
     &__courses {
       &-container {
         flex: 1;
-        border: 1px solid #E6E8EB;
+        border: 1px solid $grey-border;
         padding: 20px 10px;
         background-color: #f2f2f2;
 
@@ -1037,18 +1262,26 @@ $grey-border: #E6E8EB;
       &-name {
         display: block;
         margin: 6px 0;
-        font-family: 'Plus Jakarta Sans', sans-serif;
+        font-family: $jakarta;
         font-size: 0.8125rem;
         font-weight: 400;
         color: #1e1e1e;
         line-height: 1.5;
         max-width: 406px;
         overflow-wrap: break-word;
+
+        @include responsive(lg) {
+          font-size: 1rem;
+        }
+
+        @include responsive(xl) {
+          font-size: 0.875rem;
+        }
       }
 
       &-institution-name {
         margin: 0;
-        font-family: 'Plus Jakarta Sans', sans-serif;
+        font-family: $jakarta;
         font-size: 14px;
         color: #414141;
         display: block;
@@ -1073,6 +1306,17 @@ $grey-border: #E6E8EB;
   align-items: center;
   border-radius: 8px;
 
+  @include responsive(lg, xl) {
+    flex-direction: row;
+  }
+
+  &-title {
+    @include responsive(lg, xl) {
+      max-width: 25%;
+      margin: 16px 0;
+    }
+  }
+
   .title {
     font-size: 1.25rem;
     font-weight: bold;
@@ -1094,645 +1338,23 @@ $grey-border: #E6E8EB;
     font-size: 0.875rem;
     padding-left: 40px;
     display: block;
-
   }
 
   .blue-text {
     color: $royal-blue;
-    font-family: "Plus Jakarta Sans", Sans-Serif;
+    font-family: $jakarta;
   }
 }
 
-
-.course-detail .course-detail__lead .course-detail__course-name {
-  font-size: 1rem;
-}
-
-.course-detail .course-detail__lead a.course-detail__institution-name {
-  font-size: 1rem;
+.course-detail .course-detail__lead {
+  .course-detail__course-name,
+  a.course-detail__institution-name {
+    font-size: 1rem;
+  }
 }
 
 .hidden {
   display: none !important;
-}
-
-@include responsive(lg, xl) {
-  .guidance_box {
-    flex-direction: row;
-
-    &-title {
-      max-width: 25%;
-      margin: 16px 0;
-    }
-  }
-}
-
-@include responsive(md, lg, xl) {
-  .comparison__header-bg-icon {
-    padding-top: 15px;
-    height: 150px;
-    width: auto;
-  }
-  .no_data_container {
-    .close_button_mobile {
-      display: none;
-    }
-  }
-  .comparison {
-    padding: 35px 30px 55px;
-
-    &__overview {
-      h1 {
-        font-size: 1.75rem;
-        color: white;
-      }
-
-    }
-
-    .course-detail {
-      &__accordion {
-        display: block;
-        width: 100%;
-        padding: 0;
-        color: #fff;
-        border: 0;
-        background: $course-accordion-gradient;
-        cursor: pointer;
-
-        h2 {
-          font-family: 'Plus Jakarta Sans', sans-serif;
-          font-weight: 400;
-          font-size: 21px;
-          line-height: 1.5;
-          display: flex;
-          align-items: center;
-          margin: 0;
-          padding: 17px 30px;
-          position: relative;
-          text-align: left;
-          border: 3px solid transparent;
-          color: #fff;
-        }
-
-        i {
-          margin: 0;
-          padding: 17px 30px;
-          position: relative;
-        }
-
-        &-heading {
-          display: block;
-          width: 100%;
-          padding: 0;
-          color: $white;
-          border: 0;
-          @include green-gradient-background-mixin();
-          cursor: pointer;
-
-          &.open {
-            @include green-gradient-background-mixin();
-
-            h2 {
-              color: $white;
-            }
-          }
-        }
-      }
-    }
-  }
-}
-
-@include responsive(sm, md, lg, xl) {
-  div.comparison__body, div.course-detail__body {
-    margin-left: auto !important;
-    margin-right: auto !important;
-  }
-  .no_data_container {
-    .information-text {
-      width: 220px;
-    }
-  }
-  .comparison__top-container {
-    .need-help-box {
-      .image {
-        position: absolute;
-        width: 50px;
-        height: auto;
-        right: 50px;
-        top: 10px;
-      }
-    }
-  }
-  .course_comparison-table__column-first {
-    &.subtitle {
-      margin-top: 0;
-      padding-top: 0;
-      padding-bottom: 10px;
-    }
-  }
-  .unavailable-container {
-    padding: 0;
-    margin: 0;
-  }
-}
-
-@include responsive(sm) {
-  div.comparison__body, div.course-detail__body {
-    margin-left: auto !important;
-    margin-right: auto !important;
-  }
-
-  .no_data_container {
-    .information-text {
-      width: 185px;
-    }
-  }
-
-  .comparison__top-container {
-    .need-help-box {
-      display: block;
-      width: 100%;
-      margin: auto;
-    }
-
-    .add-btn {
-      margin-top: 32px;
-    }
-  }
-
-  .comparison .course-detail__course-container {
-    display: flex;
-
-    .cards {
-      .slider {
-        display: flex;
-        align-items: center;
-        justify-content: center;
-      }
-    }
-  }
-}
-
-@include responsive(md) {
-  div.comparison__body, div.course-detail__body {
-    margin-left: auto !important;
-    margin-right: auto !important;
-  }
-
-  .no_data_container {
-    .information-text {
-      width: 185px;
-    }
-  }
-
-  .course_comparison-table {
-    .comparison_row {
-      text-align: center;
-      //margin-bottom: 8px;
-    }
-
-    &-grey_background {
-    }
-
-    &-header {
-      margin-bottom: 16px;
-    }
-  }
-  .column-first {
-    min-width: 100%;
-    max-width: 100%;
-    //margin-bottom: 4px;
-    font-size: 1rem;
-  }
-
-  .small-flex-div {
-    display: flex;
-    flex-direction: row;
-    align-items: center;
-  }
-
-  .comparison .course-detail__course-container {
-    display: flex;
-  }
-  .comparison .course-detail__course-container {
-    .number_selected {
-      display: none;
-      width: 100%;
-      margin-bottom: 17px;
-    }
-  }
-  .comparison__top-container {
-    .need-help-box {
-      display: block;
-      width: 100%;
-      margin: auto;
-    }
-
-    .add-btn {
-      margin-top: 32px;
-    }
-  }
-}
-
-@include responsive(lg) {
-
-  div.comparison__body, div.course-detail__body {
-    margin-left: auto !important;
-    margin-right: auto !important;
-  }
-
-  .course-detail__course-container {
-    display: flex;
-    flex-direction: row;
-    justify-content: center;
-
-  }
-  .comparison .course-detail__courses-name {
-    font-size: 1rem;
-  }
-
-  .comparison__top-container {
-    .add-btn {
-      display: flex;
-
-      .compare-text {
-        display: inline-block;
-        color: $royal-blue;
-        vertical-align: top;
-      }
-    }
-  }
-
-  .course_comparison-table {
-    .comparison_row {
-      display: flex;
-      min-height: $course_comparison_line_height;
-      flex-direction: row;
-      color: black;
-      //margin-bottom: 6px;
-      align-items: center;
-
-      &-grey_background {
-        padding: 0;
-      }
-
-      &-earnings {
-        //margin-bottom: 8px;
-        font-size: 1.25rem;
-        padding: 8px;
-
-        &:nth-child(1) {
-          font-size: 1rem;
-          padding: 0px 10px;
-        }
-
-        &:nth-child(2), &:nth-child(4), &:nth-child(5), {
-          margin-bottom: 0;
-        }
-
-        &:nth-child(5), &:nth-child(7), &:nth-child(8) {
-          font-size: 1.125rem;
-        }
-      }
-
-      &-earnings_first {
-        &:nth-child(3), &:nth-child(5), &:nth-child(6), {
-          margin-bottom: 0;
-        }
-
-        &:nth-child(4) {
-          margin-bottom: 8px;
-        }
-      }
-
-      &-header {
-        display: flex;
-        height: $course_comparison_line_height;
-        align-items: center;
-        min-height: $course_comparison_line_height;
-        background: $royal-blue;
-        color: white;
-        padding-left: 24px;
-      }
-
-      &-yellow_background {
-        border-bottom: 1px solid $grey-border;
-        margin-bottom: 0;
-        padding: 0;
-
-        .header {
-          background: #F7F7F7;
-        }
-      }
-    }
-
-    .column {
-      flex: 1 1 0;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      background: inherit;
-      padding: 0;
-      min-height: 55px;
-
-      &-title_container {
-        padding: 0;
-        border-bottom: none;
-      }
-
-      &-first {
-        color: black;
-        max-width: 186px;
-        min-width: 186px;
-        text-align: left;
-        min-height: $course_comparison_line_height;
-        flex: 1;
-        background: inherit;
-        border: none;
-        padding: 16px 0 16px 24px;
-      }
-    }
-  }
-
-  .small-flex-div {
-    display: flex;
-    width: 100%;
-    align-items: center;
-    margin-left: auto;
-
-  }
-
-  .comparison .course-detail__course-container {
-    .number_selected {
-      min-width: 186px;
-      max-width: 186px;
-      display: inline;
-    }
-  }
-
-  .comparison__top-container {
-    margin-bottom: 10px;
-
-    .add-btn {
-      display: flex;
-
-      .add-courses-button {
-        top: 100%;
-        transform: translate(0%, -100%);
-        margin: 48px 16px 6.5px 0;
-
-        &:hover {
-          text-decoration: underline;
-        }
-      }
-
-      .compare-text {
-        display: inline-block;
-        color: #595959;
-        vertical-align: top;
-        line-height: 1.5;
-      }
-    }
-
-    .need-help-box {
-      display: block;
-      width: 45%;
-      margin: auto;
-      text-align: left;
-    }
-  }
-  .subject_wrapper {
-    display: flex;
-    flex-direction: row;
-    justify-content: flex-start;
-
-    .box {
-      max-width: 186px;
-      min-width: 186px;
-      margin-right: 4px;
-      //max-height: 218px;
-    }
-
-    &-container {
-      min-width: 0;
-      width: 100%
-    }
-  }
-  .snippet_container {
-    .country {
-      width: 100%;
-      padding-bottom: 0;
-    }
-
-    .margin {
-      display: none;
-    }
-
-    .population {
-      padding-top: 10px;
-    }
-  }
-  .unavailable-container {
-    padding: 5px 7px 5px 10px;
-    margin-left: 10px;
-  }
-}
-
-@include responsive(xl) {
-  .comparison .course-detail__course-container {
-    .number_selected {
-      display: inline;
-    }
-  }
-  .comparison .course-detail__courses-name {
-    font-size: 0.875rem;
-  }
-
-  div.comparison__body, div.course-detail__body {
-    width: 1140px !important;
-    margin-left: auto !important;
-    margin-right: auto !important;
-  }
-
-  .unavailable-container {
-    padding: 5px 7px 5px 10px;
-    margin-left: 10px;
-  }
-
-  .course-detail__course-container {
-    display: flex;
-    flex-direction: row;
-    justify-content: center;
-  }
-
-  .comparison__top-container {
-    .need-help-box {
-      display: block;
-      width: 45%;
-      margin: auto;
-      text-align: left;
-    }
-
-    .add-btn {
-      display: flex;
-
-      .add-courses-button {
-        top: 100%;
-        transform: translate(0%, -100%);
-        margin: 48px 16px 6.5px 0;
-      }
-
-      .compare-text {
-        display: inline-block;
-        color: #595959;
-        vertical-align: top;
-        line-height: 1.5;
-      }
-    }
-  }
-
-  .snippet_container {
-    .country {
-      width: 100%;
-      padding-bottom: 0;
-    }
-
-    .margin {
-      display: none;
-    }
-
-    .population {
-      padding-top: 10px;
-    }
-  }
-  .course_comparison-table {
-    .comparison_row {
-      display: flex;
-      min-height: $course_comparison_line_height;
-      flex-direction: row;
-      color: black;
-      align-items: center;
-
-      &-grey_background {
-        padding: 0;
-      }
-
-      &-earnings {
-        //margin-bottom: 8px;
-        font-size: 1.25rem;
-        padding: 8px;
-
-        &:nth-child(1) {
-          font-size: 1rem;
-          border-radius: 8px 8px 0 0;
-        }
-
-        &:nth-child(2), &:nth-child(4), &:nth-child(5), {
-          margin-bottom: 0;
-        }
-
-        &:nth-child(5), &:nth-child(7), &:nth-child(8) {
-          font-size: 1.125rem;
-        }
-      }
-
-      &-earnings_first {
-        &:nth-child(3), &:nth-child(5), &:nth-child(6), {
-          margin-bottom: 0;
-        }
-
-        &:nth-child(4) {
-
-        }
-
-        &:nth-child(6) {
-          border-radius: 0 0 8px 8px;
-        }
-      }
-
-      &-donut-header {
-        min-height: $course_comparison_line_height;
-        //margin-bottom: 10px;
-        background: $royal-blue;
-        color: white;
-        padding-left: 24px;
-        font-size: 1.25rem;
-      }
-
-      &-header {
-        min-height: $course_comparison_line_height;
-        //margin-bottom: 10px;
-        background: #F7F7F7;
-        color: $royal-blue;
-        padding-left: 24px;
-        font-size: 1.25rem;
-      }
-
-      &-yellow_background {
-        border-bottom: 1px solid $grey-border;
-        margin-bottom: 0;
-
-        .header {
-          background: $grey-background !important;
-        }
-      }
-    }
-
-    .column {
-      flex: 1 1 0;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      background: inherit;
-      padding: 0;
-      height: 100%;
-      min-height: 53px;
-
-      &-title_container {
-        padding: 0;
-        border-bottom: none;
-      }
-
-      &-first {
-        color: black;
-        max-width: 250px;
-        min-width: 250px;
-        text-align: left;
-        min-height: $course_comparison_line_height;
-        flex: 1;
-        padding: 0 0 0 24px;
-        background: inherit;
-      }
-    }
-  }
-
-  .small-flex-div {
-    display: flex;
-    width: 100%;
-    //min-height: $course_comparison_line_height;
-    //margin-bottom: 4px;
-    height: 100%;
-    align-items: center;
-    flex: 1;
-  }
-
-  .subject_wrapper {
-    display: flex;
-    flex-direction: row;
-    justify-content: flex-start;
-
-    .box {
-      max-width: 250px;
-      min-width: 250px;
-      margin-right: 8px;
-    }
-
-    &-container {
-      min-width: 0;
-      width: 100%
-    }
-  }
-
 }
 
 #course-info-container {
@@ -1743,6 +1365,10 @@ $grey-border: #E6E8EB;
   color: black;
   cursor: pointer;
   display: none;
+
+  @include responsive(xs, sm, md, lg, xl) {
+    display: inline-block;
+  }
 }
 
 .keyboard-accessible:focus-visible {
@@ -1759,16 +1385,6 @@ $grey-border: #E6E8EB;
   color: $bruise;
 }
 
-@include responsive(xs, sm, md, lg, xl) {
-  .rating {
-    display: inline-block;
-  }
-  .comparison .course-detail__course-container {
-    padding-top: 40px;
-  }
-}
-
-
 .course_comparison-search {
   color: $black;
   font-weight: bold;
@@ -1782,12 +1398,10 @@ $grey-border: #E6E8EB;
   }
 
   .col-lg-1 {
-    padding: 0;
-    padding-left: 1rem;
+    padding: 0 0 0 1rem;
     flex: 0 0 2.333333%;
     max-width: 2.333333%;
   }
-
 
   h4 {
     color: $black;
@@ -1798,15 +1412,12 @@ $grey-border: #E6E8EB;
   h5 {
     font-weight: normal;
     font-size: 0.9rem;
-
   }
 
   .home-page__course-wizard-icon {
     height: 45px;
     width: auto;
-    margin-left: 0.5rem;
-    margin-right: 0.5rem;
-    margin-bottom: 1.5rem;
+    margin: 0 0.5rem 1.5rem;
   }
 
   .search-dropdown .search-field-dropdown-button {
@@ -1822,16 +1433,14 @@ $grey-border: #E6E8EB;
     outline: none;
   }
 
-
   input#institution_query-search.search-field-input {
     border: 1px solid #ced4da !important;
     width: 100%;
-    border-radius: 5px 5px 5px 5px;
+    border-radius: 5px;
     font-size: 1rem;
     color: rgb(73, 80, 87);
     height: calc(1.5em + .75rem + 2px);
     background-color: $white !important;
     padding-left: 0.7rem;
   }
-
 }
