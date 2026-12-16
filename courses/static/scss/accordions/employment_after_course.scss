@@ -12,7 +12,7 @@
   }
 
   .employment-after-course_explanation-text .rich-text, .rich-text {
-    font-family: 'Nunito Sans', sans-serif;
+    font-family: $nunito;
     color: $brownish-grey;
     font-weight: normal;
     font-size: 1rem;
@@ -35,7 +35,7 @@
 
       h2 {
         color: #000000;
-        font-family: 'Nunito Sans', sans-serif;
+        font-family: $nunito;
         font-weight: normal;
         font-size: 1.5rem;
         line-height: 1.5;
@@ -43,7 +43,7 @@
 
       h3 {
         color: #000000;
-        font-family: 'Nunito Sans', sans-serif;
+        font-family: $nunito;
         font-weight: bold;
         font-size: 1.125rem;
         line-height: 1.5;
@@ -64,14 +64,14 @@
     font-size: 1.875rem;
     line-height: 1.5;
     color: #000000;
-    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-family: $jakarta;
     font-weight: normal;
     text-align: left;
   }
 
   .employment-after-course__stats-heading {
     @include s-heading-mixin();
-    font-family: 'Nunito Sans', sans-serif;
+    font-family: $nunito;
     color: $black;
     font-weight: normal;
     font-size: 1.875rem;
@@ -110,7 +110,7 @@
 
           margin-top: 5px;
           color: #000000;
-          font-family: 'Nunito Sans', sans-serif;
+          font-family: $nunito;
           font-weight: normal;
           font-size: 0.875rem;
         }
@@ -119,7 +119,7 @@
   }
 
   p {
-    font-family: 'Nunito Sans', sans-serif;
+    font-family: $nunito;
     font-size: 1rem;
     font-weight: normal;
     color: $brownish-grey;
@@ -127,7 +127,7 @@
   }
 
   a {
-    font-family: 'Nunito Sans', sans-serif;
+    font-family: $nunito;
     font-size: 1rem;
     font-weight: normal;
     color: $blue2;
@@ -152,7 +152,7 @@
   .employment-after-course__lead-title {
     line-height: 1.5;
     margin-bottom: 27px;
-    font-family: 'Nunito Sans', sans-serif;
+    font-family: $nunito;
     color: #000000;
     letter-spacing: normal;
     font-weight: normal;
@@ -161,7 +161,7 @@
   }
 
   .employment-after-course__lead-intro {
-    font-family: 'Nunito Sans', sans-serif;
+    font-family: $nunito;
     color: #000000;
     letter-spacing: normal;
     font-weight: normal;
@@ -194,7 +194,7 @@
   font-family: "Plus Jakarta Sans", sans-serif;
 
   p {
-    font-family: 'Nunito Sans', sans-serif;
+    font-family: $nunito;
     font-size: 0.875rem;
     font-weight: normal;
     color: #000000;
@@ -208,14 +208,14 @@
   }
 
   .explanation-text p, .explanation-text {
-    font-family: 'Nunito Sans', sans-serif;
+    font-family: $nunito;
     font-size: 0.875rem;
     font-weight: normal;
     color: $brownish-grey;
   }
 
   .explanation-text .rich-text p {
-    font-family: 'Nunito Sans', sans-serif;
+    font-family: $nunito;
     font-size: 0.875rem;
     font-weight: normal;
     color: $brownish-grey;
@@ -223,7 +223,7 @@
 
   .employment-after-course__data-point-overview-lead {
     @include l-heading-mixin();
-    font-family: 'Nunito Sans', sans-serif;
+    font-family: $nunito;
     color: #000000;
     font-weight: normal;
     font-size: 32px;
@@ -253,14 +253,14 @@
     }
 
     .explanation-text p, .explanation-text {
-      font-family: 'Nunito Sans', sans-serif;
+      font-family: $nunito;
       font-size: 1rem;
       font-weight: normal;
       color: $brownish-grey;
     }
 
     .explanation-text .rich-text p {
-      font-family: 'Nunito Sans', sans-serif;
+      font-family: $nunito;
       font-size: 1rem;
       font-weight: normal;
       color: $brownish-grey;
@@ -268,7 +268,7 @@
 
     .employment-after-course__stats-heading {
       @include s-heading-mixin();
-      font-family: 'Nunito Sans', sans-serif;
+      font-family: $nunito;
       color: $black;
       font-weight: normal;
       font-size: 1.875rem;
@@ -292,7 +292,7 @@
           .employment-after-course__chart-label {
             @include desktop-body-font-mixin();
             color: #000000;
-            font-family: 'Nunito Sans', sans-serif;
+            font-family: $nunito;
             font-weight: normal;
             font-size: 1.125rem;
             // margin-top: 5px;
@@ -314,7 +314,7 @@
 
     .employment-after-course__lead-title {
       @include m-heading-mixin();
-      font-family: 'Nunito Sans', sans-serif;
+      font-family: $nunito;
       color: #000000;
       letter-spacing: normal;
       font-weight: normal;
@@ -326,7 +326,7 @@
     }
 
     .employment-after-course__lead-intro {
-      font-family: 'Nunito Sans', sans-serif;
+      font-family: $nunito;
       color: #000000;
       letter-spacing: normal;
       font-weight: normal;
@@ -345,7 +345,7 @@
 
 
     p {
-      font-family: 'Nunito Sans', sans-serif;
+      font-family: $nunito;
       font-size: 1.75rem;
       font-weight: normal;
       color: $black;
@@ -360,7 +360,7 @@
     }
 
     .explanation-text p, .explanation-text {
-      font-family: 'Nunito Sans', sans-serif;
+      font-family: $nunito;
       font-size: 1rem;
       font-weight: normal;
       color: $brownish-grey;
@@ -368,7 +368,7 @@
 
     .employment-after-course__data-point-overview-lead {
       @include xl-heading-mixin();
-      font-family: 'Nunito Sans', sans-serif;
+      font-family: $nunito;
       color: #000000;
       font-weight: normal;
       font-size: 3rem;
