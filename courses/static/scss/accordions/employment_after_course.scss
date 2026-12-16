@@ -1,175 +1,83 @@
 @import 'CMS/static/scss/fonts';
 @import 'CMS/static/scss/variables';
 
-.employment-after-course__block,
-.employment-after-course_occupation-block {
-  background-color: $box-background;
-  border-radius: 8px;
-  color: $black;
+.employment-after-course {
+  &__block,
+  &_occupation-block {
+    background-color: $box-background;
+    border-radius: 8px;
+    color: $black;
 
-  .employment-after-course__job-percentage p {
-    font-weight: bold;
-  }
-
-  .employment-after-course_explanation-text .rich-text,
-  .rich-text {
-    font-family: $nunito;
-    color: $brownish-grey;
-    font-weight: normal;
-    font-size: 1rem;
-    line-height: 1.5;
-
-    a {
-      text-decoration: underline;
-      color: $dark-green-blue;
+    .employment-after-course_explanation-text .rich-text,
+    .rich-text {
+      font-family: $nunito;
+      color: $brownish-grey;
+      font-weight: normal;
+      font-size: 1rem;
       line-height: 1.5;
 
-      @include responsive(md, lg, xl) {
-        font-size: 1rem;
-        font-weight: normal;
-      }
-    }
-  }
-
-  div.not-enough-data-disclaimer h4 {
-    @include responsive(md, lg, xl) {
-      font-size: 1.25rem !important;
-    }
-  }
-
-  .employment-after-course_occupation-statistics {
-    .employment-after-course_occupation-stat {
-      background-color: $white;
-      border-width: 3px;
-      border-style: solid none none none;
-      border-color: transparent;
-      border-radius: 8px;
-
-      h2 {
-        color: $black;
-        font-family: $nunito;
-        font-weight: normal;
-        font-size: 1.5rem;
+      a {
+        text-decoration: underline;
+        color: $dark-green-blue;
         line-height: 1.5;
-      }
 
-      h3 {
-        color: $black;
-        font-family: $nunito;
-        font-weight: bold;
-        font-size: 1.125rem;
-        line-height: 1.5;
-      }
-
-      .employment-after-course_occ-type-percent p {
-        text-align: center;
-      }
-
-      .employment-after-course_occ-type-title {
-        text-align: left;
-      }
-    }
-  }
-
-  .employment-info-box {
-    font-size: 1.875rem;
-    line-height: 1.5;
-    color: $black;
-    font-family: $jakarta;
-    font-weight: normal;
-    text-align: left;
-  }
-
-  .employment-after-course__stats-heading {
-    @include s-heading-mixin();
-    font-family: $nunito;
-    color: $black;
-    font-weight: normal;
-    font-size: 1.875rem;
-  }
-
-  .employment-after-course__data-point {
-    .employment-after-course__figure,
-    .employment-after-course__figure--sector {
-      @include m-heading-mixin();
-
-      margin-bottom: 0;
-      line-height: 1.5;
-      color: $gradient-light-green;
-    }
-
-    .employment-after-course__figure--sector {
-      margin-top: 20px;
-    }
-
-    .employment-after-course__figure-salary-range {
-      @include mobile-body-font--bold-mixin();
-
-      margin-top: 5px;
-    }
-
-    .employment-after-course__chart-block {
-      .employment-after-course__chart {
-        &:last-of-type {
-          margin-bottom: 10px;
+        @include responsive(md, lg, xl) {
+          font-size: 1rem;
+          font-weight: normal;
         }
+      }
+    }
 
-        .employment-after-course__chart-label {
-          @include small-font-mixin();
+    div.not-enough-data-disclaimer h4 {
+      @include responsive(md, lg, xl) {
+        font-size: 1.25rem !important;
+      }
+    }
 
-          margin-top: 5px;
+    .employment-after-course_occupation-statistics {
+      .employment-after-course_occupation-stat {
+        background-color: $white;
+        border-width: 3px;
+        border-style: solid none none none;
+        border-color: transparent;
+        border-radius: 8px;
+
+        h2 {
           color: $black;
           font-family: $nunito;
           font-weight: normal;
-          font-size: 0.875rem;
+          font-size: 1.5rem;
+          line-height: 1.5;
+        }
+
+        h3 {
+          color: $black;
+          font-family: $nunito;
+          font-weight: bold;
+          font-size: 1.125rem;
+          line-height: 1.5;
         }
       }
     }
-  }
 
-  p {
-    font-family: $nunito;
-    font-size: 1rem;
-    font-weight: normal;
-    color: $brownish-grey;
-    line-height: 1.5;
-  }
-
-  a {
-    font-family: $nunito;
-    font-size: 1rem;
-    font-weight: normal;
-    color: $blue2;
-    text-decoration: underline;
-    line-height: 1.5;
-  }
-}
-
-.employment-after-course__block {
-  @include responsive(md, lg, xl) {
-    .explanation-text p,
-    .explanation-text {
-      font-family: $nunito;
-      font-size: 1rem;
+    .employment-info-box {
+      font-size: 1.875rem;
+      line-height: 1.5;
+      color: $black;
+      font-family: $jakarta;
       font-weight: normal;
-      color: $brownish-grey;
+      text-align: left;
     }
 
-    .explanation-text .rich-text p {
+    .employment-after-course__stats-heading {
+      @include s-heading-mixin();
       font-family: $nunito;
-      font-size: 1rem;
+      color: $black;
       font-weight: normal;
-      color: $brownish-grey;
+      font-size: 1.875rem;
     }
 
     .employment-after-course__data-point {
-      margin-bottom: 38px;
-      @include mobile-body-font-mixin();
-
-      .employment-after-course__figure-salary-range {
-        @include mobile-body-font--bold-mixin();
-      }
-
       .employment-after-course__chart-block {
         .employment-after-course__chart {
           &:last-of-type {
@@ -177,14 +85,136 @@
           }
 
           .employment-after-course__chart-label {
-            @include desktop-body-font-mixin();
+            @include small-font-mixin();
+
+            margin-top: 5px;
             color: $black;
             font-family: $nunito;
             font-weight: normal;
-            font-size: 1.125rem;
-            // margin-top: 5px;
+            font-size: 0.875rem;
           }
         }
+      }
+    }
+
+    p {
+      font-family: $nunito;
+      font-size: 1rem;
+      font-weight: normal;
+      color: $brownish-grey;
+      line-height: 1.5;
+    }
+
+    a {
+      font-family: $nunito;
+      font-size: 1rem;
+      font-weight: normal;
+      color: $blue2;
+      text-decoration: underline;
+      line-height: 1.5;
+    }
+  }
+
+  &__block {
+    @include responsive(md, lg, xl) {
+      .explanation-text p,
+      .explanation-text {
+        font-family: $nunito;
+        font-size: 1rem;
+        font-weight: normal;
+        color: $brownish-grey;
+      }
+
+      .explanation-text .rich-text p {
+        font-family: $nunito;
+        font-size: 1rem;
+        font-weight: normal;
+        color: $brownish-grey;
+      }
+
+      .employment-after-course__data-point {
+        margin-bottom: 38px;
+        @include mobile-body-font-mixin();
+
+        .employment-after-course__chart-block {
+          .employment-after-course__chart {
+            &:last-of-type {
+              margin-bottom: 10px;
+            }
+
+            .employment-after-course__chart-label {
+              @include desktop-body-font-mixin();
+              color: $black;
+              font-family: $nunito;
+              font-weight: normal;
+              font-size: 1.125rem;
+              // margin-top: 5px;
+            }
+          }
+        }
+      }
+    }
+  }
+
+  &__data-point-overview {
+    @include desktop-body-font-mixin();
+
+    border: solid 1px $royal-blue;
+    border-radius: 8px;
+    font-family: $jakarta;
+
+    p {
+      font-family: $nunito;
+      font-size: 0.875rem;
+      font-weight: normal;
+      color: $black;
+      text-decoration: none;
+
+      @include responsive(md, lg, xl) {
+        font-size: 1.75rem;
+      }
+
+      a {
+        line-height: 1.5;
+        text-decoration: underline;
+        color: $dark-green-blue;
+
+        @include responsive(md, lg, xl) {
+          font-size: 1rem;
+          font-weight: normal;
+        }
+      }
+    }
+
+    .explanation-text p,
+    .explanation-text {
+      font-family: $nunito;
+      font-size: 0.875rem;
+      font-weight: normal;
+      color: $brownish-grey;
+
+      @include responsive(md, lg, xl) {
+        font-size: 1rem;
+      }
+    }
+
+    .explanation-text .rich-text p {
+      font-family: $nunito;
+      font-size: 0.875rem;
+      font-weight: normal;
+      color: $brownish-grey;
+    }
+
+    &-lead {
+      @include l-heading-mixin();
+      font-family: $nunito;
+      color: $black;
+      font-weight: normal;
+      font-size: 32px;
+
+      @include responsive(md, lg, xl) {
+        @include xl-heading-mixin();
+        font-size: 3rem;
       }
     }
   }
@@ -193,154 +223,4 @@
 .bar-background {
   background-color: $white;
   border-radius: 8px;
-}
-
-.employment-after-course__lead {
-  @include mobile-body-font-mixin();
-
-  color: $black;
-  text-align: center;
-  border: solid 3px $duck-egg-blue;
-
-  @include responsive(md, lg, xl) {
-    @include desktop-body-font-mixin();
-    color: $black;
-    text-align: center;
-    border: solid 3px $duck-egg-blue;
-  }
-
-  p {
-    @include responsive(md, lg, xl) {
-      margin: 0;
-    }
-  }
-
-  &-title {
-    line-height: 1.5;
-    margin-bottom: 27px;
-    font-family: $nunito;
-    color: $black;
-    letter-spacing: normal;
-    font-weight: normal;
-    font-size: 1.75rem;
-
-    @include responsive(md, lg, xl) {
-      @include m-heading-mixin();
-      font-family: $nunito;
-      color: $black;
-      letter-spacing: normal;
-      font-weight: normal;
-      font-size: 32px;
-    }
-
-    .rich-text {
-      @include responsive(md, lg, xl) {
-        color: $black;
-      }
-    }
-  }
-
-  &-intro {
-    font-family: $nunito;
-    color: $black;
-    letter-spacing: normal;
-    font-weight: normal;
-    font-size: 0.875rem;
-
-    @include responsive(md, lg, xl) {
-      font-size: 1rem;
-    }
-  }
-
-  h3 {
-    @include mobile-body-font--bold-mixin();
-
-    margin: 0;
-    margin-top: 20px;
-
-    @include responsive(md, lg, xl) {
-      @include desktop-body-font--bold-mixin();
-
-      margin: 0;
-      margin-top: 20px;
-    }
-  }
-}
-
-.employment-after-course__lead-block {
-  @extend .employment-after-course__block;
-
-  padding-bottom: 0;
-
-  .employment-after-course__data-point {
-    margin-bottom: 0;
-  }
-}
-
-.employment-after-course__data-point-overview {
-  @include desktop-body-font-mixin();
-
-  border: solid 1px $royal-blue;
-  border-radius: 8px;
-  font-family: $jakarta;
-
-  p {
-    font-family: $nunito;
-    font-size: 0.875rem;
-    font-weight: normal;
-    color: $black;
-    text-decoration: none;
-
-    @include responsive(md, lg, xl) {
-      font-size: 1.75rem;
-    }
-
-    a {
-      line-height: 1.5;
-      text-decoration: underline;
-      color: $dark-green-blue;
-
-      @include responsive(md, lg, xl) {
-        font-size: 1rem;
-        font-weight: normal;
-      }
-    }
-  }
-
-  .explanation-text p,
-  .explanation-text {
-    font-family: $nunito;
-    font-size: 0.875rem;
-    font-weight: normal;
-    color: $brownish-grey;
-
-    @include responsive(md, lg, xl) {
-      font-size: 1rem;
-    }
-  }
-
-  .explanation-text .rich-text p {
-    font-family: $nunito;
-    font-size: 0.875rem;
-    font-weight: normal;
-    color: $brownish-grey;
-  }
-
-  &-lead {
-    @include l-heading-mixin();
-    font-family: $nunito;
-    color: $black;
-    font-weight: normal;
-    font-size: 32px;
-
-    @include responsive(md, lg, xl) {
-      @include xl-heading-mixin();
-      font-size: 3rem;
-    }
-  }
-}
-
-#not-enough-data-disclaimer {
-  border: solid 3px $duck-egg-blue !important;
-  color: $ux-grey-2;
 }
