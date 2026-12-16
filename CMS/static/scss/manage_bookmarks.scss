@@ -295,20 +295,24 @@ input[type=checkbox]:checked + label {
 .course-detail__compare-btn, .course-detail__bookmark-compare-btn {
   @include small-font--bold-mixin();
   padding: 7px 23px;
-  border: 2.5px solid #3ab183;
+  border: 2.5px solid $blue2;
   color: black !important;
-  border-radius: 8px;
+  border-radius: 100px;
   cursor: pointer;
   background: white;
 
+  .add {
+    margin-left: 4px;
+  }
+
   .remove {
+    margin-left: 4px;
     display: none;
   }
 
   &.selected {
-    @include green-gradient-background-mixin();
+    @include blue-gradient-background-mixin();
 
-    border: 2.5px solid $gradient-light-green;
     color: white !important;
 
     .add {
@@ -318,10 +322,5 @@ input[type=checkbox]:checked + label {
     .remove {
       display: inline-block;
     }
-  }
-
-
-  img {
-    margin-right: 6px;
   }
 }

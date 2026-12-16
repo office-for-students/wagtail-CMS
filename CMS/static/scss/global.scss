@@ -1,6 +1,5 @@
 @import "variables";
 @import "fonts";
-@import "buttons";
 
 body {
   margin: 0;
@@ -53,11 +52,6 @@ a {
     margin-right: auto;
     margin-left: auto;
   }
-}
-
-.green_button {
-  @include green-cta-mixin();
-  padding: 0;
 }
 
 .leo-banner {
