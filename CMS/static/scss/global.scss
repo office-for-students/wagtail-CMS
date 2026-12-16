@@ -2,6 +2,7 @@
 @import "fonts";
 
 body {
+  position: relative;
   margin: 0;
   font-family: "Nunito Sans", sans-serif;
   color: #5f607c;
@@ -17,6 +18,10 @@ a {
   font-size: 0.875rem;
   font-weight: normal;
   color: $brownish-grey;
+
+  @include responsive(md, lg, xl) {
+    text-align: left;
+  }
 }
 
 .check-courses-details-banner {
@@ -39,15 +44,17 @@ a {
   }
 }
 
-@include responsive(md, lg, xl) {
-  .discover-uni-container {
+.discover-uni-container {
+  @include responsive(md, lg, xl) {
     max-width: 1140px;
     margin-right: auto;
     margin-left: auto;
   }
+}
 
-  .check-courses-details-banner-container {
-    padding: 0 30px 0 30px;
+.check-courses-details-banner-container {
+  @include responsive(md, lg, xl) {
+    padding: 0 30px;
     max-width: 1020px;
     margin-right: auto;
     margin-left: auto;
@@ -67,13 +74,9 @@ a {
     font-size: 1.2rem;
   }
 
-  &:hover {
-    p, span, a {
-      color: $blue3;
-    }
-  }
-
-  p, span, a {
+  p,
+  span,
+  a {
     margin-left: auto;
     margin-right: auto;
     color: $white;
@@ -86,31 +89,33 @@ a {
     }
   }
 
+  a {
+    color: white;
+    text-decoration: underline;
+  }
 
   &:hover {
     background: $white;
     color: $blue3;
 
+    p,
+    span,
     a {
-      background: $white;
       color: $blue3;
     }
-  }
 
-  a {
-    color: white;
-    text-decoration: underline;
-
+    a {
+      background: $white;
+    }
   }
 }
 
 .explanation {
   position: relative;
 
-  .explanation__link {
+  &__link {
     display: flex;
     align-items: center;
-
     cursor: pointer;
 
     .information-link {
@@ -160,6 +165,28 @@ a {
 
 .breadcrumbs {
   display: none;
+
+  @include responsive(md, lg, xl) {
+    @include small-font-mixin();
+
+    display: block;
+    position: absolute;
+    top: 140px;
+    // Top 195 for Covid banner
+    // top: 195px;
+  }
+
+  a {
+    @include responsive(md, lg, xl) {
+      color: $black;
+    }
+  }
+
+  &__divider {
+    @include responsive(md, lg, xl) {
+      margin: 0 4px 0 6px;
+    }
+  }
 }
 
 .scroll-to-top {
@@ -236,25 +263,6 @@ a {
   }
 }
 
-@include responsive(md, lg, xl) {
-  .breadcrumbs {
-    @include small-font-mixin();
-
-    display: block;
-    position: absolute;
-    top: 140px;
-    // Top 195 for Covid banner
-    // top: 195px;
-
-    a {
-      color: $black;
-    }
-
-    &__divider {
-      margin: 0 4px 0 6px;
-    }
-  }
-}
 
 //Required to prevent wagtail adding huge padding to bottom of embeds
 
@@ -288,10 +296,6 @@ a[target="_blank"] {
   stop-color: $gradient-light-green;
 }
 
-body {
-  position: relative;
-}
-
 .not-enough-data-disclaimer {
   //border: solid 3px #cee9e7 !important;
   font-size: 1.125rem;
@@ -300,43 +304,27 @@ body {
   font-family: "Nunito Sans", sans-serif;
   padding: 6px 6px 6px 0;
 
+  @include responsive(md, lg, xl) {
+    padding: 10px 10px 10px 0;
+  }
+
   h6 {
     font-size: 0.875rem;
     font-weight: normal;
+
+    @include responsive(md, lg, xl) {
+      font-size: 1rem;
+    }
   }
 
   h4 {
     font-size: 1.125rem;
     font-weight: normal;
     color: $black;
-  }
-}
 
-@include responsive(md, lg, xl) {
-  .not-enough-data-disclaimer {
-    //border: solid 3px #cee9e7 !important;
-    font-size: 1.125rem;
-    font-weight: normal;
-    color: $brownish-grey;
-    font-family: "Nunito Sans", sans-serif;
-    padding: 10px 10px 10px 0;
-
-    h6 {
-      font-size: 1rem;
-      font-weight: normal;
-    }
-
-    h4 {
+    @include responsive(md, lg, xl) {
       font-size: 22px;
-      font-weight: normal;
-      color: $black;
     }
-  }
-  #sample-size-text {
-    font-size: 0.875rem;
-    font-weight: normal;
-    color: $brownish-grey;
-    text-align: left;
   }
 }
 
@@ -358,27 +346,22 @@ body {
 }
 
 .nav-tabs-hr {
-  background: #0A1D42;
+  background: #0a1d42;
   border: 0;
   height: 6px;
   margin: 0;
-}
-
-.nav-tabs .nav-link.active {
-  background-color: #0A1D42 !important;
-  border-radius: 0;
-}
-
-.nav-tabs .nav-link.active {
-  color: white !important;
-  font-weight: 600;
 }
 
 .nav-tabs .nav-link {
   border-radius: 0;
   border: none !important;
   font-weight: 600;
-  color: #0A1D42 !important;
+  color: #0a1d42 !important;
+
+  &.active {
+    background-color: #0a1d42 !important;
+    color: white !important;
+  }
 }
 
 .discover-uni-nav a:hover {
