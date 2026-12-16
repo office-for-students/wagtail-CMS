@@ -515,6 +515,7 @@
       border: 0;
       background-color: $royal-blue;
       cursor: pointer;
+      border-radius: 8px;
 
       h2 {
         @include xs-heading-mixin();
@@ -528,9 +529,11 @@
         border: 3px solid transparent;
         color: $white;
         justify-content: space-between;
+        transition: all 0.25s ease;
 
         &:hover {
           border: 3px solid $blue4;
+          border-radius: 8px;
         }
 
         #{$block}__icon {
