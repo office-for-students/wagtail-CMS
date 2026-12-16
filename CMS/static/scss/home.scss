@@ -5,43 +5,98 @@
   line-height: 1.5 !important;
 }
 
-.home-page__header {
-  font-family: "Nunito Sans", sans-serif;
-  background-color: #1F283A;
-  background: -webkit-linear-gradient(top, #1F283A 40%, $white 40%); /* For Safari 5.1 to 6.0 */
-  background: -o-linear-gradient(bottom, #1F283A 40%, $white 40%); /* For Opera 11.1 to 12.0 */
-  background: -moz-linear-gradient(bottom, #1F283A 40%, $white 40%); /* For Firefox 3.6 to 15 */
-  background: linear-gradient(to bottom, #1F283A 40%, $white 40%); /* Standard syntax */
-  padding-bottom: 0;
-  color: $white;
+.dash {
+  border: 0 none;
+  border-top: 2px dashed $home-grey-dash;
+  background: none;
+  height: 0;
+}
 
-  .home-page__header-bg-icon {
-    height: 100px;
-    width: auto;
+.course-finder__course-wizard {
+  &__desktop-width {
+    width: 50%;
   }
 
-  .row {
-    margin-left: 0;
-    margin-right: 0;
+  &__mobile-width {
+    @include responsive(2xs, xs, sm, md) {
+      width: 85% !important;
+    }
+  }
+}
+
+.overflow-visible {
+  overflow: visible !important;
+}
+
+.dash-vertical-left {
+  @include responsive(lg, xl) {
+    border-left: 2px dashed $home-grey-dash;
+  }
+}
+
+.dash-vertical-right {
+  @include responsive(lg, xl) {
+    border-right: 2px dashed $home-grey-dash;
+  }
+}
+
+.home-page {
+  &__header {
+    font-family: "Nunito Sans", sans-serif;
+    background-color: $home-navy;
+    background: -webkit-linear-gradient(top, $home-navy 40%, $white 40%); /* For Safari 5.1 to 6.0 */
+    background: -o-linear-gradient(bottom, $home-navy 40%, $white 40%); /* For Opera 11.1 to 12.0 */
+    background: -moz-linear-gradient(bottom, $home-navy 40%, $white 40%); /* For Firefox 3.6 to 15 */
+    background: linear-gradient(to bottom, $home-navy 40%, $white 40%); /* Standard syntax */
+    padding-bottom: 0;
+    color: $white;
+
+    .row {
+      margin-left: 0;
+      margin-right: 0;
+    }
+
+    .center {
+      justify-content: center;
+    }
+
+    .pr-1-pixel {
+      padding-right: 1px;
+    }
+
+    &-bg-icon {
+      height: 100px;
+      width: auto;
+
+      @include responsive(lg, xl) {
+        padding-top: 15px;
+        height: 150px;
+      }
+    }
+
+    &-text {
+      color: white;
+      font-weight: bold;
+      font-size: 1.5rem;
+      overflow: hidden;
+    }
   }
 
-  .center {
-    justify-content: center;
-  }
-
-  .home-page__header-text {
-    color: white;
-    font-weight: bold;
-    font-size: 1.5rem;
-    overflow: hidden;
-  }
-
-  .home-page__intro-panel {
+  &__intro-panel {
     color: $black;
     font-weight: bold;
     font-size: 1.2rem;
     margin-top: 1rem;
 
+    @include responsive(sm, md) {
+      margin-left: 2rem;
+      margin-right: 2rem;
+    }
+
+    @include responsive(lg, xl) {
+      margin-left: 4rem;
+      margin-right: 4rem;
+    }
 
     .col-lg-1 {
       padding: 0;
@@ -49,7 +104,6 @@
       flex: 0 0 2.333333%;
       max-width: 2.333333%;
     }
-
 
     h4 {
       color: $black;
@@ -60,15 +114,6 @@
     h5 {
       font-weight: normal;
       font-size: 0.9rem;
-
-    }
-
-    .home-page__course-wizard-icon {
-      height: 45px;
-      width: auto;
-      margin-left: 0.5rem;
-      margin-right: 0.5rem;
-      margin-bottom: 1.5rem;
     }
 
     .search-dropdown .search-field-dropdown-button {
@@ -84,212 +129,140 @@
       outline: none;
     }
 
-
     input#institution_query-search.search-field-input {
       border: 1px solid #ced4da !important;
       width: 100%;
-      border-radius: 5px 5px 5px 5px;
+      border-radius: 5px;
       font-size: 1rem;
       color: rgb(73, 80, 87);
       height: calc(1.5em + .75rem + 2px);
       background-color: $white !important;
       padding-left: 0.7rem;
     }
-
   }
 
-  .home-page__bookmark-body {
-    background: linear-gradient(to left, #8E3B74DB, #8e3b74);
+  &__course-wizard-icon {
+    height: 45px;
+    width: auto;
+    margin: 0 0.5rem 1.5rem;
 
-    .home-page__bookmark-body-inner {
-      h4 {
-        font-size: 1rem;
-      }
+    @include responsive(lg, xl) {
+      height: 63px !important;
+      width: 100%;
+    }
+  }
 
-      .home-page__bookmark-circle {
-        font-size: 1rem;
-        background-color: #fcd835;
-        border-radius: 50%;
-        display: inline-block;
-        height: 25px;
-        width: 23px;
-        text-align: center;
-        margin: auto;
-        color: $black;
-      }
+  &__bookmark-body {
+    background: linear-gradient(to left, #8e3b74db, #8e3b74);
 
-      a.home-page__bookmark-link {
-        color: #fcd835;
-        text-decoration: underline;
-      }
+    @include responsive(2xs, xs) {
+      background: #8e3b74;
     }
 
     .pt-2andhalf {
       padding-top: 0.7rem;
     }
-  }
 
-  .pr-1-pixel {
-    padding-right: 1px;
-  }
-}
-
-
-.home-page__body {
-  overflow: auto;
-  font-family: "Nunito Sans", sans-serif;
-  background-color: #2a8384;
-  padding: 1rem;
-  padding-top: 0;
-  color: $black;
-
-  .home-page__body-panel {
-    margin-top: 2rem;
-    margin-bottom: 1rem;
-    background-color: $white;
-
-    .row {
-      margin-left: 0;
-      margin-right: 0;
-    }
-
-    .home-page__body-panel-title {
-      background-color: #d64f1d;
-      color: $white;
-      font-size: 1.2rem;
-      font-weight: bold;
-      width: 50%;
-    }
-
-    .home-page__search-button {
-      background-color: #fcd835;
-      color: black;
-      font-family: "Nunito Sans", sans-serif;
-      font-size: 1rem;
-      border: none;
-      font-weight: bold;
-    }
-
-    h4 {
-      font-size: 1.2rem;
-      font-family: "Nunito Sans", sans-serif;
-      line-height: 1.14;
-      font-weight: bold;
-    }
-
-    h5 {
-      font-size: 0.8rem;
-      font-weight: normal;
-      line-height: normal;
-      letter-spacing: normal;
-      text-align: center;
-
-    }
-
-    .section-icons {
-      height: 43px;
-      width: 100%;
-    }
-
-    .video-iframe {
-      width: 200px;
-      height: 110px;
-    }
-
-  }
-}
-
-.dash {
-  border: 0 none;
-  border-top: 2px dashed #a8a8a8;
-  background: none;
-  height: 0;
-}
-
-.course-finder__course-wizard__desktop-width {
-  width: 50%;
-}
-
-.overflow-visible {
-  overflow: visible !important;
-}
-
-@include responsive(sm, md) {
-  .home-page__header {
-    .home-page__intro-panel {
-      margin-left: 2rem;
-      margin-right: 2rem;
-    }
-  }
-  .home-page__body {
-    .home-page__body-panel {
-      margin-left: 2rem;
-      margin-right: 2rem;
-      margin-bottom: 2rem;
-
-      .section-icons {
-        height: 55px;
-        width: 100%;
+    &-inner {
+      @include responsive(2xs, xs) {
+        padding-left: 1rem;
       }
-    }
-  }
-}
 
-@include responsive(lg, xl) {
-  .home-page__header {
-    .home-page__header-bg-icon {
-      padding-top: 15px;
-      height: 150px;
-      width: auto;
-    }
+      h4 {
+        font-size: 1rem;
 
-    .home-page__intro-panel {
-
-      margin-left: 4rem;
-      margin-right: 4rem;
-    }
-
-    .home-page__course-wizard-icon {
-      height: 63px !important;
-      width: 100%;
-
-    }
-
-    .home-page__bookmark-body {
-      .home-page__bookmark-body-inner {
-        h4 {
+        @include responsive(lg, xl) {
           font-size: 1.2rem;
         }
-
-        .home-page__bookmark-circle {
-          font-size: 1.4rem;
-          background-color: #fcd835;
-          border-radius: 50%;
-          display: inline-block;
-          height: 30px;
-          width: 31px;
-          text-align: center;
-          margin: auto;
-          color: $black;
-        }
-
-        a.home-page__bookmark-link {
-          color: #fcd835;
-          text-decoration: underline;
-        }
       }
     }
   }
-  .home-page__body {
-    .home-page__body-panel {
-      margin-top: 4rem;
-      margin-bottom: 4rem;
-      margin-left: 4rem;
-      margin-right: 4rem;
+
+  &__bookmark-circle {
+    font-size: 1rem;
+    background-color: $yellow;
+    border-radius: 50%;
+    display: inline-block;
+    height: 25px;
+    width: 23px;
+    text-align: center;
+    margin: auto;
+    color: $black;
+
+    @include responsive(lg, xl) {
+      font-size: 1.4rem;
+      height: 30px;
+      width: 31px;
+    }
+  }
+
+  &__bookmark-link {
+    color: $yellow;
+    text-decoration: underline;
+  }
+
+  &__body {
+    overflow: auto;
+    font-family: "Nunito Sans", sans-serif;
+    background-color: #2a8384;
+    padding: 1rem;
+    padding-top: 0;
+    color: $black;
+
+    &-panel {
+      margin-top: 2rem;
+      margin-bottom: 1rem;
+      background-color: $white;
+
+      @include responsive(sm, md) {
+        margin-left: 2rem;
+        margin-right: 2rem;
+        margin-bottom: 2rem;
+      }
+
+      @include responsive(lg, xl) {
+        margin: 4rem;
+      }
+
+      .row {
+        margin-left: 0;
+        margin-right: 0;
+      }
+
+      h4 {
+        font-size: 1.2rem;
+        font-family: "Nunito Sans", sans-serif;
+        line-height: 1.14;
+        font-weight: bold;
+      }
+
+      h5 {
+        font-size: 0.8rem;
+        font-weight: normal;
+        line-height: normal;
+        letter-spacing: normal;
+        text-align: center;
+      }
+
+      &-title {
+        background-color: #d64f1d;
+        color: $white;
+        font-size: 1.2rem;
+        font-weight: bold;
+        width: 50%;
+      }
 
       .section-icons {
-        height: 66px;
+        height: 43px;
         width: 100%;
+
+        @include responsive(sm, md) {
+          height: 55px;
+        }
+
+        @include responsive(lg, xl) {
+          height: 66px;
+        }
       }
 
       .video-iframe {
@@ -298,11 +271,14 @@
       }
     }
   }
-  .dash-vertical-left {
-    border-left: 2px dashed #a8a8a8;
-  }
-  .dash-vertical-right {
-    border-right: 2px dashed #a8a8a8;
+
+  &__search-button {
+    background-color: $yellow;
+    color: black;
+    font-family: "Nunito Sans", sans-serif;
+    font-size: 1rem;
+    border: none;
+    font-weight: bold;
   }
 }
 
@@ -326,50 +302,47 @@
 
       margin-bottom: 7px;
       display: block;
-
       color: $helper-grey;
     }
 
-    &-input {
+    &-input input {
+      @include desktop-body-font-mixin();
 
-      input {
-        @include desktop-body-font-mixin();
-
-        width: 100%;
-        height: 40px;
-        box-sizing: border-box;
-
-        border: 1px solid $ux-grey-3;
-        border-radius: 5px;
-        background: $background-grey;
-        line-height: 1.5;
-
-        padding-left: 10px;
-        padding-right: 10px;
-      }
+      width: 100%;
+      height: 40px;
+      box-sizing: border-box;
+      border: 1px solid $ux-grey-3;
+      border-radius: 5px;
+      background: $background-grey;
+      line-height: 1.5;
+      padding-left: 10px;
+      padding-right: 10px;
     }
 
     &-text {
       @include mobile-body-font-mixin();
+
       margin: 10px 0;
       color: $ux-grey-3;
       line-height: 1.5;
     }
   }
 
-}
-
-@include responsive(md, lg, xl) {
-  .course_search {
-    &__search {
+  &__search {
+    @include responsive(md, lg, xl) {
       margin-top: 35px;
+    }
 
-      .search-landing-page__nav-card-button {
+    .search-landing-page__nav-card-button {
+      @include responsive(md, lg, xl) {
         margin-top: 0;
       }
+    }
 
-      &-text {
+    &-text {
+      @include responsive(md, lg, xl) {
         @include xs-heading-mixin();
+
         color: $ux-grey-3;
         line-height: 1.5;
       }
@@ -377,35 +350,27 @@
   }
 }
 
-
-#home-page__intro-panel, .course_comparison-search, .home-page__header-text, .home-page__body-panel, .home-page__bookmark-body-inner {
+#home-page__intro-panel,
+.course_comparison-search,
+.home-page__header-text,
+.home-page__body-panel,
+.home-page__bookmark-body-inner {
   margin-left: auto !important;
   margin-right: auto !important;
+
   @include responsive(sm) {
     width: 540px !important;
   }
+
   @include responsive(md) {
     width: 720px !important;
   }
+
   @include responsive(lg) {
     width: 960px !important;
   }
+
   @include responsive(xl) {
     width: 1140px !important;
-  }
-}
-
-@include responsive(2xs, xs) {
-  .home-page__header .home-page__bookmark-body {
-    background: #8e3b74;
-  }
-  .home-page__bookmark-body-inner {
-    padding-left: 1rem;
-  }
-}
-
-@include responsive(2xs, xs, sm, md) {
-  .course-finder__course-wizard__mobile-width {
-    width: 85% !important;
   }
 }
