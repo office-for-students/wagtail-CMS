@@ -1,6 +1,12 @@
 @import 'fonts';
 @import 'variables';
 
+$bookmark-container-widths: (
+        sm: 540px,
+        md: 720px,
+        lg: 960px,
+        xl: 1140px
+);
 
 .bookmark {
   padding: 35px 30px 55px;
@@ -8,16 +14,16 @@
   &-header {
     width: 231px;
     color: #5d5d5d;
-    font-family: "Nunito Sans", sans-serif;
+    font-family: $nunito;
     font-size: 32px;
     font-weight: 600;
   }
 
   &-text {
-    font-family: "Nunito Sans", sans-serif;
+    font-family: $nunito;
     font-size: 1.25rem;
     display: inline;
-    margin-bottom: 6.5px
+    margin-bottom: 6.5px;
   }
 
   &-compare-button {
@@ -28,11 +34,20 @@
     border-radius: 20px;
     background-color: #e2e2e2;
     color: #595959;
-    font-family: "Nunito Sans", sans-serif;
+    font-family: $nunito;
     font-size: 1rem;
     font-weight: bold;
   }
 
+  &-check {
+    margin-right: 15px;
+    margin-bottom: auto;
+    margin-top: 40px;
+
+    @include responsive(sm, md, lg, xl) {
+      margin-right: 95px;
+    }
+  }
 
   &__overview {
     padding: 30px 50px;
@@ -44,8 +59,6 @@
     @include m-heading--bold-mixin();
 
     margin: 0 0 15px;
-
-
     color: $gradient-light-green;
   }
 
@@ -53,8 +66,13 @@
     @include xs-heading-mixin();
 
     margin: 0;
-
     color: $ux-grey-3;
+
+    @include responsive(md, lg, xl) {
+      @include s-heading-mixin();
+
+      color: $ux-grey-3;
+    }
   }
 
   &__nav-box {
@@ -68,12 +86,14 @@
         @include small-font-mixin();
 
         margin: 10px 0 0;
+
+        @include responsive(md, lg, xl) {
+          @include desktop-body-font-mixin();
+        }
       }
 
-      &:first-child {
-        p {
-          margin-top: 0;
-        }
+      &:first-child p {
+        margin-top: 0;
       }
     }
 
@@ -91,6 +111,10 @@
     padding: 100px 30px 0;
     text-align: center;
 
+    @include responsive(md, lg, xl) {
+      @include desktop-body-font-mixin();
+    }
+
     &-example {
       margin-top: 45px;
       padding-bottom: 70px;
@@ -101,9 +125,7 @@
 
       .down-arrow {
         display: block;
-        margin-left: auto;
-        margin-right: auto;
-        margin-bottom: 18px;
+        margin: 0 auto 18px;
         padding-top: 18px;
       }
     }
@@ -127,6 +149,14 @@
     width: 100%;
     background-color: $divider-grey;
 
+    &-count {
+      @include responsive(md, lg, xl) {
+        @include l-heading--bold-mixin();
+
+        color: $gradient-light-green;
+      }
+    }
+
     &-name {
       @include desktop-body-font--bold-mixin();
 
@@ -140,13 +170,10 @@
       @include mobile-body-font-mixin();
 
       margin: 0;
-
       line-height: 1.5;
     }
 
     &-remove {
-
-
       @include small-font-mixin();
 
       margin-top: 15px;
@@ -162,125 +189,56 @@
       }
     }
   }
-}
 
-@include responsive(md, lg, xl) {
-  .bookmark {
-    &__course {
+  &.discover-uni-container {
+    @include responsive(2xs, xs) {
+      margin-left: auto !important;
+      margin-right: auto !important;
+    }
 
-      &-count {
-        @include l-heading--bold-mixin();
-
-        color: $gradient-light-green;
+    @each $size, $width in $bookmark-container-widths {
+      @include responsive($size) {
+        width: $width !important;
+        margin-left: auto !important;
+        margin-right: auto !important;
       }
-    }
-
-    &__lead {
-      @include s-heading-mixin();
-
-      color: $ux-grey-3;
-    }
-
-    &__nav-box {
-      .rich-text {
-        p {
-          @include desktop-body-font-mixin();
-        }
-      }
-    }
-
-    &__none-selected {
-      @include desktop-body-font-mixin();
     }
   }
-}
-
-.bookmark-check {
-  margin-right: 15px;
-  margin-bottom: auto;
-  margin-top: 40px;
 }
 
 input[type=checkbox] {
   display: none;
-}
 
-input[type=checkbox] + label:focus-visible {
-  outline-offset: 1px;
-}
+  & + label {
+    display: inline-block;
+    padding: 0;
+    background: url("/static/assets/empty_check.png") no-repeat;
+    height: 30px;
+    width: 30px;
+    background-size: 100%;
+    margin-bottom: auto;
+    margin-top: 35px;
+    margin-right: 63px;
 
-input[type=checkbox] + label {
-  display: inline-block;
-  padding: 0 0 0 0;
-  background: url("/static/assets/empty_check.png") no-repeat;
-  height: 30px;
-  width: 30px;;
-  background-size: 100%;
-  margin-bottom: auto;
-  margin-top: 35px;
-  margin-right: 63px;
-}
+    &:focus-visible {
+      outline-offset: 1px;
+    }
 
-input[type=checkbox]:checked + label {
-  background: url("/static/assets/checked.png") no-repeat;
-  padding: 0 0 0 0;
-  height: 30px;
-  width: 30px;
-  display: inline-block;
-  background-size: 100%;
-  margin-bottom: auto;
-  margin-top: 35px;
-  margin-right: 63px;
-}
+    @include responsive(2xs, xs) {
+      margin-right: 10px;
+    }
+  }
 
-@include responsive(sm, md, lg, xl) {
-  .bookmark-check {
-    margin-right: 95px;
+  &:checked + label {
+    background: url("/static/assets/checked.png") no-repeat;
+    background-size: 100%;
+    padding: 0;
+
+    @include responsive(2xs, xs) {
+      margin-right: 10px;
+    }
   }
 }
-
-@include responsive(2xs, xs) {
-  div.bookmark.discover-uni-container {
-    margin-left: auto !important;
-    margin-right: auto !important;
-  }
-  input[type=checkbox] + label, input[type=checkbox]:checked + label {
-    margin-right: 10px;
-  }
-}
-
-@include responsive(sm) {
-  div.bookmark.discover-uni-container {
-    width: 540px !important;
-    margin-left: auto !important;
-    margin-right: auto !important;
-  }
-}
-
-@include responsive(md) {
-  div.bookmark.discover-uni-container {
-    width: 720px !important;
-    margin-left: auto !important;
-    margin-right: auto !important;
-  }
-}
-
-@include responsive(lg) {
-  div.bookmark.discover-uni-container {
-    width: 960px !important;
-    margin-left: auto !important;
-    margin-right: auto !important;
-  }
-}
-
-@include responsive(xl) {
-  div.bookmark.discover-uni-container {
-    width: 1140px !important;
-    margin-left: auto !important;
-    margin-right: auto !important;
-  }
-}
-
 
 .enabled {
   background-image: linear-gradient(283deg, #308282, #4ea27d);
@@ -291,9 +249,10 @@ input[type=checkbox]:checked + label {
   color: red;
 }
 
-
-.course-detail__compare-btn, .course-detail__bookmark-compare-btn {
+.course-detail__compare-btn,
+.course-detail__bookmark-compare-btn {
   @include small-font--bold-mixin();
+
   padding: 7px 23px;
   border: 2.5px solid $blue2;
   color: black !important;
