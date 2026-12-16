@@ -11,12 +11,6 @@
   color: #0B3588;
 }
 
-.not_enough {
-  position: absolute;
-  right: 50px;
-  bottom: 15px;
-}
-
 .compare_courses_btn {
   @include blue-gradient-background-mixin;
   box-shadow: 6px 5px 15px rgba(0, 0, 0, .1);
@@ -24,7 +18,7 @@
   line-height: 1.5;
   color: $white;
   border: 2px solid transparent;
-  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-family: $jakarta;
   //width: 180px;
   //height: 40px;
   position: relative;
@@ -46,7 +40,14 @@
     display: inline-block;
     vertical-align: middle;
     position: relative;
-    padding: 5px 0 5px 0;
+    padding: 5px 0;
+  }
+
+  @include responsive(sm, md, lg, xl) {
+    position: absolute;
+    top: 25%;
+    right: 50px;
+    float: left;
   }
 }
 
@@ -57,13 +58,13 @@
 }
 
 .compare-text {
-  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-family: $jakarta;
 
   &-header {
     width: 180px;
     font-size: 1.25rem !important;
     font-weight: bold !important;
-    margin: 10px 0 20px 0;
+    margin: 10px 0 20px;
   }
 
   &-content {
@@ -72,6 +73,10 @@
     font-size: 1rem;
     font-weight: normal;
     min-width: 211px;
+
+    @include responsive(md) {
+      margin: 10px 0 8px;
+    }
   }
 
   &-highlight {
@@ -93,6 +98,10 @@
   &__left_container {
     max-width: 100%;
     text-align: left;
+
+    @include responsive(sm, md, lg, xl) {
+      max-width: 50%;
+    }
   }
 
   &__wrapper {
@@ -101,14 +110,32 @@
     padding: 29px 31px;
     position: relative;
     text-align: left;
+    margin-left: auto !important;
+    margin-right: auto !important;
 
     p {
       margin: 5px;
+
+      &.not_enough {
+        text-align: right;
+      }
 
       .blue-link {
         color: #0B3588;
         text-decoration: underline;
       }
+    }
+
+    @include responsive(sm, md, lg, xl) {
+      text-align: center;
+    }
+
+    @include responsive(md) {
+      width: 720px !important;
+    }
+
+    @include responsive(xl) {
+      width: 1140px !important;
     }
   }
 
@@ -126,10 +153,8 @@
     }
   }
 
-  &__count {
-    .count {
-      color: black;
-    }
+  &__count .count {
+    color: black;
   }
 
   &-saved_courses_link {
@@ -139,7 +164,11 @@
     text-decoration: underline;
   }
 
-  &__add, &__remove, &__too-many, &__not-enough, &__enough {
+  &__add,
+  &__remove,
+  &__too-many,
+  &__not-enough,
+  &__enough {
     display: none;
   }
 
@@ -147,13 +176,10 @@
     color: $blue2;
   }
 
-  &__remove {
-    &-link {
-      text-transform: lowercase;
-    }
+  &__remove-link {
+    text-transform: lowercase;
   }
 }
-
 
 #sticky_nav_course_detail {
   z-index: 10;
@@ -164,26 +190,30 @@
     font-weight: 600;
     text-align: center;
     color: $white !important;
-  }
 
-  .nav-item.nav-link.scrollto.active {
-    // text-decoration: underline!important;
-    font-weight: 600;
-    color: #FCD833 !important;
+    &.active {
+      font-weight: 600;
+      color: #FCD833 !important;
+    }
   }
 
   .navbar-toggler .navbar-dark {
     border: none !important;
   }
 
-
   .navbar .collapse {
     visibility: hidden;
     display: block;
-  }
 
-  .navbar .collapse.show {
-    visibility: visible;
+    &.show {
+      visibility: visible;
+    }
+
+    @include responsive(md, lg, xl) {
+      .navbar-nav .nav-item {
+        visibility: visible;
+      }
+    }
   }
 
   .dropdown-menu {
@@ -191,12 +221,8 @@
     width: 90vw;
     border: none;
   }
-}
 
-/* for small screens */
-@include responsive(2xs, xs, sm) {
-  #sticky_nav_course_detail {
-
+  @include responsive(2xs, xs, sm) {
     .navbar-nav .nav-link.active {
       visibility: visible;
     }
@@ -210,97 +236,54 @@
       display: none;
     }
   }
-  .compare-popup__wrapper {
-    margin-left: auto !important;
-    margin-right: auto !important;
-  }
 }
 
-@include responsive(sm, md, lg, xl) {
-  .compare_courses_btn {
-    position: absolute;
-    top: 25%;
-    right: 50px;
-    float: left;
-  }
-  .compare-popup {
-    &__wrapper {
-      text-align: center;
-      margin-left: auto !important;
-      margin-right: auto !important;
-    }
-
-    &-saved_courses_link {
-      display: block;
-      margin-top: 8px;
-    }
-  }
-
-  .compare-popup__left_container {
-    max-width: 50%;
-  }
-
-}
-
-/* for larger screens */
-@include responsive(md, lg, xl) {
-  #sticky_nav_course_detail {
-    .navbar .collapse .navbar-nav .nav-item {
-      visibility: visible;
-    }
-  }
-  .compare-courses-box {
+.compare-courses-box {
+  @include responsive(md, lg, xl) {
     width: 48%;
     height: 156px;
     margin: 16px 0 48px auto;
     position: relative;
   }
-}
 
-@include responsive(md) {
-
-  .compare-courses-box {
+  @include responsive(md) {
     display: flex;
     flex-direction: column;
     height: 287px;
     width: 287px;
-    margin-left: 40px
-  }
-  .compare-courses-block {
-    display: block;
-  }
-  .compare-courses-img-block {
-    margin-left: auto;
-    padding-right: 13px;
-  }
-  .compare-courses-img {
-    height: 78px;
-  }
-  .compare-text {
-    &-content {
-      margin: 10px 0 8px;
-    }
-  }
-  .intro-position {
-    margin-left: 20px;
-  }
-  .compare-popup__wrapper {
-    width: 720px !important;
-    margin-left: auto !important;
-    margin-right: auto !important;
+    margin-left: 40px;
   }
 }
 
-@include responsive(xl) {
-  .compare-courses-img-block {
+.compare-courses-block {
+  @include responsive(md) {
+    display: block;
+  }
+}
+
+.compare-courses-img-block {
+  @include responsive(md) {
+    margin-left: auto;
+    padding-right: 13px;
+  }
+
+  @include responsive(xl) {
     margin-left: auto;
   }
-  .intro-position {
-    margin-left: -16px;
+}
+
+.compare-courses-img {
+  @include responsive(md) {
+    height: 78px;
   }
-  .compare-popup__wrapper {
-    width: 1140px !important;
-    margin-left: auto !important;
-    margin-right: auto !important;
+}
+
+.intro-position {
+  @include responsive(md) {
+    margin-left: 20px;
+  }
+
+  @include responsive(xl) {
+    margin-left: -16px;
   }
 }
