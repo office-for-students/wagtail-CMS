@@ -2,7 +2,7 @@
 {% load static wagtailcore_tags sass_tags discover_uni_tags %}
 
 {% block extra_css %}
-    <link href="{% sass_src 'scss/content.scss' %}?{% code_version %}" rel="stylesheet" type="text/css" >
+    <link href="{% sass_src 'scss/content/content.scss' %}?{% code_version %}" rel="stylesheet" type="text/css">
 {% endblock extra_css %}
 {% block content %}
     <div class="content-page section-page">
@@ -19,16 +19,16 @@
                 {% endif %}
             </div>
 
-            {% if page.related_links_title or page.related_links  %}
+            {% if page.related_links_title or page.related_links %}
                 <div class="additional-links">
-                    {% if page.related_links_title  %}
+                    {% if page.related_links_title %}
                         <h2 class="additional-links__header">{{ page.related_links_title }}</h2>
                     {% endif %}
 
                     <div class="additional-links__link-list">
                         {% for block in page.related_links %}
                             <div class="additional-links__link-wrapper">
-                                {{block}}
+                                {{ block }}
                             </div>
                         {% endfor %}
                     </div>
@@ -38,9 +38,9 @@
             <div class="section-page__accordions">
                 {% for block in page.subsections %}
                     <div id="{% title_to_id block.value.subsection_title %}" class="section-page__accordion">
-                        <div id="section-page__accordion-header-{{forloop.counter}}"
+                        <div id="section-page__accordion-header-{{ forloop.counter }}"
                              tabindex="0" role="button" class="section-page__accordion-header"
-                             aria-controls="section-page__accordion-body-{{forloop.counter}}"
+                             aria-controls="section-page__accordion-body-{{ forloop.counter }}"
                              aria-label="Show {{ block.value.subsection_title }} content" aria-expanded="false">
                             <h2 class="section-page__accordion-title">{{ block.value.subsection_title }}</h2>
 
@@ -53,10 +53,11 @@
                             </div>
                         </div>
 
-                        <div id="section-page__accordion-body-{{forloop.counter}}" class="section-page__accordion-body"
-                                aria-labelledby="section-page__accordion-header-{{forloop.counter}}">
+                        <div id="section-page__accordion-body-{{ forloop.counter }}"
+                             class="section-page__accordion-body"
+                             aria-labelledby="section-page__accordion-header-{{ forloop.counter }}">
                             <div class="section-page__accordion-body-content">
-                                {{block.value.subsection_content}}
+                                {{ block.value.subsection_content }}
                             </div>
                         </div>
                     </div>
@@ -65,14 +66,14 @@
 
 
 
-            {% if page.lateral_links_title or page.lateral_links  %}
+            {% if page.lateral_links_title or page.lateral_links %}
                 <div class="additional-links">
                     <h2 class="additional-links__header">{{ page.lateral_link_title }}</h2>
 
                     <div class="additional-links__link-list">
                         {% for block in page.lateral_links %}
                             <div class="additional-links__link-wrapper">
-                                <div class="additional-links__link">{{block}}</div>
+                                <div class="additional-links__link">{{ block }}</div>
                             </div>
                         {% endfor %}
                     </div>
