@@ -7,6 +7,13 @@ STORAGES = {
     "staticfiles": {
         "BACKEND": "django.contrib.staticfiles.storage.StaticFilesStorage",
     },
+    "azure_subjects": {
+        "BACKEND": "django.core.files.storage.FileSystemStorage",
+        "OPTIONS": {
+            "location": f"{BASE_DIR}/.local",
+            "base_url": "/local-files",
+        },
+    },
 }
 
 # NOTE: this SECRET_KEY is ONLY used in testing, NOT used in production

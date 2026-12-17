@@ -1,0 +1,25 @@
+<div class="subject-directory__main">
+    <div class="d-flex align-items-baseline justify-content-between">
+        <h1>{{ subject_title }} courses</h1>
+        <b>Updated {{ last_updated }}</b>
+    </div>
+
+    {% include "subject_dir/smart_search.html" %}
+
+    <p class="courses-count">
+        <span id="course-results-count">{{ courses|length }}</span> {{ subject_title }} courses
+    </p>
+
+    <hr>
+    <div id="course-listings">
+        {% for course in courses %}
+            {% include "subject_dir/course_listing.html" with course=course %}
+        {% endfor %}
+    </div>
+
+    <div id="page-buttons-container" class="hidden flex-row justify-content-center align-items-center">
+        <button id="prev">Previous</button>
+        <p id="current-page"></p>
+        <button id="next">Next</button>
+    </div>
+</div>

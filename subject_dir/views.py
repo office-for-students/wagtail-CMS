@@ -1,0 +1,150 @@
+import json
+import logging
+import pprint
+from datetime import datetime
+
+from django.shortcuts import render
+from django.urls import reverse
+from django.utils.formats import date_format
+from pydantic import ValidationError
+
+from CMS.enums import enums
+from CMS.settings.base import BASE_URL
+from core.models import NonWagtailPage
+from subject_dir.models import (
+    SubjectDirCourse,
+    SubjectDirCourseMin,
+    SubjectDirResponse,
+)
+from subject_dir.storage import get_subjects_from_storage
+
+
+def subject_directory(
+    request,
+    subject_code: str,
+    language: str = enums.languages.ENGLISH,
+):
+    """View for subject directory for a given subject code"""
+
+    subjects_data = get_subjects_from_storage()
+    subject_title_map = build_level_1_subject_title_map(subjects_data)
+    pprint.pprint(subject_title_map)
+    subject_title = subject_title_map[subject_code][language]
+
+    response = get_response_for_subject_code(subject_code)
+
+    page = NonWagtailPage()
+    page.language = language
+    page.search_description = (f"View a list of all university courses in "
+                               f"{subject_title} on DiscoverUni using official UK data")
+
+    courses = build_subject_directory_courses(
+        response.data,
+        response.keys,
+        language,
+    )
+    last_updated = response.lastUpdated
+    last_updated_date = datetime.strptime(last_updated, "%Y%m%d%H%M%S")
+    last_updated_text = date_format(last_updated_date, "jS F Y")
+
+    context = {
+        "subject_title": subject_title,
+        "last_updated": last_updated_text,
+        "courses": courses,
+        "lang": language,
+        "page": page,
+    }
+    return render(request, "subject_dir/subject_directory_base.html", context=context)
+
+
+def get_response_for_subject_code(subject_code: str) -> SubjectDirResponse:
+    """Calls subject API for a response of all courses for the given subject"""
+    # Temporary test response
+    with open(".local/subject_dir_response.temp.json", "r") as file:
+        content = json.load(file)
+
+    try:
+        return SubjectDirResponse.model_validate(content)
+    except ValidationError as e:
+        # The upstream API changed or returned something unexpected
+        logging.error(f"Badly formed subject directory response: {str(e)}")
+        raise
+
+
+def build_subject_directory_courses(
+    course_data: list[SubjectDirCourseMin],
+    keys_map: dict[str, str],
+    lang: enums.languages,
+) -> list[SubjectDirCourse]:
+    """Generates a list of courses given a response from the subject directory API
+    and a language"""
+    courses: list[SubjectDirCourse] = []
+
+    for data in course_data:
+        key_identifier = keys_map["identifier_c"]
+        key_title = keys_map[f"title_{lang}"]
+        key_title_english = keys_map["title_en"]
+        key_institution = keys_map[f"institution_name_{lang}"]
+        key_institution_english = keys_map["institution_name_en"]
+        key_length = keys_map["length_of_course"]
+
+        identifier = getattr(data, key_identifier)
+        title = getattr(data, key_title)
+        institution = getattr(data, key_institution)
+        length = getattr(data, key_length)
+        institution_id, course_id, mode = identifier.split("/")
+
+        # Get English parameters if there is no Welsh, as a fallback
+        if title is None:
+            title = getattr(data, key_title_english)
+        if institution is None:
+            institution = getattr(data, key_institution_english)
+
+        url = build_du_link_for_course(
+            institution_id=institution_id,
+            course_id=course_id,
+            kis_mode=mode,
+            lang=lang,
+        )
+
+        course = {
+            "title": title,
+            "institution": institution,
+            "length": length,
+            "mode": mode,
+            "url": url,
+        }
+        valid_course = SubjectDirCourse.model_validate(course)
+        courses.append(valid_course)
+
+    return courses
+
+
+def build_du_link_for_course(
+    institution_id: str,
+    course_id: str,
+    kis_mode: str,
+    lang: enums.languages,
+) -> str:
+    """Builds a DU link from a course identifier"""
+    lang_url = "/cy" if lang == enums.languages.WELSH else ""
+    course_details_path = reverse(
+        viewname="courses_detail",
+        kwargs={
+            "institution_id": institution_id,
+            "course_id": course_id,
+            "kis_mode": kis_mode,
+        },
+    )
+    return f"{BASE_URL}{lang_url}{course_details_path}"
+
+
+def build_level_1_subject_title_map(subjects_data: list[dict[str, str]]):
+    return {
+        subject["code"]: {
+            "en": subject["english_label"],
+            "cy": subject["welsh_label"],
+        }
+        for subject in subjects_data
+        if subject["level"] == "1"
+    }

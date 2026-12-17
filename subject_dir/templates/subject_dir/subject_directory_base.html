@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% load static discover_uni_tags sass_tags %}
+
+{% block title %}
+    {{ subject_title }} {% get_translation key='course' language=lang %} |
+    {% get_translation key='discover_uni' language=lang %}
+{% endblock %}
+
+{% block extra_css %}
+    <link href="{% sass_src 'scss/subject_directory.scss' %}?{% code_version %}" rel="stylesheet" type="text/css">
+{% endblock extra_css %}
+
+{% block extra_js %}
+    <script type="text/javascript" src="{% static 'js/subject_directory.js' %}"></script>
+{% endblock %}
+
+{% block content %}
+    {% include "subject_dir/subject_directory.html" %}
+{% endblock content %}
