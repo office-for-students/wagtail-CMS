@@ -6,13 +6,13 @@
 
   &__overview {
     @include desktop-body-font-mixin();
+    @include rounded-corners();
 
     display: flex;
     flex-direction: row;
     align-items: center;
     text-align: center;
     border: solid 1px $royal-blue;
-    border-radius: 8px;
 
     @include responsive(md, lg, xl) {
       // padding: 1rem;
@@ -162,11 +162,11 @@
     }
 
     #{$block}__data-group {
+      @include rounded-corners();
       margin-top: 24px;
       margin-bottom: 5px;
       background-color: $box-background;
       padding: 10px;
-      border-radius: 8px;
 
       @include responsive(md, lg, xl) {
         margin-top: 20px;
@@ -197,6 +197,7 @@
       }
 
       #{$block}__title-box {
+        @include rounded-corners();
         background-color: $white;
         color: $royal-blue;
         flex-direction: column;
@@ -204,7 +205,6 @@
         display: flex;
         justify-content: center;
         align-items: center;
-        border-radius: 8px;
         margin: 8px;
         padding: 16px 0;
         width: 95%;
@@ -271,11 +271,10 @@
         }
 
         #{$block}__chart-wrapper {
+          @include rounded-corners();
           width: 100%;
           background-color: $white;
           margin: 8px 8px 10px 8px;
-          //padding: 16px;
-          border-radius: 8px;
 
           @include responsive(md, lg, xl) {
             margin: 8px;
@@ -393,8 +392,8 @@
 
   .student-satisfaction__chart-wrapper.hero-wrapper {
     @include responsive(md, lg, xl) {
+      @include rounded-corners();
       background-color: $white;
-      border-radius: 8px;
       padding: 16px 16px 25px 16px;
       margin: 8px 0;
       height: 350px;

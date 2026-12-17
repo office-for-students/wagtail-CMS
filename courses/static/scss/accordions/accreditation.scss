@@ -3,8 +3,8 @@
 
 .accreditation {
   &__info {
+    @include rounded-corners();
     background-color: $box-background;
-    border-radius: 8px;
   }
 
   &__overview {

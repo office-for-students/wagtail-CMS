@@ -58,8 +58,8 @@
   }
 
   &__qualification-charts {
+    @include rounded-corners();
     background-color: $box-background;
-    border-radius: 8px;
 
     .one-year__heading {
       @include s-heading-mixin();
@@ -111,8 +111,8 @@
   }
 
   &__overview {
+    @include rounded-corners();
     border: solid 1px $royal-blue;
-    border-radius: 8px;
     color: $brownish-grey;
     font-size: $small-font-size;
 
