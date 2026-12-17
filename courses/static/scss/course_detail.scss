@@ -189,10 +189,9 @@
     color: $gradient-light-green;
     border: none;
     background-color: transparent;
-    position: absolute;
-    top: 199px;
     z-index: 999;
-    left: 7%;
+    position: relative;
+    left: -38px;
 
     #course-detail__nav-control-back {
       visibility: visible;
