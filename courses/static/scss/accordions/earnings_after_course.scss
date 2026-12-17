@@ -7,8 +7,8 @@
   }
 
   &_block {
+    @include rounded-corners();
     background-color: $box-background;
-    border-radius: 8px;
     color: $black;
     font-family: $nunito;
 
@@ -30,12 +30,12 @@
 
     .earnings-after-course_section-block {
       .earnings-after-course-stat {
+        @include rounded-corners();
         background-color: $white;
         border-width: 3px;
         border-style: solid none none none;
         border-color: transparent;
         height: 85% !important;
-        border-radius: 8px;
         padding: 16px;
       }
 

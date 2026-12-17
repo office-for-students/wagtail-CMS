@@ -4,10 +4,10 @@
 .entry-information {
   &__overview {
     @include desktop-body-font-mixin();
+    @include rounded-corners();
 
     text-align: left;
     border: solid 1px $royal-blue;
-    border-radius: 8px;
 
     p {
       @include responsive(md, lg, xl) {
@@ -119,8 +119,8 @@
     .entry-information__qualification-charts,
     .entry-information__tariff-charts,
     .entry-information__ucas-points {
+      @include rounded-corners();
       background-color: $box-background;
-      border-radius: 8px;
 
       p {
         font-size: 1.125rem;

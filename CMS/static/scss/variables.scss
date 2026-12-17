@@ -154,6 +154,11 @@ $small-line-height: 1.5;
   color: $white;
 }
 
+@mixin rounded-corners() {
+  border-radius: 12px;
+  corner-shape: squircle;
+}
+
 $teal: #002162;
 $teal2: #276081;
 $grey-hover: #F4F8F8;

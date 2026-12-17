@@ -63,19 +63,19 @@
 
   &__bookmark-compare-btn {
     @include small-font--bold-mixin();
+    @include rounded-corners();
     padding: 5px 10px;
     border: 2.5px solid $blue3;
     color: black !important;
-    border-radius: 8px;
     cursor: pointer;
     background: white;
 
     &-white {
       @include small-font--bold-mixin();
+      @include rounded-corners();
       padding: 5px 10px;
       border: 1.5px solid $blue2;
       color: $blue2;
-      border-radius: 16px;
       cursor: pointer;
       background-color: $white;
     }
@@ -92,8 +92,8 @@
 
     @include responsive(md, lg) {
       @include small-font--bold-mixin();
+      @include rounded-corners();
       padding: 7px 23px;
-      border-radius: 8px;
       color: #fdfafa;
       background-color: transparent;
     }
@@ -129,8 +129,8 @@
   }
 
   .info-box {
+    @include rounded-corners();
     border: solid 1px $royal-blue;
-    border-radius: 8px;
 
     &__heading {
       font-size: 1.875rem;
@@ -189,12 +189,10 @@
     color: $gradient-light-green;
     border: none;
     background-color: transparent;
-    //position: absolute; change back to this once leo banner is gone
-    //top: 199px; change back to this once leo banner is gone
+    position: absolute;
+    top: 199px;
     z-index: 999;
-    //left:7%; change back to this once leo banner is gone
-    position: relative; //remove when leo banner is gone
-    left: -38px; //remove when leo banner is gone
+    left: 7%;
 
     #course-detail__nav-control-back {
       visibility: visible;
@@ -203,7 +201,6 @@
       margin-left: auto;
       font-family: $nunito;
       font-size: 1rem;
-      //color: white; change back to this once leo banner is gone
       color: black;
       font-weight: normal;
     }
@@ -286,11 +283,11 @@
   }
 
   &__overview-item {
+    @include rounded-corners();
     flex-direction: column;
     justify-content: center;
     align-items: center;
     background-color: $white;
-    border-radius: 10px;
 
     &-heading {
       font-family: $nunito;
@@ -355,11 +352,11 @@
     }
 
     .box {
+      @include rounded-corners();
       display: flex;
       flex-direction: column;
       justify-content: center;
       background-color: white;
-      border-radius: 8px;
       padding: 16px;
       width: 350px;
       height: 279px;
@@ -508,6 +505,7 @@
     outline-color: #EDF0F6;
 
     &-heading {
+      @include rounded-corners();
       display: block;
       width: 100%;
       padding: 0;
@@ -515,7 +513,6 @@
       border: 0;
       background-color: $royal-blue;
       cursor: pointer;
-      border-radius: 8px;
 
       h2 {
         @include xs-heading-mixin();
@@ -532,8 +529,8 @@
         transition: all 0.25s ease;
 
         &:hover {
+          @include rounded-corners();
           border: 3px solid $blue4;
-          border-radius: 8px;
         }
 
         #{$block}__icon {
@@ -549,10 +546,10 @@
   }
 
   &__uni-site-links {
+    @include rounded-corners();
     padding: 30px 22px 20px 25px;
     margin-bottom: 30px;
     background-color: $box-background;
-    border-radius: 8px;
     border: none;
 
     @include responsive(md, lg, xl) {
@@ -570,7 +567,7 @@
     }
 
     &-blocks {
-      border-radius: 8px;
+      @include rounded-corners();
       background-color: white;
 
       @include responsive(md, lg, xl) {
@@ -586,8 +583,8 @@
       padding: 0 16px;
 
       @include responsive(md, lg) {
+        @include rounded-corners();
         padding: 16px 16px 32px;
-        border-radius: 8px;
       }
 
       @include responsive(xl) {
@@ -645,13 +642,13 @@
   &__other-courses-link {
     @include mobile-body-font-mixin();
     @include green-gradient-background-mixin();
+    @include rounded-corners();
 
     display: flex;
     justify-content: center;
     align-items: center;
     padding: 27px 35px;
     margin-bottom: 15px;
-    border-radius: 5px;
     text-decoration: none;
 
     @include responsive(xl) {
@@ -678,6 +675,7 @@
   }
 
   .chart-label-explanation {
+    @include rounded-corners();
     display: none;
     position: absolute;
     left: 0;
@@ -686,7 +684,6 @@
     width: 100%;
     background-color: $white;
     border: 1px solid #D7D7D7;
-    border-radius: 10px;
     box-shadow: 6px 5px 30px rgba(0, 0, 0, 0.28);
 
     @include responsive(xl) {

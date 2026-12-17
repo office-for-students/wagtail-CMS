@@ -4,8 +4,8 @@
 .employment-after-course {
   &__block,
   &_occupation-block {
+    @include rounded-corners();
     background-color: $box-background;
-    border-radius: 8px;
     color: $black;
 
     .employment-after-course_explanation-text .rich-text,
@@ -36,11 +36,11 @@
 
     .employment-after-course_occupation-statistics {
       .employment-after-course_occupation-stat {
+        @include rounded-corners();
         background-color: $white;
         border-width: 3px;
         border-style: solid none none none;
         border-color: transparent;
-        border-radius: 8px;
 
         h2 {
           color: $black;
@@ -158,9 +158,9 @@
 
   &__data-point-overview {
     @include desktop-body-font-mixin();
+    @include rounded-corners();
 
     border: solid 1px $royal-blue;
-    border-radius: 8px;
     font-family: $jakarta;
 
     p {
@@ -221,6 +221,6 @@
 }
 
 .bar-background {
+  @include rounded-corners();
   background-color: $white;
-  border-radius: 8px;
 }

@@ -28,8 +28,8 @@
 }
 
 .white-background {
+  @include rounded-corners();
   background-color: $white;
-  border-radius: 8px;
 }
 
 .perception-box {
