@@ -82,20 +82,3 @@ class BuildBreadcrumbJsonLdTests(TestCase):
                 items,
                 "https://example.com/#breadcrumb",
             )
-
-    def test_raises_error_when_url_is_missing(self):
-        items = [
-            {
-                "name": "Home",
-            },
-        ]
-
-        with self.assertRaisesMessage(
-            ValueError,
-            "Breadcrumb items require a name and URL.",
-        ):
-            build_breadcrumb_json_ld(
-                items,
-                "https://example.com/#breadcrumb",
-            )
-

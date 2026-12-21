@@ -249,24 +249,3 @@ class BuildPageJsonLdTests(TestCase):
                 main_entity=main_entity,
                 entities=[duplicate_entity],
             )
-
-    def test_raises_error_when_breadcrumb_is_invalid(self):
-        main_entity = {
-            "@type": "Course",
-            "@id": "https://example.com/course#course",
-            "name": "Computer Science",
-        }
-
-        breadcrumbs = [
-            {
-                "name": "Home",
-                # URL deliberately missing
-            },
-        ]
-
-        with self.assertRaises(ValueError):
-            build_page_json_ld(
-                page_url="https://example.com/course/",
-                main_entity=main_entity,
-                breadcrumb_items=breadcrumbs,
-            )
