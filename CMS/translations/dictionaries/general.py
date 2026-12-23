@@ -257,9 +257,17 @@ DICT = {
         "cy": "cyrsiau",
         "en": "courses"
     },
+    "course_singular": {
+        "cy": "cwrs",
+        "en": "course"
+    },
     "course_added": {
         "cy": "cwrs wedi’i ychwanegu at y ",
         "en": "course added to "
+    },
+    "course_and_university": {
+        "en": "Course and University",
+        "cy": "Cwrs a Phrifysgol"
     },
     "course_comparison_link": {
         "cy": "./cy/cymharu-cyrsiau/",
@@ -987,6 +995,10 @@ DICT = {
         "cy": "Cod post",
         "en": "Postcode"
     },
+    "prev": {
+        "en": "Prev",
+        "cy": "Blaenorol"
+    },
     "previous_page": {
         "cy": "Y dudalen flaenorol",
         "en": "Previous page"
@@ -1078,6 +1090,10 @@ DICT = {
     "search_again": {
         "cy": "Chwilio eto",
         "en": "Search again"
+    },
+    "search_by": {
+        "en": "Search by",
+        "cy": "Chwilio yn ôl"
     },
     "search_by_course_or_institution": {
         "cy": "Chwilio yn ôl enw cwrs ac/neu sefydliad",
@@ -1359,6 +1375,10 @@ DICT = {
         "cy": "Di-waith",
         "en": "Unemployed"
     },
+    "university": {
+        "en": "university",
+        "cy": "prifysgol"
+    },
     "uni_and_college": {
         "cy": "Pob prifysgol a choleg",
         "en": "All universities and colleges"
@@ -1596,7 +1616,7 @@ DICT = {
         'en': 'About our data',
         'cy': 'Ynglŷn â’n data'
     },
-    'popup_external_primary_button': {
+    'search_for_a_course': {
         'en': 'Search for a course',
         'cy': 'Chwilio am gwrs'
     },

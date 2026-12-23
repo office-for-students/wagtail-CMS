@@ -1,32 +1,35 @@
+{% load discover_uni_tags %}
+
 <div id="smart-search-container" class="smart-search hidden">
-    <b>Filter {{ subject_title }} courses</b>
+    <b>Filter {{ subject_title }}&nbsp;{% get_translation key="courses" language=lang %}</b>
     <input id="smart-search"
-           placeholder="Search for a course"
+           placeholder="{% get_translation key='search_for_a_course' language=lang %}"
            type="text"/>
     <div id="search-by-radio-buttons"
          class="smart-search__search-by"
          role="group">
-        <b>Search by:</b>
+        <b>{% get_translation key="search_by" language=lang %}:</b>
 
         <input type="radio"
                id="search-by-course-and-institution"
                name="search-by"
                value="both"
                checked>
-        <label for="search-by-course-and-institution">Course and University</label>
+        <label for="search-by-course-and-institution">{% get_translation key="course_and_university" language=lang %}</label>
 
+        {% get_translation key="course_singular" language=lang as course_label %}
         <input type="radio"
                id="search-by-course"
                name="search-by"
                value="course">
-        <label for="search-by-course">Course</label>
+        <label for="search-by-course">{{ course_label|title }}</label>
 
+        {% get_translation key="university" language=lang as uni_label%}
         <input type="radio"
                id="search-by-institution"
                name="search-by"
                value="institution">
-        <label for="search-by-institution">University</label>
+        <label for="search-by-institution">{{ uni_label|title }}</label>
         </fieldset>
     </div>
-
 </div>
