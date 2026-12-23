@@ -38,6 +38,9 @@ def subject_directory(
     page.search_description = (f"View a list of all university courses in "
                                f"{subject_title} on DiscoverUni using official UK data")
 
+    url_prefix = "/cy" if language == enums.languages.ENGLISH else ""
+    translated_url = url_prefix + reverse('subject_directory', args=[subject_code])
+
     courses = build_subject_directory_courses(
         response.data,
         response.keys,
@@ -53,6 +56,7 @@ def subject_directory(
         "courses": courses,
         "lang": language,
         "page": page,
+        "translated_url": translated_url,
     }
     return render(request, "subject_dir/subject_directory_base.html", context=context)
 
