@@ -1,13 +1,15 @@
+{% load discover_uni_tags %}
+
 <div class="subject-directory__main">
     <div class="subject-directory__header d-flex align-items-baseline justify-content-between">
-        <h1 class="subject-title">{{ subject_title }} courses</h1>
+        <h1 class="subject-title">{{ subject_title }}&nbsp;{% get_translation key="course" language=lang %}</h1>
         <b class="last-updated">Updated {{ last_updated }}</b>
     </div>
 
     {% include "subject_dir/smart_search.html" %}
 
     <p class="courses-count">
-        <span id="course-results-count">{{ courses|length }}</span> {{ subject_title }} courses
+        <span id="course-results-count">{{ courses|length }}</span>&nbsp;{{ subject_title }}&nbsp;{% get_translation key="course" language=lang %}
     </p>
 
     <hr>
@@ -18,8 +20,8 @@
     </div>
 
     <div id="page-buttons-container" class="hidden flex-row justify-content-center align-items-center">
-        <button id="prev">Previous</button>
+        <button id="prev">{% get_translation key="prev" language=lang %}</button>
         <p id="current-page"></p>
-        <button id="next">Next</button>
+        <button id="next">{% get_translation key="next" language=lang %}</button>
     </div>
 </div>
