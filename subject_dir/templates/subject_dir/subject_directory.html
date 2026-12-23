@@ -1,7 +1,7 @@
 <div class="subject-directory__main">
-    <div class="d-flex align-items-baseline justify-content-between">
-        <h1>{{ subject_title }} courses</h1>
-        <b>Updated {{ last_updated }}</b>
+    <div class="subject-directory__header d-flex align-items-baseline justify-content-between">
+        <h1 class="subject-title">{{ subject_title }} courses</h1>
+        <b class="last-updated">Updated {{ last_updated }}</b>
     </div>
 
     {% include "subject_dir/smart_search.html" %}

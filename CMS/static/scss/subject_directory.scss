@@ -1,6 +1,17 @@
 @import "variables";
 
 .subject-directory {
+  &__header {
+    @include responsive(2xs, xs, sm) {
+      flex-direction: column;
+      padding-bottom: 1rem;
+    }
+
+    .last-updated {
+      text-wrap: nowrap;
+    }
+  }
+
   &__main {
     width: 90vw;
     max-width: 1200px;
@@ -59,6 +70,10 @@
         flex-direction: row;
         align-items: center;
         gap: 1rem;
+        @include responsive(2xs, xs, sm) {
+          flex-wrap: wrap;
+          gap: 0.5rem;
+        }
 
         /* Hide the radio visually, but keep it available to keyboards and screen readers */
         input[type="radio"] {
@@ -74,6 +89,7 @@
           border-radius: 10rem;
           cursor: pointer;
           transition: background 0.2s ease-in-out;
+          text-wrap: nowrap;
         }
 
         /* Selected state */
