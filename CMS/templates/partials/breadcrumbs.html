@@ -1,36 +1,44 @@
-{% for item in breadcrumbs %}
-    <li class="breadcrumbs__item">
-        {% if not forloop.first %}
-            <span class="breadcrumbs__separator" aria-hidden="true">
-                &gt;
-            </span>
+<ul class="breadcrumbs">
+    {% for item in breadcrumbs %}
+        {% if item.mobile_break_before %}
+            <li class="breadcrumbs__mobile-break" aria-hidden="true"></li>
         {% endif %}
 
-        {% if item.is_current %}
-            <span aria-current="page">{{ item.name }}</span>
+        <li class="breadcrumbs__item
+            {% if item.mobile_break_before %} breadcrumbs__item--mobile-break{% endif %}
+            {% if item.hide_on_mobile %} breadcrumbs__item--hide-mobile{% endif %}">
+            {% if not forloop.first %}
+                <span class="breadcrumbs__separator" aria-hidden="true">
+                    &gt;
+                </span>
+            {% endif %}
 
-        {% elif item.children %}
-            <details class="breadcrumbs__dropdown">
-                <summary>{{ item.name }}</summary>
+            {% if item.is_current %}
+                <span aria-current="page">{{ item.name }}</span>
 
-                <ul class="breadcrumbs__dropdown-list">
-                    {% for child in item.children %}
-                        <li>
-                            {% if child.url %}
-                                <a href="{{ child.url }}">{{ child.name }}</a>
-                            {% else %}
-                                <span>{{ child.name }}</span>
-                            {% endif %}
-                        </li>
-                    {% endfor %}
-                </ul>
-            </details>
+            {% elif item.children %}
+                <details class="breadcrumbs__dropdown">
+                    <summary>{{ item.name }}</summary>
 
-        {% elif item.url %}
-            <a href="{{ item.url }}">{{ item.name }}</a>
+                    <ul class="breadcrumbs__dropdown-list">
+                        {% for child in item.children %}
+                            <li>
+                                {% if child.url %}
+                                    <a href="{{ child.url }}">{{ child.name }}</a>
+                                {% else %}
+                                    <span>{{ child.name }}</span>
+                                {% endif %}
+                            </li>
+                        {% endfor %}
+                    </ul>
+                </details>
 
-        {% else %}
-            <span>{{ item.name }}</span>
-        {% endif %}
-    </li>
-{% endfor %}
+            {% elif item.url %}
+                <a href="{{ item.url }}">{{ item.name }}</a>
+
+            {% else %}
+                <span>{{ item.name }}</span>
+            {% endif %}
+        </li>
+    {% endfor %}
+</ul>

@@ -76,12 +76,14 @@ def get_course_breadcrumbs(
             "url": None,
             "children": hidden_subjects,
             "more_count": len(hidden_subjects),
+            "mobile_break_before": True,
         })
 
     items.append({
         "name": course.display_title(),
         "url": course_url,
         "is_current": True,
+        "hide_on_mobile": True,
     })
 
     return build_breadcrumbs(items)
