@@ -348,8 +348,6 @@ def courses_detail(request, institution_id, course_id, kis_mode, language=enums.
         language=language,
     )
 
-    page_url = request.build_absolute_uri(request.path)
-
     institution_url = request.build_absolute_uri(
         reverse(
             "institution_detail",
@@ -397,7 +395,11 @@ def courses_detail(request, institution_id, course_id, kis_mode, language=enums.
         page_title=course.display_title(),
         main_entity=course_data,
         entities=entities,
-        breadcrumb_items=context.get("breadcrumbs"),
+        breadcrumb_items=[
+            item
+            for item in context.get("breadcrumbs", [])
+            if item.get("url")
+        ],
     )
 
     context["structured_data"] = serialise_json_ld(page_data)

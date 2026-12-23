@@ -2,8 +2,8 @@ def _build_subject_course_list_json_ld(courses, page_url, subject_id):
     course_items = []
 
     for position, course in enumerate(courses, start=1):
-        course_url = course["url"]
-        course_name = course["name"]
+        course_url = course.url
+        course_name = course.title
 
         course_items.append({
             "@type": "ListItem",
@@ -23,9 +23,6 @@ def _build_subject_course_list_json_ld(courses, page_url, subject_id):
         "@type": "ItemList",
         "@id": f"{page_url.rstrip('/')}#course-list",
         "name": "Courses in this subject",
-        "about": {
-            "@id": subject_id,
-        },
         "numberOfItems": len(course_items),
         "itemListElement": course_items,
     }
@@ -52,6 +49,7 @@ def build_subject_json_ld(subject_code, subject_name, courses, page_url):
     )
 
     entities = []
+
     if course_list_data:
         entities.append(course_list_data)
 

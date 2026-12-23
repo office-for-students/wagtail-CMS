@@ -1,6 +1,8 @@
 {% load discover_uni_tags %}
 
 <div class="subject-directory__main">
+    {% include 'partials/breadcrumbs.html' %}
+    <div class="d-flex align-items-baseline justify-content-between">
     <div class="subject-directory__header d-flex align-items-baseline justify-content-between">
         <h1 class="subject-title">{{ subject_title }}&nbsp;{% get_translation key="course" language=lang %}</h1>
         <b class="last-updated">Updated {{ last_updated }}</b>

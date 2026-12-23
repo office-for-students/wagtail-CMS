@@ -1,9 +1,12 @@
 from CMS import translations
 
 from breadcrumb.breadcrumbs import build_breadcrumbs
+from subject_dir.helpers.url_helpers import build_subject_directory_url
+from subject_dir.helpers.subject_helpers import get_subject_title
 
 MAX_VISIBLE_SUBJECTS = 2
-BREADCRUMB_SUBJECT_LEVEL = 3
+BREADCRUMB_SUBJECT_LEVEL = "1"
+
 
 def get_course_breadcrumbs(
         *,
@@ -29,13 +32,18 @@ def get_course_breadcrumbs(
             "url": course_search_url,
         },
     ]
-    # TODO: use the subject directory API or map level in separate function
     subjects = course.get_subjects_by_level(BREADCRUMB_SUBJECT_LEVEL)
 
     subject_items = [
         {
-            "name": subject.display_subject_name(),
-            "url": None,
+            "name": (
+                    get_subject_title(subject.code, language)
+                    or subject.display_subject_name()
+            ),
+            "url": build_subject_directory_url(
+                subject.code,
+                language,
+            ),
         }
         for subject in subjects
     ]
