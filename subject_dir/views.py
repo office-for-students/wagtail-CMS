@@ -1,10 +1,11 @@
 import json
 import logging
-import pprint
+
 from datetime import datetime
 
 from breadcrumb.subject_breadcrumb import get_subject_breadcrumbs
 
+from django.http import Http404
 from django.shortcuts import render
 from django.urls import reverse
 from django.utils.formats import date_format
@@ -14,6 +15,7 @@ from pydantic import ValidationError
 
 from CMS.enums import enums
 from CMS.settings.base import BASE_URL
+from core.helpers.url_helpers import get_course_search_url
 from core.models import NonWagtailPage
 from core.utils import get_page_for_language
 
@@ -22,7 +24,8 @@ from structured_data.builders.page_builder import build_page_json_ld
 from structured_data.serialiser import serialise_json_ld
 
 from subject_dir.helpers.subject_helpers import (
-    build_level_1_subject_title_map,
+    build_subject_title_map,
+    get_subject_title,
 )
 
 from subject_dir.models import (
@@ -41,9 +44,20 @@ def subject_directory(
     """View for subject directory for a given subject code"""
 
     subjects_data = get_subjects_from_storage()
-    subject_title_map = build_level_1_subject_title_map(subjects_data)
-    pprint.pprint(subject_title_map)
-    subject_title = subject_title_map[subject_code][language]
+
+    subject_title_map = build_subject_title_map(
+        subjects_data,
+        level=1,
+    )
+
+    subject_title = get_subject_title(
+        subject_code,
+        language,
+        subject_title_map,
+    )
+
+    if not subject_title:
+        raise Http404("Subject not found")
 
     response = get_response_for_subject_code(subject_code)
 
@@ -89,15 +103,7 @@ def subject_directory(
     )
 
     # Resolve the Course search URL.
-    if language == enums.languages.WELSH:
-        course_search_path = reverse(
-            "course_finder_results",
-            kwargs={"language": language},
-        )
-    else:
-        course_search_path = reverse("course_finder_results")
-
-    course_search_url = request.build_absolute_uri(course_search_path)
+    course_search_url = get_course_search_url(request, language)
 
     # Build visible breadcrumbs.
     breadcrumbs = get_subject_breadcrumbs(

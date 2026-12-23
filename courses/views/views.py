@@ -12,6 +12,7 @@ from breadcrumb.course_breadcrumb import get_course_breadcrumbs
 from CMS import translations
 from CMS.enums import enums
 from CMS.translations.dictionaries.unavailable import UNAVAILABLE
+from core.helpers.url_helpers import get_course_search_url
 from core.request_handler import is_ajax
 from core.utils import (
     get_new_landing_page_for_language,
@@ -246,18 +247,6 @@ def regional_earnings(request):
         return JsonResponse(resp)
     else:
         return JsonResponse({'retval': 'unhandled error'}),
-
-
-def get_course_search_url(request, language):
-    if language == enums.languages.WELSH:
-        url = reverse(
-            'course_finder_results',
-            kwargs={'language': language},
-        )
-    else:
-        url = reverse('course_finder_results')
-
-    return request.build_absolute_uri(url)
 
 
 def courses_detail(request, institution_id, course_id, kis_mode, language=enums.languages.ENGLISH):

@@ -16,18 +16,29 @@
             {% if item.is_current %}
                 <span aria-current="page">{{ item.name }}</span>
 
-            {% elif item.children %}
+            {% elif item.subjects %}
+                {% for subject in item.subjects %}
+                    {% if not forloop.first %}
+                        {{ item.conjunction }}
+                    {% endif %}
+
+                    <a href="{{ subject.url }}">{{ subject.name }}</a>
+                {% endfor %}
+
+            {% elif item.first_subject %}
+                <a href="{{ item.first_subject.url }}">
+                    {{ item.first_subject.name }}
+                </a>
+
                 <details class="breadcrumbs__dropdown">
-                    <summary>{{ item.name }}</summary>
+                    <summary>
+                        {{ item.more_label }}
+                    </summary>
 
                     <ul class="breadcrumbs__dropdown-list">
                         {% for child in item.children %}
                             <li>
-                                {% if child.url %}
-                                    <a href="{{ child.url }}">{{ child.name }}</a>
-                                {% else %}
-                                    <span>{{ child.name }}</span>
-                                {% endif %}
+                                <a href="{{ child.url }}">{{ child.name }}</a>
                             </li>
                         {% endfor %}
                     </ul>
