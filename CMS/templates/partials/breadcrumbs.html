@@ -14,7 +14,9 @@
             {% endif %}
 
             {% if item.is_current %}
-                <span aria-current="page">{{ item.name }}</span>
+                <span class="breadcrumbs__text" aria-current="page">
+                    {{ item.name }}
+                </span>
 
             {% elif item.subjects %}
                 {% for subject in item.subjects %}
@@ -48,7 +50,7 @@
                 <a href="{{ item.url }}">{{ item.name }}</a>
 
             {% else %}
-                <span>{{ item.name }}</span>
+                <span class="breadcrumbs__text">{{ item.name }}</span>
             {% endif %}
         </li>
     {% endfor %}

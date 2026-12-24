@@ -182,14 +182,14 @@ a {
     margin: 0 4px 0 6px;
   }
 
-  // Starts the subject breadcrumb on a new mobile row.
+  // Starts the subject breadcrumb on a new mobile row
   &__mobile-break {
     display: block;
     flex-basis: 100%;
     height: 0;
   }
 
-  // The course title is already displayed as the page heading.
+  // The course title is already displayed as the page heading
   &__item--hide-mobile {
     display: none;
   }
@@ -205,8 +205,16 @@ a {
     position: relative;
   }
 
-  a {
+  & a,
+  &__text {
     color: $black;
+    font-family: "Nunito Sans", sans-serif;
+    font-weight: 300;
+    text-decoration: none;
+  }
+
+  & a:hover {
+    text-decoration: underline;
   }
 
   @include small-font-mixin();
