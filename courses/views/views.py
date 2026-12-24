@@ -12,6 +12,7 @@ from breadcrumb.course_breadcrumb import get_course_breadcrumbs
 from CMS import translations
 from CMS.enums import enums
 from CMS.translations.dictionaries.unavailable import UNAVAILABLE
+from core.helpers.url_helpers import get_course_search_url
 from core.request_handler import is_ajax
 from core.utils import (
     get_new_landing_page_for_language,
@@ -248,18 +249,6 @@ def regional_earnings(request):
         return JsonResponse({'retval': 'unhandled error'}),
 
 
-def get_course_search_url(request, language):
-    if language == enums.languages.WELSH:
-        url = reverse(
-            'course_finder_results',
-            kwargs={'language': language},
-        )
-    else:
-        url = reverse('course_finder_results')
-
-    return request.build_absolute_uri(url)
-
-
 def courses_detail(request, institution_id, course_id, kis_mode, language=enums.languages.ENGLISH):
     course, error = Course.find(institution_id, course_id, kis_mode, language)
     if error:
@@ -348,8 +337,6 @@ def courses_detail(request, institution_id, course_id, kis_mode, language=enums.
         language=language,
     )
 
-    page_url = request.build_absolute_uri(request.path)
-
     institution_url = request.build_absolute_uri(
         reverse(
             "institution_detail",
@@ -397,7 +384,11 @@ def courses_detail(request, institution_id, course_id, kis_mode, language=enums.
         page_title=course.display_title(),
         main_entity=course_data,
         entities=entities,
-        breadcrumb_items=context.get("breadcrumbs"),
+        breadcrumb_items=[
+            item
+            for item in context.get("breadcrumbs", [])
+            if item.get("url")
+        ],
     )
 
     context["structured_data"] = serialise_json_ld(page_data)

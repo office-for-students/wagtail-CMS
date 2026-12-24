@@ -240,6 +240,7 @@
     letter-spacing: normal;
     color: #000000;
     margin-bottom: 20px;
+    margin-top: 2rem;
 
     @include responsive(md, lg) {
       font-size: 32px;
@@ -759,7 +760,7 @@
   }
 
   @include responsive(xl) {
-    margin-top: 35px;
+    margin-top: 1rem;
   }
 }
 

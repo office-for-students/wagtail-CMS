@@ -2,6 +2,7 @@
 
 .subject-directory {
   &__header {
+    padding-top: 3rem;
     @include responsive(2xs, xs, sm) {
       flex-direction: column;
       padding-bottom: 1rem;
@@ -15,7 +16,7 @@
   &__main {
     width: 90vw;
     max-width: 1200px;
-    margin: 4rem auto;
+    margin: 2rem auto 4rem auto;
 
     .breadcrumbs-main {
       a {

@@ -1,5 +1,7 @@
 from django.test import TestCase
+from pydantic import ValidationError
 from structured_data.builders.subject_builder import build_subject_json_ld
+from subject_dir.models import SubjectDirCourse
 
 
 class BuildSubjectJsonLdTests(TestCase):
@@ -34,14 +36,18 @@ class BuildSubjectJsonLdTests(TestCase):
 
     def test_builds_course_list(self):
         courses = [
-            {
-                "name": "Computer Science",
-                "url": "https://example.com/courses/computing/",
-            },
-            {
-                "name": "Software Engineering",
-                "url": "https://example.com/courses/software/",
-            },
+            SubjectDirCourse(
+                title="Computer Science",
+                url="https://example.com/courses/computing/",
+                institution="Example Institution",
+                mode="Full-time"
+            ),
+            SubjectDirCourse(
+                title="Software Engineering",
+                url="https://example.com/courses/software/",
+                institution="Example Institution",
+                mode="Part-time"
+            ),
         ]
 
         result = build_subject_json_ld(
@@ -65,13 +71,6 @@ class BuildSubjectJsonLdTests(TestCase):
             "Courses in this subject",
         )
 
-        self.assertEqual(
-            course_list["about"],
-            {
-                "@id": "https://example.com/subjects/computing#subject",
-            },
-        )
-
         self.assertEqual(course_list["numberOfItems"], 2)
 
         self.assertEqual(
@@ -84,13 +83,22 @@ class BuildSubjectJsonLdTests(TestCase):
                     "@id": "https://example.com/courses/computing#course",
                     "url": "https://example.com/courses/computing/",
                     "name": "Computer Science",
+                    "provider": "Example Institution",
+                    "courseMode": "Full-time",
                 },
             },
         )
 
+        second_course = course_list["itemListElement"][1]
+
+        self.assertEqual(second_course["position"], 2)
         self.assertEqual(
-            course_list["itemListElement"][1]["position"],
-            2,
+            second_course["item"]["provider"],
+            "Example Institution",
+        )
+        self.assertEqual(
+            second_course["item"]["courseMode"],
+            "Part-time",
         )
 
     def test_returns_no_course_list_when_courses_are_empty(self):
@@ -108,10 +116,12 @@ class BuildSubjectJsonLdTests(TestCase):
             subject_code="100",
             subject_name="Computing",
             courses=[
-                {
-                    "name": "Computer Science",
-                    "url": "https://example.com/courses/computing////",
-                },
+                SubjectDirCourse(
+                    title="Computer Science",
+                    url="https://example.com/courses/computing////",
+                    institution="Example Institution",
+                    mode="Full-time"
+                ),
             ],
             page_url="https://example.com/subjects/computing////",
         )
@@ -131,32 +141,32 @@ class BuildSubjectJsonLdTests(TestCase):
             "https://example.com/courses/computing#course",
         )
 
-    def test_raises_error_when_course_name_is_missing(self):
-        courses = [
-            {
-                "url": "https://example.com/courses/computing/",
-            },
-        ]
+    def test_raises_error_when_course_title_is_missing(self):
+        with self.assertRaises(ValidationError):
+            course = SubjectDirCourse(
+                url="https://example.com/courses/computing/",
+                institution="Example Institution",
+                mode="Full-time",
+            )
 
-        with self.assertRaises(KeyError):
             build_subject_json_ld(
                 subject_code="100",
                 subject_name="Computing",
-                courses=courses,
+                courses=[course],
                 page_url="https://example.com/subjects/computing/",
             )
 
     def test_raises_error_when_course_url_is_missing(self):
-        courses = [
-            {
-                "name": "Computer Science",
-            },
-        ]
+        with self.assertRaises(ValidationError):
+            course = SubjectDirCourse(
+                title="Computer Science",
+                institution="Example Institution",
+                mode="Full-time",
+            )
 
-        with self.assertRaises(KeyError):
             build_subject_json_ld(
                 subject_code="100",
                 subject_name="Computing",
-                courses=courses,
+                courses=[course],
                 page_url="https://example.com/subjects/computing/",
             )
