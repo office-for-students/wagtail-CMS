@@ -209,8 +209,15 @@ a {
   &__text {
     color: $black;
     font-family: "Nunito Sans", sans-serif;
-    font-weight: 300;
-    text-decoration: none;
+  }
+
+  & a {
+    font-weight: 400;
+    text-decoration: underline;
+  }
+
+  &__text {
+    font-weight: 200;
   }
 
   & a:hover {
@@ -220,9 +227,6 @@ a {
   @include small-font-mixin();
 
   @include responsive(md, lg, xl) {
-    position: absolute;
-    top: 120px;
-
     &__mobile-break {
       display: none;
     }

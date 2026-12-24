@@ -2,29 +2,27 @@
 
 <div class="subject-directory__main">
     {% include 'partials/breadcrumbs.html' %}
-    <div class="d-flex align-items-baseline justify-content-between">
-        <div class="subject-directory__header d-flex align-items-baseline justify-content-between">
-            <h1 class="subject-title">{{ subject_title }}&nbsp;{% get_translation key="course" language=lang %}</h1>
-            <b class="last-updated">Updated {{ last_updated }}</b>
-        </div>
+    <div class="subject-directory__header d-flex align-items-baseline justify-content-between">
+        <h1 class="subject-title">{{ subject_title }}&nbsp;{% get_translation key="course" language=lang %}</h1>
+        <b class="last-updated">Updated {{ last_updated }}</b>
+    </div>
 
-        {% include "subject_dir/smart_search.html" %}
+    {% include "subject_dir/smart_search.html" %}
 
-        <p class="courses-count">
-            <span id="course-results-count">{{ courses|length }}</span>&nbsp;{{ subject_title }}&nbsp;{% get_translation key="course" language=lang %}
-        </p>
+    <p class="courses-count">
+        <span id="course-results-count">{{ courses|length }}</span>&nbsp;{{ subject_title }}&nbsp;{% get_translation key="course" language=lang %}
+    </p>
 
-        <hr>
-        <div id="course-listings">
-            {% for course in courses %}
-                {% include "subject_dir/course_listing.html" with course=course %}
-            {% endfor %}
-        </div>
+    <hr>
+    <div id="course-listings">
+        {% for course in courses %}
+            {% include "subject_dir/course_listing.html" with course=course %}
+        {% endfor %}
+    </div>
 
-        <div id="page-buttons-container" class="hidden flex-row justify-content-center align-items-center">
-            <button id="prev">{% get_translation key="prev" language=lang %}</button>
-            <p id="current-page"></p>
-            <button id="next">{% get_translation key="next" language=lang %}</button>
-        </div>
+    <div id="page-buttons-container" class="hidden flex-row justify-content-center align-items-center">
+        <button id="prev">{% get_translation key="prev" language=lang %}</button>
+        <p id="current-page"></p>
+        <button id="next">{% get_translation key="next" language=lang %}</button>
     </div>
 </div>
