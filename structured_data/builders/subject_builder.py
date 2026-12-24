@@ -1,4 +1,4 @@
-def _build_subject_course_list_json_ld(courses, page_url, subject_id):
+def _build_subject_course_list_json_ld(courses, page_url):
     course_items = []
 
     for position, course in enumerate(courses, start=1):
@@ -13,6 +13,8 @@ def _build_subject_course_list_json_ld(courses, page_url, subject_id):
                 "@id": f"{course_url.rstrip('/')}#course",
                 "url": course_url,
                 "name": course_name,
+                "provider": course.institution,
+                "courseMode": course.mode,
             },
         })
 
@@ -45,7 +47,6 @@ def build_subject_json_ld(subject_code, subject_name, courses, page_url):
     course_list_data = _build_subject_course_list_json_ld(
         courses,
         page_url,
-        subject_id,
     )
 
     entities = []
