@@ -1,11 +1,11 @@
 from CMS import translations
 
 from breadcrumb.breadcrumbs import build_breadcrumbs
+from subject_dir.helpers.constants import SUBJECT_LEVEL
 from subject_dir.helpers.subject_helpers import get_subjects_at_level
 from subject_dir.helpers.url_helpers import build_subject_directory_url
 
 MAX_VISIBLE_SUBJECTS = 2
-BREADCRUMB_SUBJECT_LEVEL = 1
 
 
 def get_course_breadcrumbs(
@@ -40,7 +40,7 @@ def get_course_breadcrumbs(
 
     subjects = get_subjects_at_level(
         subject_codes=subject_codes,
-        level=BREADCRUMB_SUBJECT_LEVEL,
+        level=SUBJECT_LEVEL,
         language=language,
     )
 

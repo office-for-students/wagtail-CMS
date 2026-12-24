@@ -22,6 +22,7 @@ from core.utils import get_page_for_language
 from structured_data.builders.subject_builder import build_subject_json_ld
 from structured_data.builders.page_builder import build_page_json_ld
 from structured_data.serialiser import serialise_json_ld
+from subject_dir.helpers.constants import SUBJECT_LEVEL
 
 from subject_dir.helpers.subject_helpers import (
     build_subject_title_map,
@@ -47,7 +48,7 @@ def subject_directory(
 
     subject_title_map = build_subject_title_map(
         subjects_data,
-        level=1,
+        SUBJECT_LEVEL,
     )
 
     subject_title = get_subject_title(
